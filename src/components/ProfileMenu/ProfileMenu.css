@@ -1,0 +1,220 @@
+/* ============================================================
+   PROFILE MENU - Estilo formal
+   ============================================================ */
+
+.profile-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 260px;
+
+    border-radius: 0;
+
+    background: #0f1a20;
+    border: 1px solid #24343d;
+
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+
+    z-index: 9999;
+
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+    animation: profileSlideDown 0.15s ease-out;
+}
+
+@keyframes profileSlideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- CABECERA ---------- */
+
+.profile-menu-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 14px 16px;
+
+    background: #0b1419;
+    border-bottom: 1px solid #24343d;
+}
+
+.profile-menu-avatar {
+    width: 36px;
+    height: 36px;
+
+    border-radius: 50%;
+
+    background: #101b22;
+    border: 1px solid #263740;
+
+    color: #d3dde3;
+    -webkit-text-fill-color: #d3dde3;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    line-height: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.profile-menu-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    border: none;
+    border-radius: 50%;
+}
+
+.profile-menu-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex: 1;
+}
+
+.profile-menu-info strong {
+    color: #d9e1e5;
+    font-size: 13px;
+    font-weight: 500;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.profile-menu-info span {
+    color: #6f8391;
+    font-size: 11.5px;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ---------- ROL ---------- */
+
+.profile-menu-rol {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 7px 16px;
+
+    background: #0b1419;
+    border-bottom: 1px solid #24343d;
+
+    color: #7a8a96;
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+}
+
+/* ---------- DIVISOR ---------- */
+
+.profile-menu-divider {
+    height: 1px;
+    background: #24343d;
+}
+
+/* ---------- ITEMS ---------- */
+
+.profile-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+
+    padding: 11px 16px;
+
+    background: transparent;
+    border: none;
+
+    color: #c5d1d8;
+    font-size: 13px;
+    font-family: inherit;
+    font-weight: 400;
+
+    text-align: left;
+    cursor: pointer;
+
+    transition: background 0.15s;
+}
+
+.profile-menu-item:hover {
+    background: #16242c;
+    color: #ffffff;
+}
+
+.profile-menu-item svg {
+    color: #6f8391;
+    flex-shrink: 0;
+}
+
+.profile-menu-item:hover svg {
+    color: #c5d1d8;
+}
+
+/* ---------- CERRAR SESIÓN ---------- */
+
+.profile-menu-danger {
+    color: #c5d1d8;
+}
+
+.profile-menu-danger svg {
+    color: #6f8391;
+}
+
+.profile-menu-danger:hover {
+    background: #16242c;
+    color: #ffffff;
+}
+
+.profile-menu-danger:hover svg {
+    color: #c5d1d8;
+}
+/* ---------- FORZAR TAMAÑO DEL AVATAR (FIX) ---------- */
+
+.profile-menu-avatar img {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+    max-width: 36px !important;
+    max-height: 36px !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    display: block !important;
+    border-radius: 50% !important;
+}
+
+.profile-menu-avatar {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+    max-width: 36px !important;
+    max-height: 36px !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    flex-shrink: 0 !important;
+}

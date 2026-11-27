@@ -1,0 +1,373 @@
+.perfil-pantalla {
+    width: 100%;
+    min-height: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+    color: #d3dde3;
+    font-family: inherit;
+    overflow-y: auto;
+}
+
+.perfil-wrap {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.perfil-header {
+    margin-bottom: 20px;
+}
+
+.perfil-eyebrow {
+    margin: 0 0 5px;
+    color: #10a5f5;
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.perfil-header h1 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 26px;
+    font-weight: 500;
+}
+
+.perfil-header > p:last-child {
+    margin: 6px 0 0;
+    color: #8ea0af;
+    font-size: 13px;
+}
+
+.perfil-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 13fr);
+    align-items: start;
+    gap: 16px;
+}
+
+.perfil-tarjeta {
+    min-width: 0;
+    background: #101b22;
+    border: 1px solid #263740;
+}
+
+.perfil-identidad {
+    min-height: 440px;
+    padding: 28px 22px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.perfil-avatar-wrap {
+    position: relative;
+    margin-bottom: 16px;
+}
+
+.perfil-avatar {
+    width: 120px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 1px solid #263740;
+    border-radius: 50%;
+    background: #101b22;
+    color: #d3dde3;
+    font-size: 40px;
+    font-weight: 600;
+}
+
+.perfil-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    border: none;
+    border-radius: 50%;
+}
+
+.perfil-avatar-estado {
+    position: absolute;
+    right: 4px;
+    bottom: 4px;
+    width: 13px;
+    height: 13px;
+    border: 2px solid #101b22;
+    border-radius: 50%;
+    background: #10b981;
+}
+
+.perfil-identidad h2 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 19px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.perfil-rol {
+    margin-top: 8px;
+    padding: 4px 10px;
+    border: 1px solid #10a5f5;
+    background: rgba(16, 165, 245, 0.15);
+    color: #10a5f5;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.perfil-identidad-email {
+    max-width: 100%;
+    margin: 18px 0 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #8ea0af;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.perfil-identidad-email svg {
+    flex: 0 0 auto;
+    color: #10a5f5;
+}
+
+.perfil-archivo-oculto {
+    display: none;
+}
+
+.perfil-boton {
+    min-height: 38px;
+    padding: 0 13px;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid #344650;
+    background: transparent;
+    color: #d3dde3;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.perfil-boton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.perfil-boton-secundario:hover:not(:disabled) {
+    border-color: #10a5f5;
+    color: #10a5f5;
+}
+
+.perfil-cambiar-foto,
+.perfil-horario,
+.perfil-crear-horario {
+    width: 100%;
+    max-width: 220px;
+}
+
+.perfil-horario,
+.perfil-crear-horario {
+    margin-top: 8px;
+}
+
+.perfil-boton-editar {
+    border-color: #10a5f5;
+    color: #10a5f5;
+}
+
+.perfil-boton-editar:hover:not(:disabled) {
+    background: rgba(16, 165, 245, 0.15);
+}
+
+.perfil-formulario-tarjeta {
+    overflow: hidden;
+}
+
+.perfil-tarjeta-header {
+    min-height: 68px;
+    padding: 14px 18px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #16242c;
+    border-bottom: 1px solid #263740;
+}
+
+.perfil-tarjeta-header h2 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.perfil-tarjeta-header p {
+    margin: 4px 0 0;
+    color: #8ea0af;
+    font-size: 11px;
+}
+
+.perfil-formulario {
+    padding: 20px 18px;
+}
+
+.perfil-campos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 14px;
+}
+
+.perfil-campo {
+    min-width: 0;
+}
+
+.perfil-campo-completo {
+    grid-column: 1 / -1;
+}
+
+.perfil-campo > label {
+    margin-bottom: 6px;
+    display: block;
+    color: #9eacb5;
+    font-size: 11px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+.perfil-input-wrap {
+    height: 38px;
+    padding: 0 10px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid #344650;
+    background: #101b22;
+    color: #8ea0af;
+    transition: all 0.15s ease;
+}
+
+.perfil-input-wrap:focus-within {
+    border-color: #10a5f5;
+}
+
+.perfil-input-wrap > svg {
+    flex: 0 0 auto;
+}
+
+.perfil-input-wrap input {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #d3dde3;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.perfil-input-wrap input:disabled {
+    background: #16242c;
+    color: #b5c4cc;
+    cursor: not-allowed;
+}
+
+.perfil-input-deshabilitado {
+    background: #16242c;
+}
+
+.perfil-input-wrap input[type="date"] {
+    color-scheme: dark;
+}
+
+.perfil-input-error {
+    border-color: #dc2626;
+}
+
+.perfil-error {
+    margin-top: 4px;
+    display: block;
+    color: #dc2626;
+    font-size: 11px;
+}
+
+.perfil-acciones {
+    margin-top: 22px;
+    padding-top: 16px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    border-top: 1px solid #263740;
+}
+
+.perfil-boton-guardar {
+    border-color: #10a5f5;
+    background: #10a5f5;
+    color: #ffffff;
+}
+
+.perfil-boton-guardar:hover:not(:disabled) {
+    filter: brightness(1.1);
+}
+
+.perfil-cargando {
+    margin: 0;
+    padding: 24px;
+    border: 1px solid #263740;
+    background: #101b22;
+    color: #8ea0af;
+    text-align: center;
+}
+
+@media (max-width: 760px) {
+    .perfil-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .perfil-identidad {
+        min-height: 0;
+    }
+}
+
+@media (max-width: 520px) {
+    .perfil-pantalla {
+        padding: 16px 10px;
+    }
+
+    .perfil-tarjeta-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .perfil-campos-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .perfil-campo-completo {
+        grid-column: auto;
+    }
+
+    .perfil-acciones {
+        flex-direction: column-reverse;
+    }
+
+    .perfil-acciones .perfil-boton {
+        width: 100%;
+    }
+}

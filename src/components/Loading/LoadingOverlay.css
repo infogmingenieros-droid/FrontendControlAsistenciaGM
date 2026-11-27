@@ -1,0 +1,84 @@
+/* ============================================================
+   LOADING OVERLAY - Sin fondo, solo card flotante
+   ============================================================ */
+
+.loading-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    pointer-events: none;      /* 👈 deja pasar clics fuera de la card */
+    animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* ---------- CARD ---------- */
+.loading-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: #101b22;
+    border: 1px solid #263740;
+    border-radius: 10px;
+    padding: 18px 26px;
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55);
+    animation: slideUp 0.25s ease-out;
+    min-width: 220px;
+    pointer-events: auto;       /* 👈 la card sí recibe eventos */
+}
+
+@keyframes slideUp {
+    from { transform: translateY(10px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+}
+
+/* ---------- ÍCONO CON DOBLE ARCO ---------- */
+.loading-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.loading-arco-1 {
+    transform-origin: 25px 25px;
+    animation: girar 1.2s linear infinite;
+}
+
+.loading-arco-2 {
+    transform-origin: 25px 25px;
+    animation: girar 1.6s linear infinite reverse;
+}
+
+@keyframes girar {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+/* ---------- TEXTO ---------- */
+.loading-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    line-height: 1.25;
+}
+
+.loading-texto strong {
+    color: #d3dde3;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.loading-texto span {
+    color: #9fb2c0;
+    font-size: 11px;
+    letter-spacing: 0.3px;
+}
