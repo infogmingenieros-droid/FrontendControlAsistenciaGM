@@ -1,243 +1,96 @@
-import { useState, useEffect } from "react";
-import {
-    Sidebar as ProSidebar,
-    Menu,
-    MenuItem,
-} from "react-pro-sidebar";
 import { useNavigate, useLocation } from "react-router-dom";
-
+import logoGM from "../../assets/logo-mg.png";
 import {
-    Clock3,
-    LayoutDashboard,
-    ChartNoAxesColumnIncreasing,
-    Users,
-    ChevronsLeft,
-    ChevronsRight,
-    CircleUserRound,
-    Tag,
-    FileText,
-    UserCog,
-    Clock,
-    UserCheck,
-    ClipboardList,
+  Clock3,
+  LayoutDashboard,
+  ChartNoAxesColumnIncreasing,
+  Users,
+  CircleUserRound,
+  Tag,
+  FileText,
+  UserCog,
+  UserCheck,
+  ClipboardList,
 } from "lucide-react";
 
-import "./Sidebar.css";
+const items = [
+  { to: "/app/rastreador", label: "Rastreador", icon: Clock3 },
+  { to: "/app/asistencia", label: "Asistencia", icon: UserCheck, exact: true },
+  {
+    to: "/app/mis-justificaciones",
+    label: "Mis justificaciones",
+    icon: FileText,
+  },
+  { section: "Analizar" },
+  { to: "/app/panel", label: "Panel", icon: LayoutDashboard },
+  { to: "/app/informes", label: "Informes", icon: ChartNoAxesColumnIncreasing },
+  { section: "Gestionar" },
+  { to: "/app/proyectos", label: "Proyectos", icon: LayoutDashboard },
+  { to: "/app/equipo", label: "Equipo", icon: Users },
+  { to: "/app/clientes", label: "Clientes", icon: CircleUserRound },
+  { to: "/app/etiquetas", label: "Etiquetas", icon: Tag },
+];
 
-// Hook para detectar el ancho de pantalla
-function useWindowWidth() {
-    const [width, setWidth] = useState(window.innerWidth);
-    useEffect(() => {
-        const handleResize = () => setWidth(window.innerWidth);
-        window.addEventListener("resize", handleResize);
-        return () => window.removeEventListener("resize", handleResize);
-    }, []);
-    return width;
-}
+const adminItems = [
+  { to: "/app/gestion-usuarios", label: "Usuarios", icon: UserCog },
+  { to: "/app/auditoria", label: "Auditoría", icon: FileText },
+  { to: "/app/asistencia/admin", label: "Control asistencia", icon: UserCheck },
+  { to: "/app/justificaciones", label: "Justificaciones", icon: ClipboardList },
+];
 
-function Sidebar({ usuario }) {
-    const width = useWindowWidth();
-    const esTablet = width <= 1200 && width > 768;
-    const esMovil = width <= 768;
+export default function Sidebar({ usuario }) {
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const rol = usuario?.rol;
+  const esAdmin = rol === "ADMINISTRADOR" || rol === "ADMINISTRACION";
+  const lista = esAdmin ? [...items, ...adminItems] : items;
 
-    const [collapsed, setCollapsed] = useState(esTablet);
-    const [movilAbierto, setMovilAbierto] = useState(false);
+  return (
+    <aside className="flex h-screen w-60 shrink-0 flex-col border-r border-steel-800 bg-steel-900">
+      <div className="flex h-14 shrink-0 items-center border-b border-steel-800 px-3">
+        <button
+          type="button"
+          onClick={() => navigate("/app/rastreador")}
+          className="flex cursor-pointer items-center gap-2.5 border-0 bg-transparent px-2 text-left text-sm font-medium text-steel-100"
+        >
+          <img src={logoGM} alt="" className="h-7 w-auto object-contain" />
+        </button>
+      </div>
+      <nav className="flex flex-1 flex-col gap-1 overflow-y-auto px-3 py-3">
+        {lista.map((item, i) => {
+          if (item.section) {
+            return (
+              <div
+                key={i}
+                className="px-3 pb-1 pt-4 text-xs font-medium text-steel-400"
+              >
+                {item.section}
+              </div>
+            );
+          }
 
-    const rol = usuario?.rol;
-    const esAdmin = rol === "ADMINISTRADOR" || rol === "ADMINISTRACION";
-    const navigate = useNavigate();
-    const location = useLocation();
+          const Icon = item.icon;
+          const active = item.exact
+            ? pathname === item.to
+            : pathname.startsWith(item.to);
 
-    // Auto-colapsar en tablet
-    useEffect(() => {
-        if (esTablet) setCollapsed(true);
-        else if (!esMovil) setCollapsed(false);
-    }, [esTablet, esMovil]);
-
-    // Detectar si una ruta está activa (soporta sub-rutas)
-    const esActivo = (ruta) => location.pathname.startsWith(ruta);
-
-    const irA = (ruta) => {
-        navigate(ruta);
-        if (esMovil) setMovilAbierto(false);
-    };
-
-    return (
-        <div className={`sidebar-container ${esMovil && movilAbierto ? "sidebar-movil-abierto" : ""}`}>
-            {/* Overlay móvil */}
-            {esMovil && movilAbierto && (
-                <div
-                    className="sidebar-overlay"
-                    onClick={() => setMovilAbierto(false)}
-                />
-            )}
-
-            <ProSidebar
-                collapsed={esMovil ? false : collapsed}
-                width="180px"
-                collapsedWidth="52px"
-                backgroundColor="#111c22"
-                rootStyles={{
-                    height: "100vh",
-                    borderRight: "none",
-                    transition: "width 1.3s ease",
-                }}
+          return (
+            <button
+              key={item.to}
+              type="button"
+              onClick={() => navigate(item.to)}
+              className={`flex w-full cursor-pointer items-center gap-3 rounded-lg border-0 px-3 py-1.5 text-left text-sm ${
+                active
+                  ? "bg-steel-700 text-steel-100"
+                  : "bg-transparent text-steel-300 hover:bg-steel-800 hover:text-steel-100"
+              }`}
             >
-                <Menu>
-
-                    {/* RASTREADOR */}
-                    <MenuItem
-                        icon={<Clock3 size={22} />}
-                        onClick={() => irA("/app/rastreador")}
-                        active={esActivo("/app/rastreador")}
-                    >
-                        RASTREADOR
-                    </MenuItem>
-
-                    {/* ASISTENCIA — disponible para todos los usuarios */}
-                    <MenuItem
-                        icon={<UserCheck size={22} />}
-                        onClick={() => irA("/app/asistencia")}
-                        active={location.pathname === "/app/asistencia"}
-                    >
-                        ASISTENCIA
-                    </MenuItem>
-
-                    {!collapsed && !esMovil && (
-                        <div className="menu-section">ANALIZAR</div>
-                    )}
-                    {esMovil && (
-                        <div className="menu-section">ANALIZAR</div>
-                    )}
-
-                    {/* PANEL */}
-                    <MenuItem
-                        icon={<LayoutDashboard size={22} />}
-                        onClick={() => irA("/app/panel")}
-                        active={esActivo("/app/panel")}
-                    >
-                        PANEL
-                    </MenuItem>
-
-                    {/* INFORMES */}
-                    <MenuItem
-                        icon={<ChartNoAxesColumnIncreasing size={22} />}
-                        onClick={() => irA("/app/informes")}
-                        active={esActivo("/app/informes")}
-                    >
-                        INFORMES
-                    </MenuItem>
-
-                    {!collapsed && !esMovil && (
-                        <div className="menu-section">GESTIONAR</div>
-                    )}
-                    {esMovil && (
-                        <div className="menu-section">GESTIONAR</div>
-                    )}
-
-                    {/* PROYECTOS */}
-                    <MenuItem
-                        icon={<LayoutDashboard size={22} />}
-                        onClick={() => irA("/app/proyectos")}
-                        active={esActivo("/app/proyectos")}
-                    >
-                        PROYECTOS
-                    </MenuItem>
-
-                    {/* EQUIPO */}
-                    <MenuItem
-                        icon={<Users size={22} />}
-                        onClick={() => irA("/app/equipo")}
-                        active={esActivo("/app/equipo")}
-                    >
-                        EQUIPO
-                    </MenuItem>
-
-                    {/* CLIENTES */}
-                    <MenuItem
-                        icon={<CircleUserRound size={22} />}
-                        onClick={() => irA("/app/clientes")}
-                        active={esActivo("/app/clientes")}
-                    >
-                        CLIENTES
-                    </MenuItem>
-
-                    {/* ETIQUETAS */}
-                    <MenuItem
-                        icon={<Tag size={22} />}
-                        onClick={() => irA("/app/etiquetas")}
-                        active={esActivo("/app/etiquetas")}
-                    >
-                        ETIQUETAS
-                    </MenuItem>
-
-                    {/* GESTIÓN DE USUARIOS (SOLO ADMINISTRADORES) */}
-                    {esAdmin && (
-                        <MenuItem
-                            icon={<UserCog size={22} />}
-                            onClick={() => irA("/app/gestion-usuarios")}
-                            active={esActivo("/app/gestion-usuarios")}
-                        >
-                            USUARIOS
-                        </MenuItem>
-                    )}
-
-                    {esAdmin && (
-                        <MenuItem
-                            icon={<FileText size={22} />}
-                            onClick={() => irA("/app/auditoria")}
-                            active={esActivo("/app/auditoria")}
-                        >
-                            AUDITORÍA
-                        </MenuItem>
-                    )}
-
-                    {esAdmin && (
-                        <MenuItem
-                            icon={<UserCheck size={22} />}
-                            onClick={() => irA("/app/asistencia/admin")}
-                            active={esActivo("/app/asistencia/admin")}
-                        >
-                            CONTROL ASISTENCIA
-                        </MenuItem>
-                    )}
-
-                    {esAdmin && (
-                        <MenuItem
-                            icon={<ClipboardList size={22} />}
-                            onClick={() => irA("/app/justificaciones")}
-                            active={esActivo("/app/justificaciones")}
-                        >
-                            JUSTIFICACIONES
-                        </MenuItem>
-                    )}
-
-                </Menu>
-
-                {/* BOTÓN CONTRAER */}
-                {!esMovil && (
-                    <button
-                        type="button"
-                        className="sidebar-toggle"
-                        onClick={() => setCollapsed(!collapsed)}
-                    >
-                        {collapsed ? <ChevronsRight size={14} /> : <ChevronsLeft size={14} />}
-                    </button>
-                )}
-            </ProSidebar>
-
-            {/* BOTÓN FLOTANTE MÓVIL */}
-            {esMovil && (
-                <button
-                    className="sidebar-toggle-movil"
-                    onClick={() => setMovilAbierto(!movilAbierto)}
-                    aria-label="Abrir menú"
-                >
-                    {movilAbierto ? "‹‹" : "››"}
-                </button>
-            )}
-        </div>
-    );
+              <Icon size={16} />
+              <span>{item.label}</span>
+            </button>
+          );
+        })}
+      </nav>
+    </aside>
+  );
 }
-
-export default Sidebar;

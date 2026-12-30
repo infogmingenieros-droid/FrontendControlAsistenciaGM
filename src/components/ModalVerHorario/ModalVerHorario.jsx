@@ -29,10 +29,6 @@ const ModalVerHorario = ({
     const editar = onEditar || onEdit || cerrar;
 
     useEffect(() => {
-        console.log("ModalVerHorario - horario recibido:", horario);
-    }, [horario]);
-
-    useEffect(() => {
         const overflowOriginal = document.body.style.overflow;
         document.body.style.overflow = "hidden";
         const manejarTecla = (evento) => {
@@ -108,8 +104,7 @@ const ModalVerHorario = ({
             });
             pdf.addImage(base64, "PNG", 0, 0, anchoPagina, altoPagina, "", "FAST");
             pdf.save("horario-trabajo.pdf");
-        } catch (error) {
-            console.error("Error al descargar PDF:", error);
+        } catch {
             toast.error("No se pudo descargar el horario. Intenta de nuevo.");
         } finally {
             setDescargando(false);

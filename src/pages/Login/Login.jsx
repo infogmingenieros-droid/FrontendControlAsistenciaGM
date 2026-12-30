@@ -33,13 +33,6 @@ function Login() {
         password
       );
 
-
-      console.log(
-        "Usuario autenticado:",
-        respuesta
-      );
-
-
       localStorage.setItem(
         "token",
         respuesta.access_token

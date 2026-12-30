@@ -68,16 +68,9 @@ function Register() {
         try {
 
 
-            const respuesta = await register(nuevoUsuario);
+            await register(nuevoUsuario);
 
-
-            console.log(
-                "Usuario registrado:",
-                respuesta
-            );
-
-
-            setError("");
+setError("");
 
 
             toast.success("Registro correcto");

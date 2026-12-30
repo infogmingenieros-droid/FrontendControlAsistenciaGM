@@ -269,7 +269,6 @@ const ModalJustificacion = ({
             vistaPreviaRef.current = url;
             setArchivo(archivoComprimido);
             setVistaPrevia(url);
-            console.log("archivo optimizado:", archivoComprimido);
         } catch {
             if (numeroCompresion === compresionArchivoRef.current) {
                 setErrores((actuales) => ({
@@ -310,7 +309,6 @@ const ModalJustificacion = ({
 
         setEnviando(true);
         try {
-            console.log("archivo seleccionado:", archivo);
             const datos = {
                 tipo: form.tipo,
                 fecha: form.fecha,

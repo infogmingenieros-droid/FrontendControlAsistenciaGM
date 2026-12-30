@@ -33,7 +33,6 @@ function Clientes() {
         try {
             const data = await obtenerClientes();
 
-            console.log("Clientes backend:", data);
 
             setClientes(
                 data.map(c => ({
@@ -48,7 +47,6 @@ function Clientes() {
                 }))
             );
         } catch (error) {
-            console.error("Error cargando clientes", error);
             toast.error("No se pudieron cargar los clientes");
         }
     };
@@ -89,7 +87,6 @@ function Clientes() {
             toast.success("Cliente archivado");
 
         } catch (error) {
-            console.error("Error archivando cliente", error);
             toast.error(error.response?.data?.detail || "No se pudo archivar el cliente");
         }
     };
@@ -112,7 +109,6 @@ function Clientes() {
             toast.success("Cliente restaurado");
 
         } catch (error) {
-            console.error("Error restaurando cliente", error);
             toast.error(error.response?.data?.detail || "No se pudo restaurar el cliente");
         }
     };
@@ -138,7 +134,6 @@ function Clientes() {
             toast.success("Cliente eliminado");
 
         } catch (error) {
-            console.error("Error eliminando cliente", error);
             toast.error(error.response?.data?.detail || "No se pudo eliminar el cliente");
         }
     };
@@ -263,7 +258,6 @@ function Clientes() {
                             setMostrarModal(false);
                             setClienteEditar(null);
                         } catch (error) {
-                            console.error("Error guardando cliente", error);
                             toast.error(error.response?.data?.detail || "No se pudo guardar el cliente");
                         }
                     }}

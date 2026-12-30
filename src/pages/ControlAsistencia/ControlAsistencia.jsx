@@ -15,7 +15,7 @@ import { construirUrlAvatar } from "../../hooks/useUsuarioActual";
 import ModalVerHorarioAdmin from "../../components/ModalVerHorarioAdmin/ModalVerHorarioAdmin";
 import ModalVerJustificacion from "../../components/ModalVerJustificacion/ModalVerJustificacion";
 import { EVENTO_JUSTIFICACIONES_ACTUALIZADAS } from "../../services/justificacionesService";
-import "./AsistenciaAdmin.css";
+import "./ControlAsistencia.css";
 
 // ── Formateadores ─────────────────────────────────────
 const formatearHora = (iso) => iso
@@ -239,7 +239,7 @@ const TarjetaUsuario = ({ fila, onVerHorario, justificacion, onVerJustificacion 
 };
 
 // ── Componente principal ──────────────────────────────
-const AsistenciaAdmin = () => {
+const ControlAsistencia = () => {
     const esMovil = useEsMovil();
     const [fecha, setFecha] = useState(() => obtenerFechaLocal());
     const [filas, setFilas] = useState([]);
@@ -281,10 +281,6 @@ const AsistenciaAdmin = () => {
 
                 if (cancelado) return;
                 const normalizadas = (Array.isArray(data) ? data : []).map((r) => {
-                    // TEMPORAL: inspeccionar los campos reales que envía el backend.
-                    if (tipo !== "polling") {
-                        console.log("[AsistenciaAdmin] fila backend:", r);
-                    }
                     return {
                         id: r.usuario_id,
                         nombre: (r.usuario_nombre || "").split(" ")[0] || "",
@@ -506,7 +502,6 @@ const AsistenciaAdmin = () => {
                         lang="es-PE"
                         value={fecha}
                         onChange={(e) => {
-                            console.log("Fecha seleccionada:", e.target.value);
                             setFecha(e.target.value);
                         }}
                         onClick={abrirCalendario}
@@ -726,4 +721,4 @@ const AsistenciaAdmin = () => {
     );
 };
 
-export default AsistenciaAdmin;
+export default ControlAsistencia;

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 
 import ProyectoTable from "./ProyectoTable";
@@ -33,64 +33,56 @@ function ProyectosComp() {
     const [clienteFiltro, setClienteFiltro] = useState("TODOS");
 
     const [cargando, setCargando] = useState(true);
+    const cargaInicialRef = useRef(false);
 
 
     useEffect(() => {
-        cargarTodo();
-    }, []);
+        // En React 18 StrictMode (dev) los efectos se montan dos veces.
+        // Este guard evita disparar la carga inicial duplicada.
+        if (cargaInicialRef.current) return;
+        cargaInicialRef.current = true;
 
+        let cancelado = false;
 
-    const cargarTodo = async () => {
-        try {
+        const cargarTodo = async () => {
             setCargando(true);
+            try {
+                const [dataProyectos, dataClientes] = await Promise.all([
+                    obtenerProyectos({ estado: "todo" }),
+                    obtenerClientes(),
+                ]);
 
-            await Promise.all([
-                cargarProyectos(),
-                cargarClientes()
-            ]);
-        } finally {
-            setCargando(false);
-        }
-    };
+                if (cancelado) return;
 
+                setProyectos(
+                    dataProyectos.map(p => ({
+                        id: p.id,
+                        nombre: p.nombre,
+                        descripcion: p.descripcion || "",
+                        cliente_id: p.cliente_id,
+                        cliente: p.nombre_cliente || "Sin cliente",
+                        estado: p.estado,
+                        color: p.color || "#10b981",
+                        archivado: p.archivado,
+                        horas_registradas: p.horas_registradas ?? 0,  
+                        segundos_registrados: p.segundos_registrados ?? 0, 
+                        favorito: false
+                    }))
+                );
+                setClientes(dataClientes);
+            } catch (error) {
+                if (cancelado) return;
+                toast.error(error?.mensajeAmigable || "No se pudieron cargar los proyectos");
+            } finally {
+                if (!cancelado) setCargando(false);
+            }
+        };
 
-    const cargarProyectos = async () => {
-        try {
-            const data = await obtenerProyectos({ estado: "todo" });
-
-            console.log("Proyectos backend:", data);
-
-            setProyectos(
-                data.map(p => ({
-                    id: p.id,
-                    nombre: p.nombre,
-                    descripcion: p.descripcion || "",
-                    cliente_id: p.cliente_id,
-                    cliente: p.nombre_cliente || "Sin cliente",
-                    estado: p.estado,
-                    color: p.color || "#10b981",
-                    archivado: p.archivado,
-                    horas_registradas: p.horas_registradas ?? 0,  
-                    segundos_registrados: p.segundos_registrados ?? 0, 
-                    favorito: false
-                }))
-            );
-        } catch (error) {
-            console.error("Error cargando proyectos", error);
-            toast.error("No se pudieron cargar los proyectos");
-        }
-    };
-
-
-    const cargarClientes = async () => {
-        try {
-            const data = await obtenerClientes();
-            setClientes(data);
-        } catch (error) {
-            console.error("Error cargando clientes", error);
-            toast.error("No se pudieron cargar los clientes");
-        }
-    };
+        void cargarTodo();
+        return () => {
+            cancelado = true;
+        };
+    }, []);
 
 
     const proyectosFiltrados = proyectos.filter((p) => {
@@ -124,7 +116,6 @@ function ProyectosComp() {
             );
             toast.success("Proyecto archivado");
         } catch (error) {
-            console.error("Error archivando proyecto", error);
             toast.error(error.response?.data?.detail || "No se pudo archivar");
         }
     };
@@ -142,7 +133,6 @@ function ProyectosComp() {
             );
             toast.success("Proyecto restaurado");
         } catch (error) {
-            console.error("Error restaurando proyecto", error);
             toast.error(error.response?.data?.detail || "No se pudo restaurar");
         }
     };
@@ -156,7 +146,6 @@ function ProyectosComp() {
             setProyectos(prev => prev.filter(p => p.id !== id));
             toast.success("Proyecto eliminado");
         } catch (error) {
-            console.error("Error eliminando proyecto", error);
             toast.error(error.response?.data?.detail || "No se pudo eliminar");
         }
     };
@@ -280,7 +269,6 @@ function ProyectosComp() {
                                 setMostrarModal(false);
                                 setProyectoEditar(null);
                             } catch (error) {
-                                console.error("Error guardando proyecto", error);
                                 toast.error(error.response?.data?.detail || "No se pudo guardar el proyecto");
                             }
                         }}

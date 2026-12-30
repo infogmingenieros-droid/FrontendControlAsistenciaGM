@@ -52,10 +52,6 @@ function Etiquetas() {
             const data = await obtenerEtiquetas();
 
 
-            console.log(
-                "Etiquetas backend:",
-                data
-            );
 
 
             setEtiquetas(
@@ -78,10 +74,6 @@ function Etiquetas() {
 
         } catch (error) {
 
-            console.error(
-                "Error cargando etiquetas",
-                error
-            );
 
             toast.error("No se pudieron cargar las etiquetas");
 
@@ -151,7 +143,6 @@ function Etiquetas() {
             toast.success("Etiqueta archivada");
 
         } catch (error) {
-            console.error("Error archivando etiqueta", error);
             toast.error("No se pudo archivar la etiqueta");
         }
     };
@@ -172,7 +163,6 @@ function Etiquetas() {
             toast.success("Etiqueta restaurada");
 
         } catch (error) {
-            console.error("Error restaurando etiqueta", error);
             toast.error("No se pudo restaurar la etiqueta");
         }
     };
@@ -198,7 +188,6 @@ function Etiquetas() {
             toast.success("Etiqueta eliminada");
 
         } catch (error) {
-            console.error("Error eliminando etiqueta", error);
             toast.error("No se pudo eliminar la etiqueta");
         }
     };
@@ -423,10 +412,6 @@ function Etiquetas() {
                         catch (error) {
 
 
-                            console.error(
-                                "Error guardando etiqueta",
-                                error
-                            );
 
 
                             toast.error(

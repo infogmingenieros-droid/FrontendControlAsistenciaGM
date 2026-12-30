@@ -26,17 +26,73 @@ let resumenHorasCache = null;
 let resumenHorasExpira = 0;
 let resumenHorasEnCurso = null;
 
-export function obtenerFechaLocal() {
-    const ahora = new Date();
-    const año = ahora.getFullYear();
-    const mes = String(ahora.getMonth() + 1).padStart(2, "0");
-    const dia = String(ahora.getDate()).padStart(2, "0");
-    return `${año}-${mes}-${dia}`;
+let hoyEnCurso = null;
+let hoyFallosConsecutivos = 0;
+let hoyPausadoHasta = 0;
+const MAX_FALLOS_HOY = 3;
+const BACKOFF_BASE_HOY_MS = 5000;
+const PAUSA_CIRCUITO_HOY_MS = 120000;
+
+export function resetearEstadoRegistrosHoy() {
+    hoyFallosConsecutivos = 0;
+    hoyPausadoHasta = 0;
 }
 
-export async function obtenerRegistrosHoy() {
-    const response = await axios.get(`${API_URL}/hoy`, getConfig());
-    return response.data;
+export function obtenerFechaLocal() {
+    const ahora = new Date();
+    const anio = ahora.getFullYear();
+    const mes = String(ahora.getMonth() + 1).padStart(2, "0");
+    const dia = String(ahora.getDate()).padStart(2, "0");
+    return `${anio}-${mes}-${dia}`;
+}
+
+export async function obtenerRegistrosHoy({ forzar = false } = {}) {
+    if (forzar) {
+        hoyPausadoHasta = 0;
+    }
+
+    const ahora = Date.now();
+    if (ahora < hoyPausadoHasta) {
+        const error = new Error(
+            "El servicio de asistencia está pausado temporalmente tras varios errores. Reintenta en unos segundos."
+        );
+        error.esCircuitoAbierto = true;
+        error.mensajeAmigable = error.message;
+        throw error;
+    }
+
+    if (hoyEnCurso) {
+        return hoyEnCurso;
+    }
+
+    hoyEnCurso = axios
+        .get(`${API_URL}/hoy`, getConfig())
+        .then((response) => {
+            hoyFallosConsecutivos = 0;
+            hoyPausadoHasta = 0;
+            return response.data;
+        })
+        .catch((error) => {
+            const status = error?.response?.status;
+            if (!error?.response || status >= 500) {
+                hoyFallosConsecutivos += 1;
+                const backoff = Math.min(
+                    PAUSA_CIRCUITO_HOY_MS,
+                    BACKOFF_BASE_HOY_MS * 2 ** (hoyFallosConsecutivos - 1)
+                );
+                hoyPausadoHasta =
+                    Date.now() +
+                    (hoyFallosConsecutivos >= MAX_FALLOS_HOY
+                        ? PAUSA_CIRCUITO_HOY_MS
+                        : backoff);
+            }
+            throw error;
+        })
+        .finally(() => {
+            hoyEnCurso = null;
+        });
+
+    return hoyEnCurso;
 }
 
 export async function obtenerResumenHoras() {
@@ -97,8 +153,6 @@ const primerNumero = (...valores) => {
     return null;
 };
 
-// Interpreta la respuesta al fichar. El cálculo de la tolerancia lo hace el
-// backend: aquí solo se leen el estado del día y los minutos de tardanza.
 export function interpretarMarcaje(respuesta) {
     if (!respuesta || typeof respuesta !== "object") return null;
 
@@ -128,6 +182,17 @@ export function interpretarMarcaje(respuesta) {
             || entrada?.hora
             || null,
     };
+}
+
+export async function iniciarBloque(notas = "") {
+    const response = await axios.post(`${API_URL}/bloque/iniciar`, { notas }, getConfig());
+    invalidarResumenHoras();
+    return response.data;
+}
+
+export async function enviarHeartbeat(sesionId) {
+    const response = await axios.post(`${API_URL}/bloque/heartbeat`, { sesion_id: sesionId }, getConfig());
+    return response.data;
 }
 
 export async function obtenerResumenAdminHoy() {

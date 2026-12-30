@@ -175,9 +175,7 @@ function Rastreador() {
             });
 
             setRegistros(transformados);
-        } catch (error) {
-            console.error("Error cargando historial", error);
-        }
+        } catch { /* sin log ruidoso */ }
     };
 
 
@@ -185,9 +183,7 @@ function Rastreador() {
         try {
             const data = await obtenerEtiquetas();
             setEtiquetas(data);
-        } catch (error) {
-            console.error("Error cargando etiquetas", error);
-        }
+        } catch { /* sin log ruidoso */ }
     };
 
 
@@ -266,7 +262,6 @@ function Rastreador() {
             );
 
         } catch (error) {
-            console.error("Error recuperando actividad activa", error);
 
             if (error.response?.status === 404) {
                 const habiaTimer = eraActivoRef.current;
@@ -369,9 +364,7 @@ function Rastreador() {
 
                 await recuperarActividadActiva();
 
-            } catch (err) {
-                console.error("Error en heartbeat:", err);
-            }
+            } catch { /* sin log ruidoso */ }
         };
 
         sincronizar();
@@ -444,7 +437,6 @@ function Rastreador() {
             toast.success("Temporizador iniciado");
 
         } catch (error) {
-            console.error("Error iniciando tiempo", error);
 
             const status = error.response?.status;
             if (status === 401 || status === 403) {
@@ -490,7 +482,6 @@ function Rastreador() {
             toast.success("Actividad detenida");
 
         } catch (error) {
-            console.error("Error deteniendo tiempo", error);
 
             const status = error.response?.status;
 
@@ -512,9 +503,6 @@ function Rastreador() {
                 return;
             }
 
-            console.warn(
-                "El temporizador ya no existía en el servidor. Limpiando estado local."
-            );
         }
 
         localStorage.removeItem("actividad_activa");
@@ -587,7 +575,6 @@ function Rastreador() {
             toast.success("Temporizador iniciado");
 
         } catch (error) {
-            console.error("Error continuando registro", error);
 
             const status = error.response?.status;
             if (status === 401 || status === 403) {
@@ -637,7 +624,6 @@ function Rastreador() {
             toast.success("Actividad eliminada");
 
         } catch (error) {
-            console.error("Error eliminando registro", error);
 
             const status = error.response?.status;
             if (status === 401 || status === 403) {

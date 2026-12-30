@@ -16,11 +16,11 @@ axios.defaults.timeout = TIMEOUT_MS;
 let redirigiendo = false;
 
 // Códigos que significan "no hubo respuesta del servidor"
-const CODIGOS_RED = ["ERR_NETWORK", "ECONNABORTED", "ETIMEDOUT", "ERR_BAD_RESPONSE"];
+const CODIGOS_RED = ["ERR_NETWORK", "ECONNABORTED", "ETIMEDOUT"];
 
 function esErrorDeRed(error) {
-    if (!error.response) return true;
-    return CODIGOS_RED.includes(error.code);
+    if (error.response) return false;
+    return !error.response || CODIGOS_RED.includes(error.code);
 }
 
 /**

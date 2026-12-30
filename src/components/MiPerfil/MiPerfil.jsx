@@ -138,7 +138,6 @@ const MiPerfil = () => {
             setCargando(true);
             try {
                 const respuesta = normalizarPerfil(await obtenerMiPerfil());
-                console.log("[MiPerfil] GET fecha_inicio_practicas:", respuesta.fecha_inicio_practicas);
                 if (!activo) return;
                 setDatos(respuesta);
                 setOriginales(respuesta);
@@ -226,15 +225,10 @@ const MiPerfil = () => {
             puesto: datos.puesto.trim() || null,
         };
 
-        console.log("[MiPerfil] PUT fecha_inicio_practicas:", payload.fecha_inicio_practicas);
         setGuardando(true);
         try {
             const respuesta = await actualizarMiPerfil(payload);
             const actualizado = normalizarPerfil({ ...datos, ...respuesta });
-            console.log(
-                "[MiPerfil] PUT respuesta fecha_inicio_practicas:",
-                actualizado.fecha_inicio_practicas
-            );
             setDatos(actualizado);
             setOriginales(actualizado);
             setEditando(false);

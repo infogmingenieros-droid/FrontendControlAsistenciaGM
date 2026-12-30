@@ -3,7 +3,7 @@ import React, { useEffect } from "react";
 import { CheckCircle2, XCircle, AlertTriangle, Info, X } from "lucide-react";
 import "./Toast.css";
 
-const Toast = ({ abierto, tipo = "info", mensaje, onCerrar, duracion = 3500 }) => {
+const Toast = ({ abierto, tipo = "info", mensaje, onCerrar, duracion = 10000 }) => {
     useEffect(() => {
         if (!abierto) return;
         const timer = setTimeout(() => {

@@ -88,8 +88,6 @@ export async function crearJustificacion(datos) {
                 }
             });
             formData.append("evidencia", evidencia);
-            console.log("archivo enviado:", evidencia);
-            console.log("tipoSeleccionado:", tipoSeleccionado);
             payload = formData;
         } else {
             const { evidencia: _evidencia, ...datosJson } = payload;
