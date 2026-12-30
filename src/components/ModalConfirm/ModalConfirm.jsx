@@ -1,95 +1,79 @@
-import React, { useEffect, useState } from "react";
-import "./ModalConfirm.css";
+import { useState } from "react";
+import Button from "../../shared/Button";
+import Modal from "../../shared/Modal";
 
-const ModalConfirm = ({
-    abierto,
-    titulo = "¿Estás seguro?",
-    mensaje,
-    textoConfirmar = "Confirmar",
-    textoCancelar = "Cancelar",
-    tipo = "danger", // "danger" | "warning" | "info"
-    onConfirmar,
-    onCancelar,
-    requiereComentario = false,
-}) => {
-    const [comentario, setComentario] = useState("");
-    const [errorComentario, setErrorComentario] = useState("");
+export default function ModalConfirm({
+  abierto,
+  titulo = "¿Estás seguro?",
+  mensaje,
+  textoConfirmar = "Confirmar",
+  textoCancelar = "Cancelar",
+  onConfirmar,
+  onCancelar,
+  requiereComentario = false,
+}) {
+  const [comentario, setComentario] = useState("");
+  const [errorComentario, setErrorComentario] = useState("");
 
-    useEffect(() => {
-        if (!abierto) {
-            setComentario("");
-            setErrorComentario("");
-        }
-    }, [abierto]);
+  const limpiar = () => {
+    setComentario("");
+    setErrorComentario("");
+  };
 
-    if (!abierto) return null;
+  const cancelar = () => {
+    limpiar();
+    onCancelar?.();
+  };
 
-    const confirmar = () => {
-        if (requiereComentario && !comentario.trim()) {
-            setErrorComentario("El comentario es obligatorio");
-            return;
-        }
+  const confirmar = () => {
+    if (requiereComentario && !comentario.trim()) {
+      setErrorComentario("El comentario es obligatorio");
+      return;
+    }
+    const texto = comentario.trim();
+    limpiar();
+    onConfirmar?.(requiereComentario ? texto : undefined);
+  };
 
-        setErrorComentario("");
-        onConfirmar?.(requiereComentario ? comentario.trim() : undefined);
-    };
-
-    return (
-        <div className="modal-confirm-overlay" onClick={onCancelar}>
-            <div
-                className={`modal-confirm modal-confirm-${tipo}`}
-                onClick={(e) => e.stopPropagation()}
-            >
-                <div className="modal-confirm-header">
-                    <h3>{titulo}</h3>
-                </div>
-
-                <div className="modal-confirm-body">
-                    {typeof mensaje === "string" ? (
-                        <p>{mensaje}</p>
-                    ) : (
-                        mensaje
-                    )}
-                    {requiereComentario && (
-                        <label className="modal-confirm-comentario">
-                            Comentario
-                            <textarea
-                                value={comentario}
-                                onChange={(evento) => {
-                                    setComentario(evento.target.value);
-                                    if (evento.target.value.trim()) setErrorComentario("");
-                                }}
-                                rows={4}
-                                aria-invalid={Boolean(errorComentario)}
-                            />
-                            {errorComentario && (
-                                <span className="modal-confirm-error" role="alert">
-                                    {errorComentario}
-                                </span>
-                            )}
-                        </label>
-                    )}
-                </div>
-
-                <div className="modal-confirm-footer">
-                    <button
-                        type="button"
-                        className="btn-confirm-cancelar"
-                        onClick={onCancelar}
-                    >
-                        {textoCancelar}
-                    </button>
-                    <button
-                        type="button"
-                        className={`btn-confirm-aceptar btn-confirm-${tipo}`}
-                        onClick={confirmar}
-                    >
-                        {textoConfirmar}
-                    </button>
-                </div>
-            </div>
-        </div>
-    );
-};
-
-export default ModalConfirm;
+  return (
+    <Modal
+      abierto={abierto}
+      titulo={titulo}
+      onCerrar={cancelar}
+      className="max-w-lg"
+    >
+      <div className="px-5 py-4 text-sm leading-relaxed text-steel-300">
+        {typeof mensaje === "string" ? (
+          <p className="m-0">{mensaje}</p>
+        ) : (
+          mensaje
+        )}
+        {requiereComentario && (
+          <label className="mt-3 flex flex-col gap-2 text-steel-200">
+            Comentario
+            <textarea
+              value={comentario}
+              onChange={(evento) => {
+                setComentario(evento.target.value);
+                if (evento.target.value.trim()) setErrorComentario("");
+              }}
+              rows={4}
+              className="w-full resize-y rounded-xl border border-steel-700 bg-steel-850 p-3 text-sm text-steel-100 outline-none focus:border-steel-400"
+            />
+            {errorComentario && (
+              <span className="text-xs text-red-400">
+                {errorComentario}
+              </span>
+            )}
+          </label>
+        )}
+      </div>
+      <div className="flex justify-end gap-2 border-t border-steel-800 px-5 py-4">
+        <Button variant="secondary" onClick={cancelar}>
+          {textoCancelar}
+        </Button>
+        <Button onClick={confirmar}>{textoConfirmar}</Button>
+      </div>
+    </Modal>
+  );
+}

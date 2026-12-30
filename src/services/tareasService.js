@@ -8,11 +8,6 @@ const getConfig = () => ({
     }
 });
 
-
-// =============================
-// LISTAR TAREAS DE UN PROYECTO
-// =============================
-
 export const obtenerTareasProyecto = async (proyectoId) => {
     const response = await axios.get(
         `${API_URL}/rastreador/tareas?proyecto_id=${proyectoId}`,
@@ -20,11 +15,6 @@ export const obtenerTareasProyecto = async (proyectoId) => {
     );
     return response.data;
 };
-
-
-// =============================
-// CREAR TAREA
-// =============================
 
 export const crearTarea = async (datos) => {
     const response = await axios.post(
@@ -35,11 +25,6 @@ export const crearTarea = async (datos) => {
     return response.data;
 };
 
-
-// =============================
-// ACTUALIZAR TAREA
-// =============================
-
 export const actualizarTareaAPI = async (id, datos) => {
     const response = await axios.put(
         `${API_URL}/rastreador/tareas/${id}`,
@@ -49,22 +34,12 @@ export const actualizarTareaAPI = async (id, datos) => {
     return response.data;
 };
 
-
-// =============================
-// ELIMINAR TAREA
-// =============================
-
 export const eliminarTareaAPI = async (id) => {
     await axios.delete(
         `${API_URL}/rastreador/tareas/${id}`,
         getConfig()
     );
 };
-
-
-// =============================
-// ASIGNAR MIEMBRO A TAREA
-// =============================
 
 export const asignarMiembroTareaAPI = async (tareaId, miembroId) => {
     const response = await axios.post(
@@ -75,11 +50,6 @@ export const asignarMiembroTareaAPI = async (tareaId, miembroId) => {
     return response.data;
 };
 
-
-// =============================
-// DESASIGNAR MIEMBRO DE TAREA
-// =============================
-
 export const desasignarMiembroTareaAPI = async (tareaId, miembroId) => {
     const response = await axios.delete(
         `${API_URL}/rastreador/tareas/${tareaId}/miembros/${miembroId}`,
@@ -87,13 +57,8 @@ export const desasignarMiembroTareaAPI = async (tareaId, miembroId) => {
     );
     return response.data;
 };
-// =============================
-// RASTREADOR - TIEMPO
-// =============================
 
-// Iniciar temporizador
 export const iniciarTiempoAPI = async (datos) => {
-    // datos = { proyecto_id, tarea_id, descripcion }
     const response = await axios.post(
         `${API_URL}/rastreador/tiempo/iniciar`,
         datos,
@@ -102,7 +67,6 @@ export const iniciarTiempoAPI = async (datos) => {
     return response.data;
 };
 
-// Detener temporizador
 export const detenerTiempoAPI = async () => {
     const response = await axios.post(
         `${API_URL}/rastreador/tiempo/detener`,
@@ -112,7 +76,6 @@ export const detenerTiempoAPI = async () => {
     return response.data;
 };
 
-// Consultar temporizador activo
 export const obtenerTiempoActivoAPI = async () => {
     const response = await axios.get(
         `${API_URL}/rastreador/tiempo/activo`,
@@ -121,7 +84,6 @@ export const obtenerTiempoActivoAPI = async () => {
     return response.data;
 };
 
-// Historial de tiempos
 export const obtenerHistorialTiemposAPI = async (filtros = {}) => {
     const params = new URLSearchParams();
     if (filtros.proyecto_id) params.append("proyecto_id", filtros.proyecto_id);
@@ -135,13 +97,13 @@ export const obtenerHistorialTiemposAPI = async (filtros = {}) => {
     return response.data;
 };
 
-// Eliminar registro de tiempo
 export const eliminarTiempoAPI = async (id) => {
     await axios.delete(
         `${API_URL}/rastreador/tiempo/${id}`,
         getConfig()
     );
 };
+
 export async function editarTiempoAdmin(registroId, datos) {
     const token = localStorage.getItem("token");
 

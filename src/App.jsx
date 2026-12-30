@@ -10,8 +10,8 @@ import ControlAsistencia from "./pages/ControlAsistencia/ControlAsistencia.jsx";
 import Auditoria from "./pages/Auditoria/Auditoria.jsx";
 import Clientes from "./pages/Clientes/Clientes.jsx";
 import Equipo from "./pages/Equipo/Equipo.jsx";
-import Etiquetas from "./pages/Etiquetas/Etiquetas.jsx";
-import GestionUsuarios from "./pages/GestionUsuarios/GestionUsuarios.jsx";
+import Etiquetas from "./pages/etiquetas/Etiquetas.jsx";
+import Usuarios from "./pages/usuarios/Usuarios.jsx";
 import InformesPage from "./pages/Informes/InformesPage.jsx";
 import Justificaciones from "./pages/Justificaciones/Justificaciones.jsx";
 import MisJustificaciones from "./pages/MisJustificaciones/MisJustificaciones.jsx";
@@ -19,7 +19,7 @@ import Login from "./pages/Login/Login.jsx";
 import Panel from "./pages/Modulo-Panel/Panel.jsx";
 import DetalleProyecto from "./pages/Proyectos/DetalleProyecto/DetalleProyecto.jsx";
 import Proyectos from "./pages/Proyectos/Proyectos.jsx";
-import Rastreador from "./pages/Rastreador/Rastreador.jsx";
+import Rastreador from "./pages/rastreador/Rastreador.jsx";
 import Register from "./pages/Register/Register.jsx";
 
 const TOAST_OPTIONS = {
@@ -64,7 +64,7 @@ function App() {
             <Route path="rastreador" element={<Rastreador />} />
             <Route path="panel" element={<Panel />} />
             <Route path="informes" element={<InformesPage />} />
-            <Route path="gestion-usuarios" element={<GestionUsuarios />} />
+            <Route path="usuarios" element={<Usuarios />} />
             <Route path="auditoria" element={<Auditoria />} />
             <Route path="asistencia" element={<Asistencia />} />
             <Route path="mis-justificaciones" element={<MisJustificaciones />} />

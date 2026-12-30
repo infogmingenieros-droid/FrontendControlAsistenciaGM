@@ -32,7 +32,7 @@ const items = [
 ];
 
 const adminItems = [
-  { to: "/app/gestion-usuarios", label: "Usuarios", icon: UserCog },
+  { to: "/app/usuarios", label: "Usuarios", icon: UserCog },
   { to: "/app/auditoria", label: "Auditoría", icon: FileText },
   { to: "/app/asistencia/admin", label: "Control asistencia", icon: UserCheck },
   { to: "/app/justificaciones", label: "Justificaciones", icon: ClipboardList },
@@ -53,7 +53,7 @@ export default function Sidebar({ usuario }) {
           onClick={() => navigate("/app/rastreador")}
           className="flex cursor-pointer items-center gap-2.5 border-0 bg-transparent px-2 text-left text-sm font-medium text-steel-100"
         >
-          <img src={logoGM} alt="" className="h-7 w-auto object-contain" />
+          <img src={logoGM} className="h-7 w-auto object-contain" />
         </button>
       </div>
       <nav className="flex flex-1 flex-col gap-1 overflow-y-auto px-3 py-3">

@@ -1,8 +1,4 @@
-import {
-  ArrowUUpLeft,
-  CalendarBlank,
-  Clock,
-} from "@phosphor-icons/react";
+import { ArrowUUpLeft, CalendarBlank, Clock } from "@phosphor-icons/react";
 import AlertaTardanza from "../../components/AlertaTardanza/AlertaTardanza";
 import ModalJustificacion from "../../components/ModalJustificacion/ModalJustificacion";
 import ProgresoHoras from "../../components/ProgresoHoras/ProgresoHoras";
@@ -57,7 +53,7 @@ function Asistencia() {
     .split(" ");
 
   return (
-    <div className="mx-auto w-full text-steel-200">
+    <div className="mx-auto max-w-7xl w-full text-steel-200">
       <div className="mb-5 flex flex-col gap-0.5">
         <h1 className="m-0 text-2xl font-medium text-steel-50">
           Mi asistencia
@@ -113,7 +109,8 @@ function Asistencia() {
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             {ACCIONES.map(
               ({ tipo, titulo, descripcion, icono: Icono, estilo }) => {
-                const habilitado = esHoy && validarAccion(tipo, registrosHoy, estadoHoy);
+                const habilitado =
+                  esHoy && validarAccion(tipo, registrosHoy, estadoHoy);
                 const deshabilitado =
                   !habilitado ||
                   accionEnProceso ||
@@ -127,7 +124,7 @@ function Asistencia() {
                     onClick={() => registrar(tipo)}
                     className={`flex min-h-20 items-center gap-3 rounded-lg p-3.5 text-left ${
                       deshabilitado
-                        ? "cursor-not-allowed bg-steel-850 text-steel-500"
+                        ? "cursor-not-allowed bg-steel-900 text-steel-500"
                         : `cursor-pointer ${estilo}`
                     }`}
                   >
@@ -254,7 +251,9 @@ function Asistencia() {
                         className="rounded-lg bg-steel-850 p-3.5"
                       >
                         <div className="mb-2.5 border-b border-steel-800 pb-2 text-sm font-medium text-steel-100">
-                          {esHoy ? `Bloque ${idx + 1}` : formatearFechaCorta(fechaVista)}
+                          {esHoy
+                            ? `Bloque ${idx + 1}`
+                            : formatearFechaCorta(fechaVista)}
                         </div>
                         <div className="flex flex-col gap-2 text-sm">
                           <div className="flex items-center justify-between gap-3">
