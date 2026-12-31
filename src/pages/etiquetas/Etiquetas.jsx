@@ -1,5 +1,7 @@
+import { Plus } from "lucide-react";
+import Button from "../../shared/Button";
+import PageHeader from "../../shared/PageHeader";
 import EtiquetasFiltros from "./components/EtiquetasFiltros";
-import EtiquetasHeader from "./components/EtiquetasHeader";
 import EtiquetasTabla from "./components/EtiquetasTabla";
 import ModalEtiqueta from "./components/ModalEtiqueta";
 import { useEtiquetas } from "./hooks/useEtiquetas";
@@ -28,7 +30,16 @@ export default function Etiquetas() {
 
   return (
     <div className="mx-auto w-full max-w-7xl">
-      <EtiquetasHeader onNueva={abrirCrear} />
+      <PageHeader
+        title="Etiquetas"
+        description="Administra las etiquetas para clasificar los registros."
+        actions={
+          <Button onClick={abrirCrear} className="w-full sm:w-auto">
+            <Plus size={16} />
+            Nueva etiqueta
+          </Button>
+        }
+      />
 
       <EtiquetasFiltros
         busqueda={busqueda}
@@ -37,16 +48,14 @@ export default function Etiquetas() {
         onFiltroEstadoChange={setFiltroEstado}
       />
 
-      <div className="overflow-hidden rounded-xl border border-steel-800 bg-steel-900">
-        <EtiquetasTabla
-          etiquetas={etiquetas}
-          cargando={cargando}
-          onEditar={abrirEditar}
-          onArchivar={archivarEtiqueta}
-          onRestaurar={restaurarEtiqueta}
-          onEliminar={eliminarEtiqueta}
-        />
-      </div>
+      <EtiquetasTabla
+        etiquetas={etiquetas}
+        cargando={cargando}
+        onEditar={abrirEditar}
+        onArchivar={archivarEtiqueta}
+        onRestaurar={restaurarEtiqueta}
+        onEliminar={eliminarEtiqueta}
+      />
 
       <ModalEtiqueta
         abierto={modalAbierto}

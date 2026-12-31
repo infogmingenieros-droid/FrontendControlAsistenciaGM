@@ -1,6 +1,7 @@
 import axios from "axios";
 
-const API_URL = import.meta.env.VITE_API_URL;
+import { API_URL as API_BASE } from "./apiConfig";
+const API_URL = API_BASE;
 
 const getConfig = () => ({
     headers: {
@@ -108,7 +109,7 @@ export async function editarTiempoAdmin(registroId, datos) {
     const token = localStorage.getItem("token");
 
     const res = await fetch(
-        `${import.meta.env.VITE_API_URL}/rastreador/admin/tiempo/${registroId}`,
+        `${API_URL}/rastreador/admin/tiempo/${registroId}`,
         {
             method: "PUT",
             headers: {

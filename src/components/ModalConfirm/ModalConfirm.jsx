@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Button from "../../shared/Button";
-import Modal from "../../shared/Modal";
+import Form from "../../shared/Form";
+import Textarea from "../../shared/Textarea";
 
 export default function ModalConfirm({
   abierto,
@@ -36,7 +37,7 @@ export default function ModalConfirm({
   };
 
   return (
-    <Modal
+    <Form
       abierto={abierto}
       titulo={titulo}
       onCerrar={cancelar}
@@ -49,31 +50,30 @@ export default function ModalConfirm({
           mensaje
         )}
         {requiereComentario && (
-          <label className="mt-3 flex flex-col gap-2 text-steel-200">
-            Comentario
-            <textarea
+          <div className="mt-3 flex flex-col gap-1.5">
+            <Textarea
+              label="Comentario"
               value={comentario}
               onChange={(evento) => {
                 setComentario(evento.target.value);
                 if (evento.target.value.trim()) setErrorComentario("");
               }}
               rows={4}
-              className="w-full resize-y rounded-xl border border-steel-700 bg-steel-850 p-3 text-sm text-steel-100 outline-none focus:border-steel-400"
             />
             {errorComentario && (
               <span className="text-xs text-red-400">
                 {errorComentario}
               </span>
             )}
-          </label>
+          </div>
         )}
       </div>
-      <div className="flex justify-end gap-2 border-t border-steel-800 px-5 py-4">
+      <div className="flex justify-end gap-2 border-t border-neutral-200 dark:border-steel-800 px-5 py-4">
         <Button variant="secondary" onClick={cancelar}>
           {textoCancelar}
         </Button>
         <Button onClick={confirmar}>{textoConfirmar}</Button>
       </div>
-    </Modal>
+    </Form>
   );
 }

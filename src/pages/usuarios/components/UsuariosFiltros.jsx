@@ -1,6 +1,7 @@
 import { Search } from "lucide-react";
 import Input from "../../../shared/Input";
 import Select from "../../../shared/Select";
+import FilterBar from "../../../shared/FilterBar";
 
 export default function UsuariosFiltros({
   filtroRol,
@@ -9,7 +10,7 @@ export default function UsuariosFiltros({
   onBusquedaChange,
 }) {
   return (
-    <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+    <FilterBar>
       <div className="flex-1">
         <Input
           icon={<Search size={16} />}
@@ -28,6 +29,6 @@ export default function UsuariosFiltros({
         <option value="ADMINISTRADOR">Administrador</option>
         <option value="PRACTICANTE">Practicante</option>
       </Select>
-    </div>
+    </FilterBar>
   );
 }

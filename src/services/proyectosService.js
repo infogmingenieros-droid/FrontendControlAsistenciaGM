@@ -1,6 +1,7 @@
 import axios from "axios";
 
-const API_URL = import.meta.env.VITE_API_URL;
+import { API_URL as API_BASE } from "./apiConfig";
+const API_URL = API_BASE;
 
 const getConfig = () => ({
     headers: {
@@ -93,15 +94,4 @@ export const eliminarProyectoAPI = async (id) => {
         `${API_URL}/proyectos/${id}`,
         getConfig()
     );
-};
-// =============================
-// OBTENER PROYECTO POR ID
-// =============================
-
-export const obtenerProyectoPorId = async (id) => {
-    const response = await axios.get(
-        `${API_URL}/proyectos/${id}`,
-        getConfig()
-    );
-    return response.data;
 };

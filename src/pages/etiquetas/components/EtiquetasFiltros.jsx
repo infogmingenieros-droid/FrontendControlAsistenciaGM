@@ -1,6 +1,7 @@
 import { Search } from "lucide-react";
 import Input from "../../../shared/Input";
 import Select from "../../../shared/Select";
+import FilterBar from "../../../shared/FilterBar";
 
 export default function EtiquetasFiltros({
   busqueda,
@@ -9,7 +10,7 @@ export default function EtiquetasFiltros({
   onFiltroEstadoChange,
 }) {
   return (
-    <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+    <FilterBar>
       <div className="flex-1">
         <Input
           icon={<Search size={16} />}
@@ -28,6 +29,6 @@ export default function EtiquetasFiltros({
         <option value="Activo">Activo</option>
         <option value="Archivado">Archivado</option>
       </Select>
-    </div>
+    </FilterBar>
   );
 }

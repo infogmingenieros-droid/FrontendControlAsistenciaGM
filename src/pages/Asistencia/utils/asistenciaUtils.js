@@ -6,28 +6,32 @@ export const ACCIONES = [
     titulo: "Entrada",
     descripcion: "Fichar inicio de jornada",
     icono: SignIn,
-    estilo: "bg-emerald-800 text-white hover:bg-emerald-700",
+    estilo:
+      "bg-emerald-600 hover:bg-emerald-500 dark:bg-emerald-800 dark:hover:bg-emerald-700 text-white",
   },
   {
     tipo: "BREAK_INICIO",
     titulo: "Inicio descanso",
     descripcion: "Pausar jornada",
     icono: Coffee,
-    estilo: "bg-orange-700 text-white hover:bg-orange-600",
+    estilo:
+      "bg-orange-500 hover:bg-orange-500 dark:bg-orange-700 dark:hover:bg-orange-600 text-white",
   },
   {
     tipo: "BREAK_FIN",
     titulo: "Fin descanso",
     descripcion: "Retomar jornada",
     icono: Alarm,
-    estilo: "bg-amber-700 text-white hover:bg-amber-600",
+    estilo:
+      "bg-amber-500 hover:bg-amber-500 dark:bg-amber-700 dark:hover:bg-amber-600 text-white",
   },
   {
     tipo: "SALIDA",
     titulo: "Salida",
     descripcion: "Fichar fin de jornada",
     icono: SignOut,
-    estilo: "bg-red-800 text-white hover:bg-red-700",
+    estilo:
+      "bg-red-600 hover:bg-red-500 dark:bg-red-800 dark:hover:bg-red-700 text-white",
   },
 ];
 
@@ -154,27 +158,4 @@ export function obtenerMensajeError(error, mensajePredeterminado) {
   if (typeof detalle === "string" && detalle.trim()) return detalle;
   if (detalle !== undefined && detalle !== null) return JSON.stringify(detalle);
   return error.message || mensajePredeterminado;
-}
-
-export function obtenerIntentoSiguiente(justificaciones, tipo, fecha) {
-  const tiposEquivalentes = {
-    FALTA: "Falta",
-    Falta: "Falta",
-    TARDANZA: "Tardanza",
-    Tardanza: "Tardanza",
-    OLVIDO_MARCAR: "Olvidó marcar",
-    "Olvidó marcar": "Olvidó marcar",
-    OTRO: "Otro",
-    Otro: "Otro",
-  };
-  const tipoNormalizado = tiposEquivalentes[tipo] || tipo;
-  const fechaNormalizada = String(fecha || "").slice(0, 10);
-  const intentos = (
-    Array.isArray(justificaciones) ? justificaciones : []
-  ).filter(
-    (j) =>
-      String(j.fecha || "").slice(0, 10) === fechaNormalizada &&
-      (tiposEquivalentes[j.tipo] || j.tipo) === tipoNormalizado,
-  ).length;
-  return Math.min(intentos + 1, 2);
 }

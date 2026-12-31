@@ -1,158 +1,201 @@
-import { FilePlus, NoteBlank, PencilSimple } from "@phosphor-icons/react";
+﻿import { FileText, Pencil } from "lucide-react";
+import Badge from "../../../shared/Badge";
+import EmptyState from "../../../shared/EmptyState";
+import Table, {
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "../../../shared/table/Table";
+import { TableSkeletonRows } from "../../../shared/table/TableSkeleton";
+import {
+  formatearFecha,
+  puedeEditarJustificacion,
+  textoComentario,
+  textoTipo,
+} from "../utils/misJustificacionesUtils";
 
-const TEXTO_TIPO = {
-  TARDANZA: "Tardanza",
-  FALTA: "Falta",
-  OLVIDO_MARCAR: "Olvidó marcar",
-  Otro: "Otro",
+const ESTADOS = {
+  PENDIENTE: { texto: "Pendiente", variant: "warning" },
+  ACEPTADA: { texto: "Aceptada", variant: "success" },
+  RECHAZADA: { texto: "Rechazada", variant: "danger" },
 };
 
-const TEXTO_ESTADO = {
-  PENDIENTE: "Pendiente",
-  ACEPTADA: "Aceptada",
-  RECHAZADA: "Rechazada",
-};
-
-function fechaLocalIso(fecha = new Date()) {
-  const anio = fecha.getFullYear();
-  const mes = String(fecha.getMonth() + 1).padStart(2, "0");
-  const dia = String(fecha.getDate()).padStart(2, "0");
-  return `${anio}-${mes}-${dia}`;
+function EstadoBadge({ estado }) {
+  const info = ESTADOS[estado] || { texto: estado, variant: "neutral" };
+  return <Badge variant={info.variant}>{info.texto}</Badge>;
 }
 
-function normalizarTipo(tipo) {
-  const mapa = {
-    FALTA: "Falta",
-    Falta: "Falta",
-    TARDANZA: "Tardanza",
-    Tardanza: "Tardanza",
-    OLVIDO_MARCAR: "Olvidó marcar",
-    "Olvidó marcar": "Olvidó marcar",
-    OTRO: "Otro",
-    Otro: "Otro",
-  };
-  return mapa[tipo] || tipo;
+function BotonEditar({ justificacion, onEditar }) {
+  return (
+    <button
+      type="button"
+      onClick={() => onEditar?.(justificacion)}
+      title="Editar"
+      className="accion"
+    >
+      <Pencil size={16} />
+    </button>
+  );
 }
 
-function formatearFecha(fechaIso) {
-  if (!fechaIso) return "--";
-  const [anio, mes, dia] = String(fechaIso).slice(0, 10).split("-");
-  if (!anio || !mes || !dia) return String(fechaIso);
-  return `${dia}/${mes}/${anio}`;
-}
-
-function textoTipo(justificacion) {
-  const nombre = TEXTO_TIPO[justificacion.tipo] || "Justificación";
-  const minutos = justificacion.minutos_tarde;
-  if (justificacion.tipo !== "TARDANZA" || minutos === null || minutos === undefined) return nombre;
-  return `${nombre} - ${minutos} min`;
-}
-
-function ListaMisJustificaciones({
+export default function ListaMisJustificaciones({
   justificaciones = [],
   cargando = false,
-  error = "",
-  onJustificarFalta,
+  hoy,
+  limiteIntentosAlcanzado = false,
   onEditarJustificacion,
 }) {
   const lista = Array.isArray(justificaciones) ? justificaciones : [];
-  const historial = [...lista].sort((a, b) => String(b.fecha || "").localeCompare(String(a.fecha || "")));
-  const hoyIso = fechaLocalIso();
-  const intentosFaltaHoy = lista.filter(
-    (j) => String(j.fecha || "").slice(0, 10) === hoyIso && normalizarTipo(j.tipo) === "Falta"
-  ).length;
-  const limiteIntentosAlcanzado = intentosFaltaHoy >= 2;
+  const cargandoInicial = cargando && lista.length === 0;
+  const sinDatos = !cargandoInicial && lista.length === 0;
 
   return (
     <div className="w-full">
-      <div className="mb-4 flex flex-col gap-3 border border-slate-700 bg-slate-900 p-4 sm:flex-row sm:items-start sm:justify-between">
-        <div>
-          <h2 className="m-0 text-lg font-semibold text-white">Mis justificaciones</h2>
-          <p className="mt-1 text-sm text-slate-400">Revisa el estado de las tardanzas, faltas y olvidos que enviaste.</p>
+      {limiteIntentosAlcanzado && (
+        <div className="mb-4">
+          <p className="m-0 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-700 dark:border-amber-800 dark:bg-amber-900/30 dark:text-amber-300">
+            Has alcanzado el límite de intentos para justificar faltas hoy.
+          </p>
         </div>
+      )}
 
-        <button
-          type="button"
-          className="inline-flex items-center gap-2 self-start border border-sky-700 bg-sky-700 px-4 py-2 text-sm font-medium text-white hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
-          onClick={onJustificarFalta}
-          disabled={limiteIntentosAlcanzado}
-        >
-          <FilePlus size={17} weight="bold" />
-          Justificar una falta
-        </button>
+      <div className="hidden md:block">
+        <Table>
+          <TableHead>
+            <TableRow>
+              <TableHeader>Fecha</TableHeader>
+              <TableHeader>Tipo</TableHeader>
+              <TableHeader>Asunto</TableHeader>
+              <TableHeader>Estado</TableHeader>
+              <TableHeader>Comentario</TableHeader>
+              <TableHeader>Acciones</TableHeader>
+            </TableRow>
+          </TableHead>
+          {cargandoInicial ? (
+            <TableBody hover={false}>
+              <TableSkeletonRows columnas={6} filas={5} />
+            </TableBody>
+          ) : sinDatos ? (
+            <TableBody hover={false}>
+              <TableRow>
+                <TableCell colSpan={6} className="py-0">
+                  <EmptyState
+                    icono={<FileText size={28} />}
+                    titulo="No hay justificaciones registradas."
+                  />
+                </TableCell>
+              </TableRow>
+            </TableBody>
+          ) : (
+            <TableBody>
+              {lista.map((justificacion) => {
+                const estado = justificacion.estado || "PENDIENTE";
+                const comentario = textoComentario(justificacion);
+                const asunto = justificacion.asunto || "Sin asunto";
+                const editable = puedeEditarJustificacion(justificacion, hoy);
+
+                return (
+                  <TableRow key={justificacion.id}>
+                    <TableCell>
+                      <span className="whitespace-nowrap text-neutral-500 dark:text-steel-400">
+                        {formatearFecha(justificacion.fecha)}
+                      </span>
+                    </TableCell>
+                    <TableCell>
+                      <Badge>{textoTipo(justificacion)}</Badge>
+                    </TableCell>
+                    <TableCell>
+                      <span
+                        className="block truncate font-medium text-neutral-900 dark:text-steel-50"
+                        title={asunto}
+                      >
+                        {asunto}
+                      </span>
+                    </TableCell>
+                    <TableCell>
+                      <EstadoBadge estado={estado} />
+                    </TableCell>
+                    <TableCell>
+                      <span
+                        className="block truncate text-neutral-500 dark:text-steel-400"
+                        title={comentario}
+                      >
+                        {comentario}
+                      </span>
+                    </TableCell>
+                    <TableCell>
+                      {editable && (
+                        <BotonEditar
+                          justificacion={justificacion}
+                          onEditar={onEditarJustificacion}
+                        />
+                      )}
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
+            </TableBody>
+          )}
+        </Table>
       </div>
 
-      {limiteIntentosAlcanzado && (
-        <p className="mb-3 border border-amber-700 bg-amber-950/40 px-3 py-2 text-sm text-amber-200">
-          Has alcanzado el límite de intentos para justificar faltas hoy.
-        </p>
-      )}
+      <div className="rounded-2xl border border-neutral-200 bg-white md:hidden dark:border-steel-800 dark:bg-steel-900">
+        <div className="flex flex-col divide-y divide-neutral-200 dark:divide-steel-800">
+          {cargandoInicial ? (
+            Array.from({ length: 4 }).map((_, indice) => (
+              <div key={indice} className="flex flex-col gap-3 p-4">
+                <div className="h-4 w-40 rounded bg-neutral-200 dark:bg-steel-800" />
+                <div className="h-3 w-28 rounded bg-neutral-200 dark:bg-steel-800" />
+                <div className="h-3 w-20 rounded bg-neutral-200 dark:bg-steel-800" />
+              </div>
+            ))
+          ) : sinDatos ? (
+            <EmptyState
+              icono={<FileText size={28} />}
+              titulo="No hay justificaciones registradas."
+            />
+          ) : (
+            lista.map((justificacion) => {
+              const estado = justificacion.estado || "PENDIENTE";
+              const comentario = textoComentario(justificacion);
+              const asunto = justificacion.asunto || "Sin asunto";
+              const editable = puedeEditarJustificacion(justificacion, hoy);
 
-      {error && (
-        <p className="mb-3 border border-red-700 bg-red-950/40 px-3 py-2 text-sm text-red-300">{error}</p>
-      )}
-
-      <div className="overflow-hidden border border-slate-700 bg-slate-900">
-        {cargando ? (
-          <p className="px-4 py-10 text-center text-sm text-slate-400">Cargando tus justificaciones...</p>
-        ) : historial.length === 0 ? (
-          <div className="flex flex-col items-center justify-center gap-3 px-4 py-12 text-slate-400">
-            <NoteBlank size={34} />
-            <span className="text-sm">No hay justificaciones registradas.</span>
-          </div>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-full border-collapse text-left">
-              <thead>
-                <tr className="bg-slate-800 text-xs uppercase tracking-wide text-slate-400">
-                  <th className="px-4 py-3 font-semibold">Fecha</th>
-                  <th className="px-4 py-3 font-semibold">Tipo</th>
-                  <th className="px-4 py-3 font-semibold">Asunto</th>
-                  <th className="px-4 py-3 font-semibold">Estado</th>
-                  <th className="px-4 py-3 font-semibold">Comentario del admin</th>
-                  <th className="px-4 py-3 font-semibold">Acciones</th>
-                </tr>
-              </thead>
-              <tbody>
-                {historial.map((justificacion) => {
-                  const estado = justificacion.estado || "PENDIENTE";
-                  const editable =
-                    estado === "PENDIENTE" &&
-                    String(justificacion.fecha || "").slice(0, 10) === hoyIso;
-
-                  return (
-                    <tr key={justificacion.id} className="border-t border-slate-700 text-sm text-slate-200">
-                      <td className="px-4 py-3 text-white">{formatearFecha(justificacion.fecha)}</td>
-                      <td className="px-4 py-3">{textoTipo(justificacion)}</td>
-                      <td className="px-4 py-3">{justificacion.asunto || "Sin asunto"}</td>
-                      <td className="px-4 py-3">{TEXTO_ESTADO[estado] || estado}</td>
-                      <td className="px-4 py-3 text-slate-300">
-                        {estado === "PENDIENTE"
-                          ? "En revisión"
-                          : justificacion.comentario_admin?.trim() || "Sin comentario"}
-                      </td>
-                      <td className="px-4 py-3">
-                        {editable && (
-                          <button
-                            type="button"
-                            className="inline-flex items-center gap-1 border border-slate-600 px-2 py-1 text-xs text-slate-200 hover:border-sky-400 hover:text-sky-400"
-                            onClick={() => onEditarJustificacion?.(justificacion)}
-                          >
-                            <PencilSimple size={15} weight="bold" />
-                            Editar
-                          </button>
-                        )}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        )}
+              return (
+                <div key={justificacion.id} className="flex flex-col gap-3 p-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p
+                        className="m-0 truncate text-sm font-medium text-neutral-900 dark:text-steel-50"
+                        title={asunto}
+                      >
+                        {asunto}
+                      </p>
+                      <p className="m-0 mt-1 truncate text-xs text-neutral-500 dark:text-steel-400">
+                        {formatearFecha(justificacion.fecha)} · {textoTipo(justificacion)}
+                      </p>
+                    </div>
+                    <EstadoBadge estado={estado} />
+                  </div>
+                  <div className="flex items-end justify-between gap-3">
+                    <p className="m-0 min-w-0 flex-1 text-xs text-neutral-500 dark:text-steel-400">
+                      {comentario}
+                    </p>
+                    {editable && (
+                      <BotonEditar
+                        justificacion={justificacion}
+                        onEditar={onEditarJustificacion}
+                      />
+                    )}
+                  </div>
+                </div>
+              );
+            })
+          )}
+        </div>
       </div>
     </div>
   );
 }
-
-export default ListaMisJustificaciones;

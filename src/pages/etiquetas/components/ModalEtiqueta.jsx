@@ -1,6 +1,6 @@
 import Button from "../../../shared/Button";
 import Input from "../../../shared/Input";
-import Modal from "../../../shared/Modal";
+import Form from "../../../shared/Form";
 
 export default function ModalEtiqueta({
   abierto,
@@ -12,7 +12,7 @@ export default function ModalEtiqueta({
   onCerrar,
 }) {
   return (
-    <Modal
+    <Form
       abierto={abierto}
       titulo={etiquetaEditando ? "Editar etiqueta" : "Nueva etiqueta"}
       onCerrar={onCerrar}
@@ -28,7 +28,7 @@ export default function ModalEtiqueta({
           />
         </div>
 
-        <div className="flex flex-col-reverse gap-2 border-t border-steel-800 px-5 py-4 sm:flex-row sm:justify-end">
+        <div className="flex flex-col-reverse gap-2 border-t border-neutral-200 dark:border-steel-800 px-5 py-4 sm:flex-row sm:justify-end">
           <Button
             variant="secondary"
             onClick={onCerrar}
@@ -45,6 +45,6 @@ export default function ModalEtiqueta({
           </Button>
         </div>
       </form>
-    </Modal>
+    </Form>
   );
 }

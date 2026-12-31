@@ -100,40 +100,8 @@
     text-transform: uppercase;
 }
 
-.modal-inicio-rastreo-input {
-    height: 42px;
-    box-sizing: border-box;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 0 12px;
-    border: 1px solid #344650;
-    background: #101b22;
-    color: #7f94a3;
-    transition: border-color 0.15s ease;
-}
-
-.modal-inicio-rastreo-input:focus-within {
-    border-color: #10a5f5;
-}
-
-.modal-inicio-rastreo-campo.con-error .modal-inicio-rastreo-input {
+.modal-inicio-rastreo-campo.con-error input {
     border-color: #f87171;
-}
-
-.modal-inicio-rastreo-input input {
-    flex: 1;
-    min-width: 0;
-    height: 100%;
-    padding: 0;
-    border: none;
-    outline: none;
-    background: transparent;
-    color: #e6edf1;
-    color-scheme: dark;
-    font-family: inherit;
-    font-size: 14px;
-    font-variant-numeric: tabular-nums;
 }
 
 .modal-inicio-rastreo-error {
@@ -211,8 +179,7 @@
 @media (prefers-reduced-motion: reduce) {
     .modal-inicio-rastreo-cerrar,
     .modal-inicio-rastreo-cancelar,
-    .modal-inicio-rastreo-confirmar,
-    .modal-inicio-rastreo-input {
+    .modal-inicio-rastreo-confirmar {
         transition: none;
     }
 }

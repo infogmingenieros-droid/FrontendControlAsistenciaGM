@@ -35,7 +35,7 @@ export default function EtiquetaSelector({
         <span
           key={etiqueta.id}
           title={etiqueta.nombre}
-          className="inline-flex h-7 max-w-28 items-center rounded-md border border-steel-700 bg-steel-850 px-2 text-xs text-steel-300"
+          className="inline-flex h-7 max-w-28 items-center rounded-md border border-neutral-200 bg-neutral-100 px-2 text-xs text-neutral-700 dark:border-steel-700 dark:bg-steel-850 dark:text-steel-300"
         >
           <span className="truncate">{etiqueta.nombre}</span>
         </span>
@@ -44,7 +44,7 @@ export default function EtiquetaSelector({
       {ocultas.length > 0 && (
         <span
           title={ocultas.map((etiqueta) => etiqueta.nombre).join(", ")}
-          className="inline-flex h-7 items-center justify-center rounded-md border border-steel-700 bg-steel-850 px-2 text-xs font-medium text-steel-300"
+          className="inline-flex h-7 items-center justify-center rounded-md border border-neutral-200 bg-neutral-100 px-2 text-xs font-medium text-neutral-700 dark:border-steel-700 dark:bg-steel-850 dark:text-steel-300"
         >
           +{ocultas.length}
         </span>
@@ -56,14 +56,14 @@ export default function EtiquetaSelector({
           onClick={alternarPanel}
           disabled={bloqueado}
           title="Etiquetas"
-          className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-steel-700 bg-steel-850 text-steel-400 hover:bg-steel-750 hover:text-steel-100 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-neutral-200 bg-white text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 disabled:cursor-not-allowed disabled:opacity-60 dark:border-steel-700 dark:bg-steel-850 dark:text-steel-400 dark:hover:bg-steel-750 dark:hover:text-steel-100"
         >
           <Tag size={16} />
         </button>
       )}
 
       {abierto && (
-        <div className="fixed inset-x-4 top-24 z-40 flex max-h-96 flex-col gap-2 rounded-xl border border-steel-800 bg-steel-900 p-3 md:absolute md:inset-x-auto md:right-0 md:top-full md:mt-2 md:w-72">
+        <div className="fixed inset-x-4 top-24 z-40 flex max-h-96 flex-col gap-2 rounded-xl border border-neutral-200 bg-white p-3 dark:border-steel-800 dark:bg-steel-900 md:absolute md:inset-x-auto md:right-0 md:top-full md:mt-2 md:w-72">
           <Input
             icon={<Search size={16} />}
             placeholder="Buscar etiquetas"
@@ -75,7 +75,7 @@ export default function EtiquetaSelector({
             {filtradas.map((etiqueta) => (
               <label
                 key={etiqueta.id}
-                className="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-2 text-sm text-steel-300 hover:bg-steel-850"
+                className="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-2 text-sm text-neutral-700 hover:bg-neutral-100 dark:text-steel-300 dark:hover:bg-steel-850"
               >
                 <input
                   type="checkbox"
@@ -92,7 +92,7 @@ export default function EtiquetaSelector({
             ))}
 
             {filtradas.length === 0 && (
-              <span className="px-2 py-6 text-center text-sm text-steel-400">
+              <span className="px-2 py-6 text-center text-sm text-neutral-500 dark:text-steel-400">
                 Sin etiquetas
               </span>
             )}

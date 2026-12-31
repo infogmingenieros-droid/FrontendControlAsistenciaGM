@@ -1,6 +1,7 @@
 import axios from "axios";
 
-const API_URL = `${(import.meta.env.VITE_API_URL || "").replace(/\/+$/, "")}/asistencia`;
+import { API_URL as API_BASE } from "./apiConfig";
+const API_URL = `${API_BASE}/asistencia`;
 
 const getConfig = () => {
     const token = localStorage.getItem("token");

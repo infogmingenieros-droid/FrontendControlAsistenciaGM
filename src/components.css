@@ -1,7 +1,0 @@
-@utility bg-modal {
-  @apply fixed inset-0 z-50 flex items-center justify-center bg-steel-950/80 p-4 backdrop-blur-xs;
-}
-
-@utility accion {
-  @apply inline-flex cursor-pointer items-center justify-center rounded-lg p-1.5 text-steel-400 hover:bg-steel-800 hover:text-steel-100;
-}

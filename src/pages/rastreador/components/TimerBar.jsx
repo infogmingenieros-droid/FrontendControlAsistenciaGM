@@ -4,6 +4,7 @@ import Input from "../../../shared/Input";
 import EtiquetaSelector from "./EtiquetaSelector";
 import ProjectSelector from "./ProjectSelector";
 import Timer from "./Timer";
+import FilterBar from "../../../shared/FilterBar";
 
 export default function TimerBar({
   actividad,
@@ -22,7 +23,7 @@ export default function TimerBar({
   bloqueado,
 }) {
   return (
-    <div className="flex flex-wrap items-center gap-2 rounded-xl border border-steel-800 bg-steel-900 p-3">
+    <FilterBar>
       <div className="w-full min-w-0 md:w-auto md:min-w-48 md:flex-1">
         <Input
           icon={<Activity size={16} />}
@@ -63,6 +64,6 @@ export default function TimerBar({
           {activo ? "Detener" : "Iniciar"}
         </Button>
       </div>
-    </div>
+    </FilterBar>
   );
 }

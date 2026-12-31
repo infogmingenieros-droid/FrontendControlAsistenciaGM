@@ -1,6 +1,7 @@
 import Button from "../../../shared/Button";
 import Input from "../../../shared/Input";
-import Modal from "../../../shared/Modal";
+import Form from "../../../shared/Form";
+import Textarea from "../../../shared/Textarea";
 import { useEditarTiempo } from "../hooks/useEditarTiempo";
 
 export default function EditarTiempoModal({ registro, onClose, onGuardado }) {
@@ -18,7 +19,7 @@ export default function EditarTiempoModal({ registro, onClose, onGuardado }) {
   } = useEditarTiempo(registro, onGuardado, onClose);
 
   return (
-    <Modal
+    <Form
       abierto
       titulo="Editar tiempo"
       onCerrar={onClose}
@@ -26,7 +27,7 @@ export default function EditarTiempoModal({ registro, onClose, onGuardado }) {
     >
       <form onSubmit={guardar} className="flex flex-col">
         <div className="flex flex-col gap-4 px-5 py-4">
-          <p className="m-0 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-300">
+          <p className="m-0 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-700 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300">
             Esta acción quedará registrada en auditoría.
           </p>
 
@@ -50,21 +51,16 @@ export default function EditarTiempoModal({ registro, onClose, onGuardado }) {
             onChange={(evento) => setDescripcion(evento.target.value)}
           />
 
-          <label className="flex flex-col gap-1.5">
-            <span className="text-sm text-steel-300">
-              Motivo de la edición *
-            </span>
-            <textarea
-              value={motivo}
-              onChange={(evento) => setMotivo(evento.target.value)}
-              placeholder="Ej: Usuario olvidó detener el timer al salir a almorzar"
-              rows={3}
-              className="w-full resize-y rounded-xl border border-steel-700 bg-steel-850 px-3 py-2 text-sm text-steel-100 outline-none placeholder:text-steel-500 focus:border-steel-400"
-            />
-          </label>
+          <Textarea
+            label="Motivo de la edición *"
+            value={motivo}
+            onChange={(evento) => setMotivo(evento.target.value)}
+            placeholder="Ej: Usuario olvidó detener el timer al salir a almorzar"
+            rows={3}
+          />
         </div>
 
-        <div className="flex flex-col-reverse gap-2 border-t border-steel-800 px-5 py-4 sm:flex-row sm:justify-end">
+        <div className="flex flex-col-reverse gap-2 border-t border-neutral-200 px-5 py-4 dark:border-steel-800 sm:flex-row sm:justify-end">
           <Button
             variant="secondary"
             onClick={onClose}
@@ -81,6 +77,6 @@ export default function EditarTiempoModal({ registro, onClose, onGuardado }) {
           </Button>
         </div>
       </form>
-    </Modal>
+    </Form>
   );
 }

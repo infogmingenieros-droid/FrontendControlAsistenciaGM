@@ -95,28 +95,6 @@
     font-size: 12px;
 }
 
-.perfil-campo input {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 10px;
-    background: #101b22;
-    color: #ffffff;
-    border: 1px solid #344650;
-    outline: none;
-    font-size: 14px;
-    font-family: inherit;
-}
-
-.perfil-campo input:focus {
-    border-color: #10a5f5;
-}
-
-.perfil-campo input:disabled {
-    color: #6f8391;
-    background: #0f1a20;
-    cursor: not-allowed;
-}
-
 /* ---------- CONTRASEÑA ---------- */
 
 .perfil-pass-bloque {

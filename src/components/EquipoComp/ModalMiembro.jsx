@@ -1,7 +1,8 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
+import Input from "../../shared/Input";
+import Select from "../../shared/Select";
 import "./Equipo.css";
-
 
 function ModalMiembro({
     cerrar,
@@ -9,7 +10,6 @@ function ModalMiembro({
     miembroEditar,
     grupos = []
 }) {
-
     const [grupoId, setGrupoId] = useState(
         miembroEditar?.grupo_id || ""
     );
@@ -23,15 +23,10 @@ function ModalMiembro({
     );
 
     const [claveTemp, setClaveTemp] = useState("");
-
-    // Solo para crear
     const [email, setEmail] = useState("");
 
-
     const guardarMiembro = () => {
-
         if (miembroEditar) {
-            // Editar
             guardar({
                 id: miembroEditar.id,
                 grupo_id: grupoId ? parseInt(grupoId) : null,
@@ -40,7 +35,6 @@ function ModalMiembro({
                 clave_temp: claveTemp || null
             });
         } else {
-            // Crear
             if (!email) {
                 toast.error("Debes ingresar el correo del usuario");
                 return;
@@ -56,13 +50,9 @@ function ModalMiembro({
         }
     };
 
-
     return (
         <div className="modal-overlay">
-            
-
             <div className="modal-miembro">
-
                 <div className="modal-header">
                     <h2>
                         {miembroEditar ? "Editar miembro" : "Añadir nuevo miembro"}
@@ -71,11 +61,10 @@ function ModalMiembro({
                 </div>
 
                 <div className="modal-body">
-
                     {!miembroEditar && (
                         <>
-                            <label>Correo del usuario *</label>
-                            <input
+                            <Input
+                                label="Correo del usuario *"
                                 type="email"
                                 placeholder="Ej: juan@correo.com"
                                 value={email}
@@ -89,15 +78,15 @@ function ModalMiembro({
 
                     {miembroEditar && (
                         <>
-                            <label>Nombre</label>
-                            <input
+                            <Input
+                                label="Nombre"
                                 type="text"
                                 value={miembroEditar.nombre}
                                 disabled
                             />
 
-                            <label>Correo</label>
-                            <input
+                            <Input
+                                label="Correo"
                                 type="text"
                                 value={miembroEditar.correo}
                                 disabled
@@ -105,8 +94,8 @@ function ModalMiembro({
                         </>
                     )}
 
-                    <label>Grupo</label>
-                    <select
+                    <Select
+                        label="Grupo"
                         value={grupoId}
                         onChange={(e) => setGrupoId(e.target.value)}
                     >
@@ -116,51 +105,45 @@ function ModalMiembro({
                                 {g.nombre}
                             </option>
                         ))}
-                    </select>
+                    </Select>
 
-                    <label>Tipo de usuario</label>
-                    <select
+                    <Select
+                        label="Tipo de usuario"
                         value={tipoUsuario}
                         onChange={(e) => setTipoUsuario(e.target.value)}
                     >
                         <option value="MIEMBRO">Miembro</option>
                         <option value="ADMINISTRACION">Administración</option>
-                    </select>
+                    </Select>
 
-                    <label>Estado</label>
-                    <select
+                    <Select
+                        label="Estado"
                         value={estado}
                         onChange={(e) => setEstado(e.target.value)}
                     >
                         <option value="ACTIVO">Activo</option>
                         <option value="INACTIVO">Inactivo</option>
                         <option value="INVITADO">Invitado</option>
-                    </select>
+                    </Select>
 
-                    <label>Clave temporal (opcional)</label>
-                    <input
+                    <Input
+                        label="Clave temporal (opcional)"
                         type="text"
                         placeholder="Si la dejas vacía, no se cambia"
                         value={claveTemp}
                         onChange={(e) => setClaveTemp(e.target.value)}
                     />
-
                 </div>
 
                 <div className="modal-footer">
-
                     <button className="cancelar" onClick={cerrar}>
                         Cancelar
                     </button>
-
                     <button className="guardar" onClick={guardarMiembro}>
                         Guardar
                     </button>
-
                 </div>
-
             </div>
-
         </div>
     );
 }

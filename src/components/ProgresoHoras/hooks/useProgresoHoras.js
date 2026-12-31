@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { obtenerMiPerfil } from "../../../services/perfilService";
 import {
   META_DIARIA_DEFAULT,

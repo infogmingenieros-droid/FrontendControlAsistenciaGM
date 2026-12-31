@@ -1,7 +1,7 @@
 import { Eye, EyeOff, Trash2 } from "lucide-react";
 import Button from "../../../shared/Button";
 import Input from "../../../shared/Input";
-import Modal from "../../../shared/Modal";
+import Form from "../../../shared/Form";
 import Select from "../../../shared/Select";
 
 export default function ModalUsuario({
@@ -17,7 +17,7 @@ export default function ModalUsuario({
   onEliminar,
 }) {
   return (
-    <Modal
+    <Form
       abierto={abierto}
       titulo={usuarioEditando ? "Editar usuario" : "Nuevo usuario"}
       onCerrar={onCerrar}
@@ -27,6 +27,7 @@ export default function ModalUsuario({
         <div className="flex flex-col gap-4 px-5 py-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Input
+              variante="oscuro"
               label="Nombre"
               placeholder="Ej. Juan"
               required
@@ -36,6 +37,7 @@ export default function ModalUsuario({
               }
             />
             <Input
+              variante="oscuro"
               label="Apellido"
               placeholder="Ej. Pérez"
               required
@@ -47,6 +49,7 @@ export default function ModalUsuario({
           </div>
 
           <Input
+            variante="oscuro"
             label="Correo electrónico"
             type="email"
             placeholder="correo@ejemplo.com"
@@ -56,6 +59,7 @@ export default function ModalUsuario({
           />
 
           <Input
+            variante="oscuro"
             label={usuarioEditando ? "Nueva contraseña" : "Contraseña"}
             type={mostrarPassword ? "text" : "password"}
             placeholder={
@@ -72,7 +76,9 @@ export default function ModalUsuario({
               <button
                 type="button"
                 onClick={onAlternarPassword}
-                title={mostrarPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
+                title={
+                  mostrarPassword ? "Ocultar contraseña" : "Mostrar contraseña"
+                }
                 className="accion"
               >
                 {mostrarPassword ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -81,6 +87,7 @@ export default function ModalUsuario({
           />
 
           <Select
+            variante="oscuro"
             label="Rol"
             value={formData.rol}
             onChange={(evento) => onCambiarCampo("rol", evento.target.value)}
@@ -90,7 +97,7 @@ export default function ModalUsuario({
           </Select>
 
           {usuarioEditando && (
-            <label className="flex cursor-pointer items-center gap-2 text-sm text-steel-300">
+            <label className="flex cursor-pointer items-center gap-2 text-sm text-neutral-700 dark:text-steel-300">
               <input
                 type="checkbox"
                 checked={formData.activo}
@@ -104,7 +111,7 @@ export default function ModalUsuario({
           )}
         </div>
 
-        <div className="flex flex-col-reverse gap-2 border-t border-steel-800 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col-reverse gap-2 border-t border-neutral-200 dark:border-steel-800 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
           {usuarioEditando ? (
             <Button
               variant="secondary"
@@ -136,6 +143,6 @@ export default function ModalUsuario({
           </div>
         </div>
       </form>
-    </Modal>
+    </Form>
   );
 }

@@ -1,7 +1,8 @@
 // src/services/panelService.js
 import axios from "axios";
 
-const API_URL = import.meta.env.VITE_API_URL;
+import { API_URL as API_BASE } from "./apiConfig";
+const API_URL = API_BASE;
 
 // El timeout (60 s) NO se define aquí: viene de axios.defaults.timeout
 // configurado en interceptor.js. Así hay un único valor para toda la app.

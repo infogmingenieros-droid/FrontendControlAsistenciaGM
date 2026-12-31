@@ -1,6 +1,7 @@
 import axios from 'axios';
 
-const API_URL = `${import.meta.env.VITE_API_URL}/horario`;
+import { API_URL as API_BASE } from "./apiConfig";
+const API_URL = `${API_BASE}/horario`;
 
 const getAuthHeaders = () => {
     const token = localStorage.getItem('token');
@@ -28,7 +29,7 @@ export const eliminarMiHorario = async () => {
 
 export const descargarHorarioBlob = async () => {
     const token = localStorage.getItem("token");
-    const API_BASE_URL = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
+    const API_BASE_URL = API_BASE;
 
     const response = await fetch(`${API_BASE_URL}/horario/mi-horario/descargar`, {
         headers: {

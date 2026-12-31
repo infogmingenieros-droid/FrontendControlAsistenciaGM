@@ -1,7 +1,9 @@
+import { Plus } from "lucide-react";
 import ModalConfirm from "../../components/ModalConfirm/ModalConfirm";
+import Button from "../../shared/Button";
+import PageHeader from "../../shared/PageHeader";
 import ModalUsuario from "./components/ModalUsuario";
 import UsuariosFiltros from "./components/UsuariosFiltros";
-import UsuariosHeader from "./components/UsuariosHeader";
 import UsuariosTabla from "./components/UsuariosTabla";
 import { useUsuarios } from "./hooks/useUsuarios";
 
@@ -33,7 +35,16 @@ export default function Usuarios() {
 
   return (
     <div className="mx-auto w-full max-w-7xl">
-      <UsuariosHeader onNuevo={abrirCrear} />
+      <PageHeader
+        title="Usuarios"
+        description="Gestiona las cuentas del personal y sus permisos."
+        actions={
+          <Button onClick={abrirCrear} className="w-full sm:w-auto">
+            <Plus size={16} />
+            Nuevo usuario
+          </Button>
+        }
+      />
 
       <UsuariosFiltros
         filtroRol={filtroRol}
@@ -42,14 +53,12 @@ export default function Usuarios() {
         onBusquedaChange={setBusqueda}
       />
 
-      <div className="overflow-hidden rounded-xl border border-steel-800 bg-steel-900">
-        <UsuariosTabla
-          usuarios={usuarios}
-          cargando={cargando}
-          onEditar={abrirEditar}
-          onAlternarActivo={alternarActivo}
-        />
-      </div>
+      <UsuariosTabla
+        usuarios={usuarios}
+        cargando={cargando}
+        onEditar={abrirEditar}
+        onAlternarActivo={alternarActivo}
+      />
 
       <ModalUsuario
         abierto={modalAbierto}

@@ -1,20 +1,19 @@
 import { useState } from "react";
-import "../Equipo.css";                  // 👈 sube un nivel
-
+import toast from "react-hot-toast";
+import Input from "../../../shared/Input";
+import "../Equipo.css";
 
 function ModalGrupo({
     cerrar,
     guardar,
     grupoEditar
 }) {
-
     const [nombre, setNombre] = useState(grupoEditar?.nombre || "");
     const [descripcion, setDescripcion] = useState(grupoEditar?.descripcion || "");
 
-
     const guardarGrupo = () => {
         if (!nombre.trim()) {
-            alert("El nombre del grupo es obligatorio");
+            toast.error("El nombre del grupo es obligatorio");
             return;
         }
 
@@ -25,12 +24,9 @@ function ModalGrupo({
         });
     };
 
-
     return (
         <div className="modal-overlay">
-
             <div className="modal-miembro">
-
                 <div className="modal-header">
                     <h2>
                         {grupoEditar ? "Editar grupo" : "Crear nuevo grupo"}
@@ -39,23 +35,21 @@ function ModalGrupo({
                 </div>
 
                 <div className="modal-body">
-
-                    <label>Nombre *</label>
-                    <input
+                    <Input
+                        label="Nombre *"
                         type="text"
                         placeholder="Ej: SistemasGM202502"
                         value={nombre}
                         onChange={(e) => setNombre(e.target.value)}
                     />
 
-                    <label>Descripción</label>
-                    <input
+                    <Input
+                        label="Descripción"
                         type="text"
                         placeholder="Descripción del grupo"
                         value={descripcion}
                         onChange={(e) => setDescripcion(e.target.value)}
                     />
-
                 </div>
 
                 <div className="modal-footer">
@@ -66,9 +60,7 @@ function ModalGrupo({
                         Guardar
                     </button>
                 </div>
-
             </div>
-
         </div>
     );
 }

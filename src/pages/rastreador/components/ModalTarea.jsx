@@ -1,13 +1,13 @@
 import Button from "../../../shared/Button";
 import Input from "../../../shared/Input";
-import Modal from "../../../shared/Modal";
+import Form from "../../../shared/Form";
 import { useNuevaTarea } from "../hooks/useNuevaTarea";
 
 export default function ModalTarea({ onCerrar, onGuardar }) {
   const { nombre, setNombre, guardando, guardar } = useNuevaTarea(onGuardar);
 
   return (
-    <Modal abierto titulo="Crear tarea" onCerrar={onCerrar}>
+    <Form abierto titulo="Crear tarea" onCerrar={onCerrar}>
       <form onSubmit={guardar} className="flex flex-col">
         <div className="px-5 py-4">
           <Input
@@ -20,7 +20,7 @@ export default function ModalTarea({ onCerrar, onGuardar }) {
           />
         </div>
 
-        <div className="flex flex-col-reverse gap-2 border-t border-steel-800 px-5 py-4 sm:flex-row sm:justify-end">
+        <div className="flex flex-col-reverse gap-2 border-t border-neutral-200 px-5 py-4 dark:border-steel-800 sm:flex-row sm:justify-end">
           <Button
             variant="secondary"
             onClick={onCerrar}
@@ -37,6 +37,6 @@ export default function ModalTarea({ onCerrar, onGuardar }) {
           </Button>
         </div>
       </form>
-    </Modal>
+    </Form>
   );
 }

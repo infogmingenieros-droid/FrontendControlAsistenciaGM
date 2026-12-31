@@ -1,4 +1,4 @@
-﻿import { GearSix, LockKey, PencilSimple } from "@phosphor-icons/react";
+import { GearSix, LockKey, PencilSimple } from "@phosphor-icons/react";
 import ModalInicioRastreo from "../ModalInicioRastreo/ModalInicioRastreo";
 import { useProgresoHoras } from "./hooks/useProgresoHoras";
 import {
@@ -12,7 +12,7 @@ const Barra = ({ valor, meta, color }) => {
   const progreso =
     meta > 0 ? Math.min(100, Math.max(0, (valor / meta) * 100)) : 0;
   return (
-    <div className="h-2 overflow-hidden rounded-full bg-steel-800">
+    <div className="h-2 overflow-hidden rounded-full bg-neutral-200 dark:bg-steel-800">
       <div
         className={`h-full rounded-full ${color}`}
         style={{ width: `${progreso}%` }}
@@ -61,39 +61,43 @@ const ProgresoHoras = (props) => {
   } = useProgresoHoras(props);
 
   return (
-    <section className="flex h-full w-full flex-col rounded-xl bg-steel-900 p-5 text-steel-200">
-      <header className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-steel-800 pb-4">
-        <h2 className="m-0 text-base font-medium text-steel-50">
+    <section className="flex h-full w-full flex-col rounded-xl border border-neutral-200 bg-white p-5 text-neutral-700 dark:border-steel-800 dark:bg-steel-900 dark:text-steel-200">
+      <header className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200 pb-4 dark:border-steel-800">
+        <h2 className="m-0 text-base font-medium text-neutral-900 dark:text-steel-50">
           Mi progreso de horas
         </h2>
 
         <div className="ml-auto flex items-center gap-2">
-          <span className="text-xs text-steel-400">Meta diaria</span>
-          <div className="flex items-center gap-2 rounded-lg border border-steel-700 bg-steel-950 px-2 py-1">
+          <span className="text-xs text-neutral-500 dark:text-steel-400">Meta diaria</span>
+          <div className="flex items-center gap-2">
             <label className="flex items-center gap-1">
-              <input
-                ref={horasRef}
-                type="text"
-                inputMode="numeric"
-                value={horas}
-                disabled={!editando || bloqueadoPorTurno}
-                onChange={(evento) => alCambiarHoras(evento.target.value)}
-                onBlur={() => completarCampo(horas, "horas", 12)}
-                className="w-8 bg-transparent text-center text-sm font-medium text-steel-100 outline-none disabled:text-steel-400"
-              />
-              <span className="text-xs text-steel-500">h</span>
+              <span className="block w-10">
+                <input
+                  ref={horasRef}
+                  type="text"
+                  inputMode="numeric"
+                  value={horas}
+                  disabled={!editando || bloqueadoPorTurno}
+                  onChange={(evento) => alCambiarHoras(evento.target.value)}
+                  onBlur={() => completarCampo(horas, "horas", 12)}
+                  className="campo h-8 px-1 text-center font-medium"
+                />
+              </span>
+              <span className="text-xs text-neutral-500 dark:text-steel-500">h</span>
             </label>
             <label className="flex items-center gap-1">
-              <input
-                type="text"
-                inputMode="numeric"
-                value={minutos}
-                disabled={!editando || bloqueadoPorTurno}
-                onChange={(evento) => alCambiarMinutos(evento.target.value)}
-                onBlur={() => completarCampo(minutos, "minutos", 59)}
-                className="w-8 bg-transparent text-center text-sm font-medium text-steel-100 outline-none disabled:text-steel-400"
-              />
-              <span className="text-xs text-steel-500">m</span>
+              <span className="block w-10">
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  value={minutos}
+                  disabled={!editando || bloqueadoPorTurno}
+                  onChange={(evento) => alCambiarMinutos(evento.target.value)}
+                  onBlur={() => completarCampo(minutos, "minutos", 59)}
+                  className="campo h-8 px-1 text-center font-medium"
+                />
+              </span>
+              <span className="text-xs text-neutral-500 dark:text-steel-500">m</span>
             </label>
           </div>
         </div>
@@ -103,7 +107,7 @@ const ProgresoHoras = (props) => {
             type="button"
             onClick={iniciarEdicion}
             disabled={editando || bloqueadoPorTurno}
-            className="inline-flex items-center gap-1 rounded-lg border border-steel-700 bg-steel-850 px-3 py-2 text-sm text-steel-200 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center gap-1 rounded-lg border border-neutral-200 bg-white px-3 py-2 text-sm text-neutral-700 disabled:cursor-not-allowed disabled:opacity-50 dark:border-steel-700 dark:bg-steel-850 dark:text-steel-200"
           >
             {bloqueadoPorTurno ? (
               <LockKey size={16} />
@@ -116,7 +120,7 @@ const ProgresoHoras = (props) => {
             type="button"
             disabled={!editando || bloqueadoPorTurno}
             onClick={confirmar}
-            className="inline-flex items-center rounded-lg border border-sky-700 bg-sky-900 px-3 py-2 text-sm text-sky-100 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center rounded-lg border border-sky-200 bg-sky-50 px-3 py-2 text-sm text-sky-700 disabled:cursor-not-allowed disabled:opacity-50 dark:border-sky-700 dark:bg-sky-900 dark:text-sky-100"
           >
             Confirmar
           </button>
@@ -124,7 +128,7 @@ const ProgresoHoras = (props) => {
       </header>
 
       {error && (
-        <div className="mb-3 rounded-lg border border-red-900 bg-red-950 px-3 py-2 text-sm text-red-300">
+        <div className="mb-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-600 dark:border-red-900 dark:bg-red-950 dark:text-red-300">
           {error}
         </div>
       )}
@@ -132,7 +136,7 @@ const ProgresoHoras = (props) => {
       <div className="flex flex-1 flex-col justify-between gap-4">
         <div className="mx-auto w-full max-w-xs">
           <svg viewBox="0 0 420 420" className="block h-auto w-full">
-            <g stroke="rgba(255,255,255,0.25)" strokeWidth="1">
+            <g stroke="rgba(148,163,184,0.35)" strokeWidth="1">
               {ticksSemanales.map((tick) => (
                 <g key={tick.hora}>
                   <line
@@ -147,7 +151,7 @@ const ProgresoHoras = (props) => {
                       y={tick.etiqueta.y}
                       textAnchor="middle"
                       dominantBaseline="middle"
-                      fill="#94a3b8"
+                      className="fill-neutral-500 dark:fill-steel-400"
                       fontSize="10"
                       stroke="none"
                     >
@@ -164,7 +168,7 @@ const ProgresoHoras = (props) => {
                     y={limite.y}
                     textAnchor="middle"
                     dominantBaseline="middle"
-                    fill="#94a3b8"
+                    className="fill-neutral-500 dark:fill-steel-400"
                     fontSize="10"
                     stroke="none"
                   >
@@ -174,7 +178,7 @@ const ProgresoHoras = (props) => {
               })()}
             </g>
 
-            <g stroke="rgba(255,255,255,0.2)" strokeWidth="1">
+            <g stroke="rgba(148,163,184,0.25)" strokeWidth="1">
               {ticksDiarios.map((tick) => (
                 <g key={tick.hora}>
                   <line
@@ -189,7 +193,7 @@ const ProgresoHoras = (props) => {
                       y={tick.etiqueta.y}
                       textAnchor="middle"
                       dominantBaseline="middle"
-                      fill="#94a3b8"
+                      className="fill-neutral-500 dark:fill-steel-400"
                       fontSize="10"
                       stroke="none"
                     >
@@ -210,7 +214,7 @@ const ProgresoHoras = (props) => {
                     y={limite.y}
                     textAnchor="middle"
                     dominantBaseline="middle"
-                    fill="#94a3b8"
+                    className="fill-neutral-500 dark:fill-steel-400"
                     fontSize="10"
                     stroke="none"
                   >
@@ -225,7 +229,7 @@ const ProgresoHoras = (props) => {
               cy="210"
               r="160"
               fill="none"
-              stroke="rgba(255,255,255,0.08)"
+              stroke="rgba(148,163,184,0.2)"
               strokeWidth="12"
             />
             <circle
@@ -239,14 +243,14 @@ const ProgresoHoras = (props) => {
               pathLength="100"
               strokeDasharray={`${progresoSemana} ${100 - progresoSemana}`}
               transform="rotate(-90 210 210)"
-              style={{ transition: "stroke-dasharray .5s ease" }}
+
             />
             <circle
               cx="210"
               cy="210"
               r="139"
               fill="none"
-              stroke="rgba(255,255,255,0.08)"
+              stroke="rgba(148,163,184,0.2)"
               strokeWidth="22"
             />
 
@@ -263,7 +267,7 @@ const ProgresoHoras = (props) => {
                   pathLength="100"
                   strokeDasharray={`${progresoAntesBreak} ${100 - progresoAntesBreak}`}
                   transform="rotate(-90 210 210)"
-                  style={{ transition: "stroke-dasharray .5s ease" }}
+    
                 />
                 <circle
                   cx="210"
@@ -277,10 +281,7 @@ const ProgresoHoras = (props) => {
                   strokeDasharray={`${breakPorcentaje} ${100 - breakPorcentaje}`}
                   strokeDashoffset={breakOffset}
                   transform="rotate(-90 210 210)"
-                  style={{
-                    transition:
-                      "stroke-dasharray .5s ease, stroke-dashoffset .5s ease",
-                  }}
+    
                 />
                 {progresoDespuesBreak > 0 && (
                   <circle
@@ -295,10 +296,7 @@ const ProgresoHoras = (props) => {
                     strokeDasharray={`${progresoDespuesBreak} ${100 - progresoDespuesBreak}`}
                     strokeDashoffset={progresoDespuesOffset}
                     transform="rotate(-90 210 210)"
-                    style={{
-                      transition:
-                        "stroke-dasharray .5s ease, stroke-dashoffset .5s ease",
-                    }}
+
                   />
                 )}
               </>
@@ -314,7 +312,7 @@ const ProgresoHoras = (props) => {
                 pathLength="100"
                 strokeDasharray={`${progresoHoy} ${100 - progresoHoy}`}
                 transform="rotate(-90 210 210)"
-                style={{ transition: "stroke-dasharray .5s ease" }}
+  
               />
             )}
 
@@ -329,9 +327,7 @@ const ProgresoHoras = (props) => {
                     fill={colorHoy}
                     stroke="#1f2933"
                     strokeWidth="3"
-                    style={{
-                      transition: "cx .5s ease, cy .5s ease, fill .5s ease",
-                    }}
+
                   />
                 );
               })()}
@@ -341,7 +337,7 @@ const ProgresoHoras = (props) => {
                 x="210"
                 y="190"
                 textAnchor="middle"
-                fill="#94a3b8"
+                className="fill-neutral-500 dark:fill-steel-400"
                 fontSize="11"
               >
                 HORAS HOY
@@ -350,10 +346,10 @@ const ProgresoHoras = (props) => {
                 x="210"
                 y="225"
                 textAnchor="middle"
-                fill="#f8fafc"
+                className="fill-neutral-900 dark:fill-steel-50"
                 fontSize="32"
                 fontWeight="600"
-                className={activoReloj ? "animate-pulse" : ""}
+                
               >
                 {reloj(minutosHoy)}
               </text>
@@ -361,7 +357,7 @@ const ProgresoHoras = (props) => {
                 x="210"
                 y="250"
                 textAnchor="middle"
-                fill="#94a3b8"
+                className="fill-neutral-500 dark:fill-steel-400"
                 fontSize="12"
               >
                 {cumpleMeta ? "Meta cumplida" : `Meta ${duracion(metaMinutos)}`}
@@ -374,8 +370,8 @@ const ProgresoHoras = (props) => {
               type="button"
               className={`inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-sm ${
                 inicioRastreo.configurado
-                  ? "border-steel-700 bg-steel-850 text-steel-300"
-                  : "border-sky-800 bg-steel-850 text-sky-200"
+                  ? "border-neutral-200 bg-white text-neutral-600 dark:border-steel-700 dark:bg-steel-850 dark:text-steel-300"
+                  : "border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-800 dark:bg-steel-850 dark:text-sky-200"
               } disabled:cursor-not-allowed disabled:opacity-60`}
               onClick={() => setModalInicioRastreo(true)}
               disabled={cargandoInicioRastreo || inicioRastreo.configurado}
@@ -388,7 +384,7 @@ const ProgresoHoras = (props) => {
               <span>Configurar Inicio de Rastreo</span>
             </button>
             {inicioRastreo.fecha && (
-              <span className="text-xs text-steel-400">
+              <span className="text-xs text-neutral-500 dark:text-steel-400">
                 Desde {formatearFecha(inicioRastreo.fecha)}
               </span>
             )}
@@ -396,9 +392,9 @@ const ProgresoHoras = (props) => {
         </div>
 
         <div className="flex flex-col gap-3">
-          <div className="flex items-center gap-2 text-sm text-steel-300">
+          <div className="flex items-center gap-2 text-sm text-neutral-600 dark:text-steel-300">
             <span
-              className={`inline-block h-2 w-2 rounded-full ${activoReloj ? "bg-emerald-400 animate-pulse" : "bg-steel-500"}`}
+              className={`inline-block h-2 w-2 rounded-full ${activoReloj ? "bg-emerald-400" : "bg-neutral-400 dark:bg-steel-500"}`}
             />
             <span>
               {activoReloj
@@ -407,10 +403,10 @@ const ProgresoHoras = (props) => {
             </span>
           </div>
 
-          <div className="rounded-lg border border-steel-800 bg-steel-850 p-3">
+          <div className="rounded-lg border border-neutral-200 bg-neutral-50 p-3 dark:border-steel-800 dark:bg-steel-850">
             <div className="mb-2 flex items-center justify-between gap-3 text-sm">
-              <span className="text-steel-300">Hoy</span>
-              <strong className="font-medium text-steel-100">
+              <span className="text-neutral-600 dark:text-steel-300">Hoy</span>
+              <strong className="font-medium text-neutral-900 dark:text-steel-100">
                 {duracion(minutosHoy)} / {duracion(metaMinutos)}
               </strong>
             </div>
@@ -421,10 +417,10 @@ const ProgresoHoras = (props) => {
             />
           </div>
 
-          <div className="rounded-lg border border-steel-800 bg-steel-850 p-3">
+          <div className="rounded-lg border border-neutral-200 bg-neutral-50 p-3 dark:border-steel-800 dark:bg-steel-850">
             <div className="mb-2 flex items-center justify-between gap-3 text-sm">
-              <span className="text-steel-300">Semana</span>
-              <strong className="font-medium text-steel-100">
+              <span className="text-neutral-600 dark:text-steel-300">Semana</span>
+              <strong className="font-medium text-neutral-900 dark:text-steel-100">
                 {duracion(minutosSemana)} / {duracion(minutosMetaSemana)}
               </strong>
             </div>
@@ -435,7 +431,7 @@ const ProgresoHoras = (props) => {
             />
           </div>
 
-          <div className="flex flex-wrap gap-3 text-xs text-steel-400">
+          <div className="flex flex-wrap gap-3 text-xs text-neutral-500 dark:text-steel-400">
             <span className="inline-flex items-center gap-2">
               <span className="inline-block h-2 w-2 rounded-full bg-sky-400" />
               Trabajo diario
@@ -451,7 +447,7 @@ const ProgresoHoras = (props) => {
           </div>
 
           {pendientesSemana > 0 && (
-            <div className="rounded-lg border border-steel-800 bg-steel-850 px-3 py-2 text-sm text-steel-300">
+            <div className="rounded-lg border border-neutral-200 bg-neutral-50 px-3 py-2 text-sm text-neutral-600 dark:border-steel-800 dark:bg-steel-850 dark:text-steel-300">
               Te faltan {duracion(pendientesSemana)} para completar la semana
             </div>
           )}

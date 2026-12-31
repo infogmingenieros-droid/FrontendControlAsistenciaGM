@@ -1,6 +1,7 @@
 import axios from "axios";
 
-const API_BASE_URL = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
+import { API_URL as API_BASE } from "./apiConfig";
+const API_BASE_URL = API_BASE;
 const API_USUARIOS_URL = `${API_BASE_URL}/usuarios`;
 const API_PERFIL_URL = `${API_BASE_URL}/perfil/mi-perfil`;
 

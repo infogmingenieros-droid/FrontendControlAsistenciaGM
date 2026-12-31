@@ -1,16 +1,20 @@
-const BASE =
-  "h-9 w-full rounded-xl border border-steel-700 bg-steel-850 text-sm text-steel-100 outline-none placeholder:text-steel-500 focus:border-steel-400 disabled:cursor-not-allowed disabled:opacity-60";
+const VARIANTES = {
+  base: "campo",
+  oscuro: "campo-oscuro",
+};
 
 export default function Input({
   label,
   icon,
   iconoDerecho,
+  variante = "base",
   className = "",
   ...props
 }) {
+  const campo = VARIANTES[variante] || VARIANTES.base;
   const input = (
     <input
-      className={`${BASE} ${icon ? "pl-9" : "pl-3"} ${
+      className={`${campo} h-9 ${icon ? "pl-9" : "pl-3"} ${
         iconoDerecho ? "pr-9" : "pr-3"
       } ${className}`}
       {...props}
@@ -21,7 +25,7 @@ export default function Input({
     icon || iconoDerecho ? (
       <div className="relative">
         {icon && (
-          <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-steel-400">
+          <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 dark:text-steel-400">
             {icon}
           </span>
         )}
@@ -40,7 +44,7 @@ export default function Input({
 
   return (
     <label className="flex flex-col gap-1.5">
-      <span className="text-sm text-steel-300">{label}</span>
+      <span className="ml-1 text-sm text-neutral-700 dark:text-steel-300">{label}</span>
       {control}
     </label>
   );

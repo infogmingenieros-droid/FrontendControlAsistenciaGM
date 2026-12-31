@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { X, Edit2 } from "lucide-react"; // Agregamos Edit2 para el botón
 import toast from "react-hot-toast";
 import { actualizarPerfil, cambiarPassword } from "../../services/perfilService";
+import Input from "../../shared/Input";
 import "./ModalPerfil.css";
 
 function ModalPerfil({ usuario, onCerrar, onActualizado }) {
@@ -173,7 +174,7 @@ function ModalPerfil({ usuario, onCerrar, onActualizado }) {
                             <div className="perfil-fila">
                                 <div className="perfil-campo">
                                     <label>Nombre</label>
-                                    <input
+                                    <Input
                                         type="text"
                                         value={form.nombre}
                                         onChange={(e) => cambiarCampo("nombre", e.target.value)}
@@ -181,7 +182,7 @@ function ModalPerfil({ usuario, onCerrar, onActualizado }) {
                                 </div>
                                 <div className="perfil-campo">
                                     <label>Apellido</label>
-                                    <input
+                                    <Input
                                         type="text"
                                         value={form.apellido}
                                         onChange={(e) => cambiarCampo("apellido", e.target.value)}
@@ -193,7 +194,7 @@ function ModalPerfil({ usuario, onCerrar, onActualizado }) {
                                 <label>
                                     DNI <span className="perfil-opcional">(opcional)</span>
                                 </label>
-                                <input
+                                <Input
                                     type="text"
                                     inputMode="numeric"
                                     maxLength={8}
@@ -207,7 +208,7 @@ function ModalPerfil({ usuario, onCerrar, onActualizado }) {
 
                             <div className="perfil-campo">
                                 <label>Correo electrónico</label>
-                                <input
+                                <Input
                                     type="email"
                                     value={usuario?.email || ""}
                                     disabled
@@ -228,7 +229,7 @@ function ModalPerfil({ usuario, onCerrar, onActualizado }) {
                                     <div className="perfil-pass-campos">
                                         <div className="perfil-campo">
                                             <label>Contraseña actual</label>
-                                            <input
+                                            <Input
                                                 type="password"
                                                 autoComplete="current-password"
                                                 value={pass.actual}
@@ -237,7 +238,7 @@ function ModalPerfil({ usuario, onCerrar, onActualizado }) {
                                         </div>
                                         <div className="perfil-campo">
                                             <label>Nueva contraseña</label>
-                                            <input
+                                            <Input
                                                 type="password"
                                                 autoComplete="new-password"
                                                 placeholder="Mínimo 6 caracteres"
@@ -247,7 +248,7 @@ function ModalPerfil({ usuario, onCerrar, onActualizado }) {
                                         </div>
                                         <div className="perfil-campo">
                                             <label>Confirmar nueva contraseña</label>
-                                            <input
+                                            <Input
                                                 type="password"
                                                 autoComplete="new-password"
                                                 value={pass.confirmar}

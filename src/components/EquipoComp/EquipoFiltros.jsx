@@ -1,6 +1,7 @@
 import { Search } from "lucide-react";
-import "./Equipo.css";
 import { useEffect, useRef } from "react";
+import Input from "../../shared/Input";
+import "./Equipo.css";
 
 
 function EquipoFiltros({
@@ -233,16 +234,13 @@ function EquipoFiltros({
 
             <div className="filtros-derecha">
 
-                <div className="equipo-buscador">
-
-                    <Search size={18} />
-
-                    <input
+                <div className="w-full sm:w-72">
+                    <Input
+                        icon={<Search size={16} />}
                         placeholder="Buscar por nombre o correo"
                         value={busqueda}
                         onChange={(e) => setBusqueda(e.target.value)}
                     />
-
                 </div>
 
                 <button className="aplicar-btn">

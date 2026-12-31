@@ -21,7 +21,6 @@ import {
   NOMBRE_ACCION,
   normalizarRespuestaAsistencia,
   obtenerEstado,
-  obtenerIntentoSiguiente,
   obtenerMensajeError,
   validarAccion,
 } from "../utils/asistenciaUtils";
@@ -521,14 +520,6 @@ setFechaVista(fechaActual);
     void recargarJustificaciones();
   };
 
-  const intentoSiguiente = modalJustificacion
-    ? obtenerIntentoSiguiente(
-        justificaciones,
-        modalJustificacion.motivo,
-        modalJustificacion.fecha || hoy,
-      )
-    : 1;
-
   return {
     registrosHoy,
     resumenHoras,
@@ -542,7 +533,6 @@ setFechaVista(fechaActual);
     modalJustificacion,
     accionEnProceso,
     inputFechaRef,
-    justificaciones,
     hoy,
     esHoy,
     estadoHoy,
@@ -557,6 +547,5 @@ setFechaVista(fechaActual);
     abrirJustificacionTardanza,
     cerrarJustificacion,
     alEnviarJustificacion,
-    intentoSiguiente,
   };
 }

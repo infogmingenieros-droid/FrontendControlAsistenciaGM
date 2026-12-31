@@ -1,6 +1,6 @@
 import Button from "../../../shared/Button";
 import Input from "../../../shared/Input";
-import Modal from "../../../shared/Modal";
+import Form from "../../../shared/Form";
 import Select from "../../../shared/Select";
 import { useNuevoProyecto } from "../hooks/useNuevoProyecto";
 
@@ -15,7 +15,7 @@ export default function ModalProyecto({ onCerrar, onGuardar }) {
   } = useNuevoProyecto(onGuardar);
 
   return (
-    <Modal
+    <Form
       abierto
       titulo="Crear nuevo proyecto"
       onCerrar={onCerrar}
@@ -78,24 +78,26 @@ export default function ModalProyecto({ onCerrar, onGuardar }) {
           </Select>
 
           <label className="flex flex-col gap-1.5">
-            <span className="text-sm text-steel-300">Color</span>
+            <span className="text-sm text-neutral-700 dark:text-steel-300">Color</span>
             <span className="flex items-center gap-3">
-              <input
-                type="color"
-                value={formData.color}
-                onChange={(evento) =>
-                  actualizarCampo("color", evento.target.value)
-                }
-                className="h-9 w-12 cursor-pointer rounded-lg border border-steel-700 bg-steel-850 p-1"
-              />
-              <span className="font-mono text-xs uppercase text-steel-400">
+              <span className="block w-14">
+                <input
+                  type="color"
+                  value={formData.color}
+                  onChange={(evento) =>
+                    actualizarCampo("color", evento.target.value)
+                  }
+                  className="campo h-9 cursor-pointer p-1"
+                />
+              </span>
+              <span className="font-mono text-xs uppercase text-neutral-500 dark:text-steel-400">
                 {formData.color}
               </span>
             </span>
           </label>
         </div>
 
-        <div className="flex flex-col-reverse gap-2 border-t border-steel-800 px-5 py-4 sm:flex-row sm:justify-end">
+        <div className="flex flex-col-reverse gap-2 border-t border-neutral-200 px-5 py-4 dark:border-steel-800 sm:flex-row sm:justify-end">
           <Button
             variant="secondary"
             onClick={onCerrar}
@@ -112,6 +114,6 @@ export default function ModalProyecto({ onCerrar, onGuardar }) {
           </Button>
         </div>
       </form>
-    </Modal>
+    </Form>
   );
 }

@@ -1,33 +1,46 @@
-import ModalJustificacion from "../../components/ModalJustificacion/ModalJustificacion";
+import { Plus } from "lucide-react";
+import Button from "../../shared/Button";
+import PageHeader from "../../shared/PageHeader";
 import ListaMisJustificaciones from "./components/ListaMisJustificaciones";
+import ModalJustificacion from "./components/ModalJustificacion";
 import { useMisJustificaciones } from "./hooks/useMisJustificaciones";
 
 function MisJustificaciones() {
   const {
     modal,
-    justificaciones,
+    historial,
     cargando,
-    error,
+    hoy,
+    limiteIntentosAlcanzado,
     abrirFalta,
     abrirEdicion,
     cerrarModal,
     alEnviar,
-    intentoSiguiente,
   } = useMisJustificaciones();
 
   return (
-    <div className="mx-auto w-full max-w-7xl text-steel-200">
-      <div className="mb-4">
-        <p className="mb-1 text-xs font-semibold tracking-wide text-sky-400">CONTROL PERSONAL</p>
-        <h1 className="m-0 text-2xl font-normal text-white sm:text-3xl">Mis justificaciones</h1>
-        <p className="mt-1 text-sm text-slate-400">Revisa y envía tus justificaciones.</p>
-      </div>
+    <div className="mx-auto w-full max-w-7xl">
+      <PageHeader
+        title="Mis justificaciones"
+        description="Revisa el estado de tus faltas, tardanzas y olvidos."
+        actions={
+          <Button
+            onClick={abrirFalta}
+            disabled={limiteIntentosAlcanzado}
+            title="Justificar una falta"
+            className="w-full sm:w-auto"
+          >
+            <Plus size={16} />
+            Justificar una falta
+          </Button>
+        }
+      />
 
       <ListaMisJustificaciones
-        justificaciones={justificaciones}
+        justificaciones={historial}
         cargando={cargando}
-        error={error}
-        onJustificarFalta={abrirFalta}
+        hoy={hoy}
+        limiteIntentosAlcanzado={limiteIntentosAlcanzado}
         onEditarJustificacion={abrirEdicion}
       />
 
@@ -36,9 +49,7 @@ function MisJustificaciones() {
           abierto={Boolean(modal)}
           motivoInicial={modal.motivo}
           fechaInicial={modal.fecha}
-          intentoNumero={modal.intentoNumero || intentoSiguiente}
           justificacionEditando={modal.justificacionEditando}
-          justificaciones={justificaciones}
           onCerrar={cerrarModal}
           onEnviada={alEnviar}
         />

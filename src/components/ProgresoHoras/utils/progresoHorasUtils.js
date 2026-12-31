@@ -1,4 +1,4 @@
-﻿export const SEGUNDO = 1000;
+export const SEGUNDO = 1000;
 export const META_DIARIA_DEFAULT = 480;
 export const META_SEMANAL = 2400;
 

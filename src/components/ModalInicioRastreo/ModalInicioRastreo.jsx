@@ -4,6 +4,7 @@ import { createPortal } from "react-dom";
 import { CalendarBlank, X } from "@phosphor-icons/react";
 import toast from "react-hot-toast";
 import { actualizarInicioRastreo } from "../../services/perfilService";
+import Input from "../../shared/Input";
 import "./ModalInicioRastreo.css";
 
 const TEXTO_EXPLICATIVO = "Selecciona la fecha desde la cual empezarás a contar tus horas. Las horas pendientes se sumarán a la siguiente semana.";
@@ -128,22 +129,19 @@ const ModalInicioRastreo = ({
 
                     <div className={`modal-inicio-rastreo-campo${error ? " con-error" : ""}`}>
                         <label htmlFor="inicio-rastreo-fecha">Fecha de inicio</label>
-                        <div className="modal-inicio-rastreo-input">
-                            <CalendarBlank size={16} weight="regular" aria-hidden="true" />
-                            <input
-                                id="inicio-rastreo-fecha"
-                                type="date"
-                                lang="es-PE"
-                                value={fecha}
-                                max={hoy}
-                                disabled={guardando}
-                                autoFocus
-                                onChange={(evento) => {
-                                    setFecha(evento.target.value);
-                                    setError("");
-                                }}
-                            />
-                        </div>
+                        <Input
+                            id="inicio-rastreo-fecha"
+                            type="date"
+                            value={fecha}
+                            max={hoy}
+                            disabled={guardando}
+                            autoFocus
+                            icon={<CalendarBlank size={16} weight="regular" />}
+                            onChange={(evento) => {
+                                setFecha(evento.target.value);
+                                setError("");
+                            }}
+                        />
                         {error && (
                             <span className="modal-inicio-rastreo-error" role="alert">
                                 {error}

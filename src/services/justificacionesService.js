@@ -1,8 +1,9 @@
 import axios from "axios";
 
+import { API_URL as API_BASE } from "./apiConfig";
 export const EVENTO_JUSTIFICACIONES_ACTUALIZADAS = "justificaciones-actualizadas";
 
-const API_URL = `${(import.meta.env.VITE_API_URL || "").replace(/\/+$/, "")}/justificaciones`;
+const API_URL = `${API_BASE}/justificaciones`;
 
 const getConfig = () => {
     const token = localStorage.getItem("token");

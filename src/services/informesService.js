@@ -1,6 +1,7 @@
 import axios from "axios";
 
-const API_URL = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
+import { API_URL as API_BASE } from "./apiConfig";
+const API_URL = API_BASE;
 
 const getToken = () => localStorage.getItem("token");
 
@@ -12,7 +13,7 @@ const construirParams = (fechaDesde, fechaHasta, filtros = {}) => {
   const params = {};
   if (fechaDesde) params.fecha_desde = fechaDesde;
   if (fechaHasta) params.fecha_hasta = fechaHasta;
-  if (filtros.equipo) params.usuario_id = filtros.equipo;
+  if (filtros.persona) params.usuario_id = filtros.persona;
   if (filtros.cliente) params.cliente_id = filtros.cliente;
   if (filtros.proyecto) params.proyecto_id = filtros.proyecto;
   if (filtros.tarea) params.tarea_id = filtros.tarea;
@@ -67,13 +68,11 @@ const pedirLista = async (ruta, params = {}) => {
 };
 
 export const obtenerOpcionesFiltros = async () => {
-  const [equipo, clientes, proyectos, etiquetas] = await Promise.all([
+  const [personas, proyectos] = await Promise.all([
     pedirLista("/usuarios"),
-    pedirLista("/clientes", { estado: "todo" }),
     pedirLista("/proyectos", { estado: "todo" }),
-    pedirLista("/etiquetas", { estado: "todo" }),
   ]);
-  return { equipo, clientes, proyectos, tareas: [], etiquetas };
+  return { personas, proyectos };
 };
 
 export const obtenerTareasPorProyecto = async (proyectoId) => {

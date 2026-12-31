@@ -1,6 +1,7 @@
 import { ArrowUUpLeft, CalendarBlank, Clock } from "@phosphor-icons/react";
 import AlertaTardanza from "../../components/AlertaTardanza/AlertaTardanza";
-import ModalJustificacion from "../../components/ModalJustificacion/ModalJustificacion";
+import PageHeader from "../../shared/PageHeader";
+import ModalJustificacion from "../MisJustificaciones/components/ModalJustificacion";
 import ProgresoHoras from "../../components/ProgresoHoras/ProgresoHoras";
 import { useAsistencia } from "./hooks/useAsistencia";
 import {
@@ -26,7 +27,6 @@ function Asistencia() {
     modalJustificacion,
     accionEnProceso,
     inputFechaRef,
-    justificaciones,
     esHoy,
     estadoHoy,
     faltaJustificada,
@@ -38,7 +38,6 @@ function Asistencia() {
     abrirJustificacionTardanza,
     cerrarJustificacion,
     alEnviarJustificacion,
-    intentoSiguiente,
   } = useAsistencia();
 
   const bloques = agruparBloques(registrosFechaVista);
@@ -53,12 +52,11 @@ function Asistencia() {
     .split(" ");
 
   return (
-    <div className="mx-auto max-w-7xl w-full text-steel-200">
-      <div className="mb-5 flex flex-col gap-0.5">
-        <h1 className="m-0 text-2xl font-medium text-steel-50">
-          Mi asistencia
-        </h1>
-      </div>
+    <div className="mx-auto w-full max-w-7xl text-neutral-700 dark:text-steel-200">
+      <PageHeader
+        title="Mi asistencia"
+        description="Registra tu jornada y revisa tus horas del día."
+      />
 
       {alertaTardanza && (
         <AlertaTardanza
@@ -73,31 +71,33 @@ function Asistencia() {
 
       <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-2">
         <div className="flex min-w-0 flex-col gap-4">
-          <div className="rounded-xl bg-steel-900 p-6 flex flex-col items-center">
-            <div className="mb-2 flex items-center gap-2 text-steel-400">
+          <div className="flex flex-col items-center rounded-xl border border-neutral-200 bg-white p-6 dark:border-steel-800 dark:bg-steel-900">
+            <div className="mb-2 flex items-center gap-2 text-neutral-500 dark:text-steel-400">
               <Clock size={18} weight="regular" className="text-sky-500" />
               <span className="text-sm font-medium">Hora actual</span>
             </div>
 
             <div className="flex items-end gap-2 py-2">
-              <strong className="text-3xl font-normal text-steel-50 sm:text-4xl">
+              <strong className="text-3xl font-normal text-neutral-900 dark:text-steel-50 sm:text-4xl">
                 {horaNumero}
               </strong>
-              <span className="text-lg text-steel-300">{horaPeriodo}</span>
+              <span className="text-lg text-neutral-500 dark:text-steel-300">
+                {horaPeriodo}
+              </span>
             </div>
 
             {!esHoy && (
-              <p className="mt-2 mb-0 text-center text-xs text-steel-400">
+              <p className="mb-0 mt-2 text-center text-xs text-neutral-500 dark:text-steel-400">
                 Solo puedes registrar acciones para hoy.
               </p>
             )}
 
             {faltaJustificada && (
-              <div className="mt-4 rounded-lg bg-green-950 p-3 text-steel-100">
-                <strong className="block text-sm font-medium text-green-300">
+              <div className="mt-4 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-emerald-800 dark:border-emerald-800 dark:bg-green-950 dark:text-steel-100">
+                <strong className="block text-sm font-medium text-emerald-700 dark:text-green-300">
                   Falta justificada
                 </strong>
-                <span className="mt-0.5 block text-xs text-green-200">
+                <span className="mt-0.5 block text-xs text-emerald-700 dark:text-green-200">
                   {justificacionFaltaFechaVista?.asunto ||
                     justificacionFaltaFechaVista?.mensaje ||
                     "Falta programada aprobada"}
@@ -124,7 +124,7 @@ function Asistencia() {
                     onClick={() => registrar(tipo)}
                     className={`flex min-h-20 items-center gap-3 rounded-lg p-3.5 text-left ${
                       deshabilitado
-                        ? "cursor-not-allowed bg-steel-900 text-steel-500"
+                        ? "cursor-not-allowed bg-neutral-100 text-neutral-400 dark:bg-steel-900 dark:text-steel-500"
                         : `cursor-pointer ${estilo}`
                     }`}
                   >
@@ -132,7 +132,7 @@ function Asistencia() {
                     <span className="flex min-w-0 flex-col gap-0.5">
                       <span className="text-sm font-medium">{titulo}</span>
                       <span
-                        className={`text-xs ${deshabilitado ? "text-steel-500" : "text-steel-100"}`}
+                        className={`text-xs ${deshabilitado ? "text-neutral-400 dark:text-steel-500" : "text-white/90"}`}
                       >
                         {descripcion}
                       </span>
@@ -143,16 +143,16 @@ function Asistencia() {
             )}
           </div>
 
-          <div className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-xl bg-steel-900">
+          <div className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white dark:border-steel-800 dark:bg-steel-900">
             {!esHoy && (
-              <div className="flex items-center justify-between gap-3 bg-steel-850 px-5 py-2.5 text-sm text-steel-300">
+              <div className="flex items-center justify-between gap-3 bg-neutral-50 px-5 py-2.5 text-sm text-neutral-600 dark:bg-steel-850 dark:text-steel-300">
                 <span>
                   Viendo registros del {formatearFechaCorta(fechaVista)}
                 </span>
                 <button
                   type="button"
                   onClick={volverHoy}
-                  className="inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent text-sky-400 hover:underline"
+                  className="inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent text-sky-600 hover:underline dark:text-sky-400"
                 >
                   <ArrowUUpLeft size={14} weight="regular" />
                   Volver a hoy
@@ -160,8 +160,8 @@ function Asistencia() {
               </div>
             )}
 
-            <div className="flex min-h-14 items-center justify-between gap-3 border-b border-steel-800 px-5 py-3">
-              <h2 className="m-0 text-sm font-medium text-steel-100">
+            <div className="flex min-h-14 items-center justify-between gap-3 border-b border-neutral-200 px-5 py-3 dark:border-steel-800">
+              <h2 className="m-0 text-sm font-medium text-neutral-900 dark:text-steel-100">
                 {esHoy
                   ? "Registros del día"
                   : `Registros del ${formatearFechaCorta(fechaVista)}`}
@@ -170,7 +170,7 @@ function Asistencia() {
               <div className="relative inline-flex">
                 <button
                   type="button"
-                  className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border-0 bg-steel-850 text-steel-300 hover:bg-steel-800 hover:text-steel-100"
+                  className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border-0 bg-neutral-100 text-neutral-600 hover:bg-neutral-200 hover:text-neutral-900 dark:bg-steel-850 dark:text-steel-300 dark:hover:bg-steel-800 dark:hover:text-steel-100"
                   onClick={abrirCalendario}
                 >
                   <CalendarBlank size={16} weight="regular" />
@@ -187,15 +187,15 @@ function Asistencia() {
 
             <div className="flex-1 overflow-x-auto">
               {cargando && esHoy ? (
-                <div className="flex h-44 items-center justify-center px-6 text-sm text-steel-400">
+                <div className="flex h-44 items-center justify-center px-6 text-sm text-neutral-500 dark:text-steel-400">
                   Cargando registros...
                 </div>
               ) : registrosFechaVista.length === 0 ? (
-                <div className="flex h-44 flex-col items-center justify-center gap-2 px-6 text-center text-steel-400">
+                <div className="flex h-44 flex-col items-center justify-center gap-2 px-6 text-center text-neutral-500 dark:text-steel-400">
                   <Clock
                     size={32}
                     weight="regular"
-                    className="text-steel-600"
+                    className="text-neutral-400 dark:text-steel-600"
                   />
                   <span className="text-sm">
                     Aún no has registrado ninguna acción
@@ -205,7 +205,7 @@ function Asistencia() {
                 <>
                   <table className="hidden w-full border-collapse text-left md:table">
                     <thead>
-                      <tr className="bg-steel-850 text-xs text-steel-400">
+                      <tr className="bg-neutral-50 text-xs text-neutral-500 dark:bg-steel-850 dark:text-steel-400">
                         <th className="px-5 py-2.5 font-medium">Entrada</th>
                         <th className="px-5 py-2.5 font-medium">
                           Inicio break
@@ -219,7 +219,7 @@ function Asistencia() {
                       {bloques.map((bloque, idx) => (
                         <tr
                           key={bloque.entrada?.id || idx}
-                          className="border-t border-steel-800 text-sm text-steel-100"
+                          className="border-t border-neutral-200 text-sm text-neutral-800 dark:border-steel-800 dark:text-steel-100"
                         >
                           <td className="px-5 py-4">
                             {formatearHora(bloque.entrada?.hora)}
@@ -230,7 +230,7 @@ function Asistencia() {
                           <td className="px-5 py-4">
                             {formatearHora(bloque.breakFin?.hora)}
                           </td>
-                          <td className="px-5 py-4 font-medium text-sky-400">
+                          <td className="px-5 py-4 font-medium text-sky-600 dark:text-sky-400">
                             {formatearDuracion(
                               bloque.breakInicio?.hora,
                               bloque.breakFin?.hora,
@@ -248,35 +248,43 @@ function Asistencia() {
                     {bloques.map((bloque, idx) => (
                       <div
                         key={bloque.entrada?.id || idx}
-                        className="rounded-lg bg-steel-850 p-3.5"
+                        className="rounded-lg border border-neutral-200 bg-neutral-50 p-3.5 dark:border-steel-800 dark:bg-steel-850"
                       >
-                        <div className="mb-2.5 border-b border-steel-800 pb-2 text-sm font-medium text-steel-100">
+                        <div className="mb-2.5 border-b border-neutral-200 pb-2 text-sm font-medium text-neutral-900 dark:border-steel-800 dark:text-steel-100">
                           {esHoy
                             ? `Bloque ${idx + 1}`
                             : formatearFechaCorta(fechaVista)}
                         </div>
                         <div className="flex flex-col gap-2 text-sm">
                           <div className="flex items-center justify-between gap-3">
-                            <span className="text-steel-400">Entrada</span>
-                            <span className="text-steel-100">
+                            <span className="text-neutral-500 dark:text-steel-400">
+                              Entrada
+                            </span>
+                            <span className="text-neutral-800 dark:text-steel-100">
                               {formatearHora(bloque.entrada?.hora)}
                             </span>
                           </div>
                           <div className="flex items-center justify-between gap-3">
-                            <span className="text-steel-400">Inicio break</span>
-                            <span className="text-steel-100">
+                            <span className="text-neutral-500 dark:text-steel-400">
+                              Inicio break
+                            </span>
+                            <span className="text-neutral-800 dark:text-steel-100">
                               {formatearHora(bloque.breakInicio?.hora)}
                             </span>
                           </div>
                           <div className="flex items-center justify-between gap-3">
-                            <span className="text-steel-400">Fin break</span>
-                            <span className="text-steel-100">
+                            <span className="text-neutral-500 dark:text-steel-400">
+                              Fin break
+                            </span>
+                            <span className="text-neutral-800 dark:text-steel-100">
                               {formatearHora(bloque.breakFin?.hora)}
                             </span>
                           </div>
                           <div className="flex items-center justify-between gap-3">
-                            <span className="text-steel-400">Duración</span>
-                            <span className="font-medium text-sky-400">
+                            <span className="text-neutral-500 dark:text-steel-400">
+                              Duración
+                            </span>
+                            <span className="font-medium text-sky-600 dark:text-sky-400">
                               {formatearDuracion(
                                 bloque.breakInicio?.hora,
                                 bloque.breakFin?.hora,
@@ -284,8 +292,10 @@ function Asistencia() {
                             </span>
                           </div>
                           <div className="flex items-center justify-between gap-3">
-                            <span className="text-steel-400">Salida</span>
-                            <span className="text-steel-100">
+                            <span className="text-neutral-500 dark:text-steel-400">
+                              Salida
+                            </span>
+                            <span className="text-neutral-800 dark:text-steel-100">
                               {formatearHora(bloque.salida?.hora)}
                             </span>
                           </div>
@@ -316,9 +326,7 @@ function Asistencia() {
           motivoInicial={modalJustificacion.motivo}
           fechaInicial={modalJustificacion.fecha}
           minutosTarde={modalJustificacion.minutosTarde}
-          intentoNumero={modalJustificacion.intentoNumero || intentoSiguiente}
           justificacionEditando={modalJustificacion.justificacionEditando}
-          justificaciones={justificaciones}
           onCerrar={cerrarJustificacion}
           onEnviada={alEnviarJustificacion}
         />

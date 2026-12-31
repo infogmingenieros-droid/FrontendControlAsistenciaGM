@@ -1,7 +1,7 @@
 import ModalConfirm from "../../components/ModalConfirm/ModalConfirm";
+import PageHeader from "../../shared/PageHeader";
 import EditarTiempoModal from "./components/EditarTiempoModal";
 import Historial from "./components/Historial";
-import RastreadorHeader from "./components/RastreadorHeader";
 import TimerBar from "./components/TimerBar";
 import { useRastreador } from "./hooks/useRastreador";
 
@@ -40,7 +40,10 @@ export default function Rastreador() {
 
   return (
     <div className="mx-auto w-full max-w-7xl">
-      <RastreadorHeader />
+      <PageHeader
+        title="Rastreador"
+        description="Registra el tiempo de tus actividades por proyecto y tarea."
+      />
 
       <TimerBar
         actividad={actividad}

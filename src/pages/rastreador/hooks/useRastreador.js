@@ -239,7 +239,7 @@ export function useRastreador() {
       try {
         const token = localStorage.getItem("token");
         const respuesta = await fetch(
-          `${import.meta.env.VITE_API_URL}/auth/me`,
+          `${(import.meta.env.VITE_API_URL || "").replace(/\/+$/, "")}/auth/me`,
           { headers: { Authorization: `Bearer ${token}` } },
         );
 
