@@ -1,6 +1,7 @@
 import { Calendar, Camera, Mail, Pencil } from "lucide-react";
 import Badge from "../../../shared/Badge";
 import Button from "../../../shared/Button";
+import { ACCEPT_IMAGEN } from "../../../shared/imagenUtils";
 
 export default function PerfilIdentidad({
   datos,
@@ -83,7 +84,7 @@ export default function PerfilIdentidad({
       <input
         ref={inputArchivoRef}
         type="file"
-        accept="image/*"
+        accept={ACCEPT_IMAGEN}
         onChange={onArchivoChange}
         className="hidden"
       />

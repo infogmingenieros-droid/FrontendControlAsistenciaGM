@@ -1,7 +1,11 @@
+import {
+  TIPOS_IMAGEN_PERMITIDOS,
+  validarArchivoImagen,
+} from "../../../shared/imagenUtils";
 import { normalizarTipo } from "./misJustificacionesUtils";
 
-export const TIPOS_IMAGEN = ["image/jpeg", "image/jpg", "image/png"];
-export const PESO_MAXIMO = 5 * 1024 * 1024;
+export const TIPOS_IMAGEN = TIPOS_IMAGEN_PERMITIDOS;
+export const PESO_MAXIMO = 10 * 1024 * 1024;
 
 export const MOTIVOS = [
   { valor: "Falta", etiqueta: "Falta", tipo: "Falta" },
@@ -102,7 +106,5 @@ export function validarFormulario(form) {
 }
 
 export function validarImagen(archivo) {
-  if (!TIPOS_IMAGEN.includes(archivo.type)) return "Usa una imagen JPG o PNG.";
-  if (archivo.size > PESO_MAXIMO) return "La imagen no debe superar 5 MB.";
-  return "";
+  return validarArchivoImagen(archivo, { maxSizeMB: 10 });
 }

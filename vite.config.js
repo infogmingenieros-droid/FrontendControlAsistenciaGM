@@ -18,6 +18,7 @@ const rutas = [
   "/auditoria",
   "/horario",
   "/perfil",
+  "/archivos",
 ];
 
 export default defineConfig({

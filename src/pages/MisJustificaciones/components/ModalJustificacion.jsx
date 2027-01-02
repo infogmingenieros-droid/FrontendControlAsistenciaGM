@@ -4,6 +4,7 @@ import Input from "../../../shared/Input";
 import Form from "../../../shared/Form";
 import Select from "../../../shared/Select";
 import Textarea from "../../../shared/Textarea";
+import { ACCEPT_IMAGEN } from "../../../shared/imagenUtils";
 import { useModalJustificacion } from "../hooks/useModalJustificacion";
 import { MOTIVOS } from "../utils/justificacionModalUtils";
 
@@ -129,7 +130,7 @@ export default function ModalJustificacion({
               ref={inputArchivoRef}
               className="hidden"
               type="file"
-              accept="image/jpeg,image/png"
+              accept={ACCEPT_IMAGEN}
               onChange={seleccionarArchivo}
               disabled={bloqueado}
             />

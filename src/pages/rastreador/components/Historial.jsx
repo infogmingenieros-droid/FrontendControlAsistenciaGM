@@ -1,4 +1,5 @@
 import { History, MoreVertical, Pencil, Play, Trash2 } from "lucide-react";
+import EmptyState from "../../../shared/EmptyState";
 import { colorProyecto, formatearHora, formatoTiempo } from "../utils/formato";
 
 function AccionesRegistro({
@@ -51,7 +52,7 @@ function AccionesRegistro({
             <button
               type="button"
               onClick={() => onSolicitarEliminar(registro.id)}
-              className="flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-left text-xs font-medium text-neutral-600 hover:bg-neutral-100 hover:text-red-600 dark:text-mist-300 dark:hover:bg-mist-850 dark:hover:text-red-400"
+              className="flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-left text-xs text-neutral-600 hover:bg-neutral-100 hover:text-red-600 dark:text-mist-300 dark:hover:bg-mist-850 dark:hover:text-red-400"
             >
               <Trash2 size={16} />
               Eliminar
@@ -95,7 +96,7 @@ function RegistroFila({
     <div className="flex flex-col gap-2 px-4 py-3 last:rounded-b-xl hover:bg-neutral-50 dark:hover:bg-mist-850 md:flex-row md:items-center md:gap-4">
       <div className="flex min-w-0 flex-1 items-start justify-between gap-3">
         <div className="flex min-w-0 flex-col gap-0.5">
-          <p className="truncate text-sm font-medium text-neutral-900 dark:text-mist-50">
+          <p className="truncate text-sm text-neutral-900 dark:text-mist-50">
             {registro.actividad}
           </p>
           <div className="flex min-w-0 items-center gap-1.5 text-xs">
@@ -140,7 +141,7 @@ function RegistroFila({
           {restantes.length > 0 && (
             <span
               title={restantes.map((etiqueta) => etiqueta.nombre).join(", ")}
-              className="inline-flex items-center rounded-md border border-neutral-200 bg-neutral-100 px-2 py-0.5 text-xs font-medium text-neutral-700 dark:border-mist-700 dark:bg-mist-850 dark:text-mist-300"
+              className="inline-flex items-center rounded-md border border-neutral-200 bg-neutral-100 px-2 py-0.5 text-xs text-neutral-700 dark:border-mist-700 dark:bg-mist-850 dark:text-mist-300"
             >
               +{restantes.length}
             </span>
@@ -153,7 +154,7 @@ function RegistroFila({
           {formatearHora(registro.horaInicio)} -{" "}
           {formatearHora(registro.horaFin)}
         </span>
-        <span className="font-mono text-sm font-medium text-neutral-900 dark:text-mist-50 md:w-20 md:shrink-0 md:text-right">
+        <span className="font-mono text-sm text-neutral-900 dark:text-mist-50 md:w-20 md:shrink-0 md:text-right">
           {formatoTiempo(registro.tiempo)}
         </span>
       </div>
@@ -206,9 +207,11 @@ export default function Historial({
 
   if (semanas.length === 0) {
     return (
-      <div className="mt-6 flex flex-col items-center justify-center gap-2 rounded-xl border border-neutral-200 bg-white px-4 py-16 text-neutral-500 dark:border-mist-800 dark:bg-mist-900 dark:text-mist-400">
-        <History size={28} />
-        <span className="text-sm">Todavía no hay registros de tiempo.</span>
+      <div className="mt-6 rounded-xl border border-neutral-200 bg-white dark:border-mist-800 dark:bg-mist-900">
+        <EmptyState
+          icono={<History size={28} />}
+          titulo="Todavía no hay registros de tiempo."
+        />
       </div>
     );
   }
@@ -218,12 +221,12 @@ export default function Historial({
       {semanas.map((semana) => (
         <section key={semana.key} className="flex flex-col gap-3">
           <div className="flex items-center justify-between gap-4 px-1">
-            <h2 className="m-0 text-sm font-medium text-neutral-800 dark:text-mist-200">
+            <h2 className="m-0 text-sm text-neutral-800 font-medium dark:text-mist-200">
               {semana.etiqueta}
             </h2>
-            <span className="text-xs text-neutral-500 dark:text-mist-400 gap-1">
-              Total semanal
-              <span className="font-medium text-neutral-900 dark:text-mist-100">
+            <span className="flex text-xs text-neutral-500 dark:text-mist-400 gap-1">
+              Total semanal:
+              <span className="text-neutral-900 dark:text-mist-100">
                 {formatoTiempo(semana.total)}
               </span>
             </span>
@@ -236,12 +239,12 @@ export default function Historial({
                 className="rounded-xl border border-neutral-200 bg-white dark:border-mist-800 dark:bg-mist-900"
               >
                 <div className="flex items-center justify-between gap-4 border-b border-neutral-200 px-4 py-2.5 dark:border-mist-800">
-                  <span className="text-xs font-medium text-neutral-700 dark:text-mist-300">
+                  <span className="text-xs text-neutral-700 font-medium dark:text-mist-300">
                     {dia.etiqueta}
                   </span>
-                  <span className="text-xs text-neutral-500 dark:text-mist-400 gap-1">
-                    Total
-                    <span className="font-medium text-neutral-900 dark:text-mist-100">
+                  <span className="text-xs text-neutral-500 dark:text-mist-400 flex gap-1">
+                    Total:
+                    <span className="text-neutral-900 dark:text-mist-100">
                       {formatoTiempo(dia.total)}
                     </span>
                   </span>

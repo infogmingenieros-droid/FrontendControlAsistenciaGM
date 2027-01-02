@@ -100,13 +100,7 @@ export async function crearJustificacion(datos) {
             );
         }
 
-        if (evidencia) {
-            const response = await axios.post(`${API_URL}/`, payload, config);
-            notificarCambio();
-            return response.data;
-        }
-
-        const response = await axios.post(`${API_URL}/`, payload, config);
+        const response = await axios.post(`${API_URL}`, payload, config);
         notificarCambio();
         return response.data;
     } catch (error) {

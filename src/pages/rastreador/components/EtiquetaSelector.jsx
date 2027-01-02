@@ -1,4 +1,5 @@
 import { Search, Tag } from "lucide-react";
+import EmptyState from "../../../shared/EmptyState";
 import Input from "../../../shared/Input";
 import { useSelectorEtiqueta } from "../hooks/useSelectorEtiqueta";
 
@@ -92,9 +93,7 @@ export default function EtiquetaSelector({
             ))}
 
             {filtradas.length === 0 && (
-              <span className="px-2 py-6 text-center text-sm text-neutral-500 dark:text-mist-400">
-                Sin etiquetas
-              </span>
+              <EmptyState titulo="Sin etiquetas" />
             )}
           </div>
         </div>

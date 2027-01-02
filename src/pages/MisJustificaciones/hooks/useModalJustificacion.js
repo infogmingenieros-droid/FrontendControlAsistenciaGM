@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
-import imageCompression from "browser-image-compression";
+import { comprimirImagenWebp } from "../../../shared/imagenUtils";
 import {
   crear as crearJustificacion,
   editar as editarJustificacion,
@@ -18,13 +18,6 @@ const IDS_CAMPO = {
   fecha: "justificacion-fecha",
   asunto: "justificacion-asunto",
   mensaje: "justificacion-mensaje",
-};
-
-const OPCIONES_COMPRESION = {
-  maxSizeMB: 1,
-  maxWidthOrHeight: 1920,
-  useWebWorker: true,
-  initialQuality: 0.8,
 };
 
 export function useModalJustificacion({
@@ -129,16 +122,11 @@ export function useModalJustificacion({
     setOptimizando(true);
 
     try {
-      let comprimido = await imageCompression(
-        seleccionado,
-        OPCIONES_COMPRESION,
-      );
-
-      if (!(comprimido instanceof File)) {
-        comprimido = new File([comprimido], seleccionado.name, {
-          type: comprimido.type || seleccionado.type,
-        });
-      }
+      const comprimido = await comprimirImagenWebp(seleccionado, {
+        maxSizeMB: 1,
+        maxWidthOrHeight: 1920,
+        initialQuality: 0.8,
+      });
 
       if (solicitud !== compresionRef.current) return;
 

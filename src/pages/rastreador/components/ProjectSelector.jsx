@@ -1,4 +1,5 @@
 import { ChevronDown, Plus, Search, Star } from "lucide-react";
+import EmptyState from "../../../shared/EmptyState";
 import Input from "../../../shared/Input";
 import { useProyectos } from "../hooks/useProyectos";
 import { colorProyecto } from "../utils/formato";
@@ -224,9 +225,7 @@ export default function ProjectSelector({
             })}
 
             {proyectos.length === 0 && (
-              <span className="px-2 py-6 text-center text-sm text-neutral-500 dark:text-mist-400">
-                Sin resultados
-              </span>
+              <EmptyState titulo="Sin resultados" />
             )}
           </div>
 

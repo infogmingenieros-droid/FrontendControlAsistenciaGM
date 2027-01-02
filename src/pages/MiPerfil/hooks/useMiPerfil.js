@@ -8,6 +8,10 @@ import {
 import { obtenerMiHorario } from "../../../services/horarioService";
 import { actualizarUsuarioActual } from "../../../hooks/useUsuarioActual";
 import {
+  comprimirImagenWebp,
+  validarArchivoImagen,
+} from "../../../shared/imagenUtils";
+import {
   PERFIL_VACIO,
   normalizarPerfil,
   validarDatos,
@@ -158,20 +162,21 @@ export function useMiPerfil() {
   const cambiarFoto = async (evento) => {
     const archivo = evento.target.files?.[0];
     if (!archivo) return;
-    if (!archivo.type.startsWith("image/")) {
-      toast.error("Selecciona un archivo de imagen válido.");
-      evento.target.value = "";
-      return;
-    }
-    if (archivo.size > 2 * 1024 * 1024) {
-      toast.error("La imagen no debe superar 2 MB.");
+    const errorValidacion = validarArchivoImagen(archivo, { maxSizeMB: 10 });
+    if (errorValidacion) {
+      toast.error(errorValidacion);
       evento.target.value = "";
       return;
     }
 
     setSubiendoAvatar(true);
     try {
-      const respuesta = await subirAvatar(archivo);
+      const avatarWebp = await comprimirImagenWebp(archivo, {
+        maxSizeMB: 1,
+        maxWidthOrHeight: 512,
+        initialQuality: 0.85,
+      });
+      const respuesta = await subirAvatar(avatarWebp);
       const nuevoAvatarUrl = respuesta.avatar_url || respuesta.avatar || respuesta.url;
       if (typeof nuevoAvatarUrl !== "string" || !nuevoAvatarUrl.trim()) {
         throw new Error("El servidor no devolvió la URL de la nueva foto.");

@@ -4,6 +4,7 @@ import {
   descargarHorarioBlob,
   obtenerMiHorario,
 } from "../../../services/horarioService";
+import { construirUrlArchivo } from "../../../shared/imagenUtils";
 
 export function useModalVerHorario({
   horario,
@@ -13,10 +14,7 @@ export function useModalVerHorario({
   const [urlImagenFallida, setUrlImagenFallida] = useState(null);
   const avisoErrorRef = useRef(false);
 
-  const imagenUrl =
-    typeof horario?.imagen_url === "string" && horario.imagen_url.trim()
-      ? horario.imagen_url.trim()
-      : null;
+  const imagenUrl = construirUrlArchivo(horario?.imagen_url);
   const tieneImagen = Boolean(imagenUrl);
   const tieneHorario = Boolean(
     horario && Array.isArray(horario.bloques) && horario.bloques.length,
@@ -85,7 +83,17 @@ export function useModalVerHorario({
         unit: "mm",
         format: [anchoPagina, altoPagina],
       });
-      pdf.addImage(base64, "PNG", 0, 0, anchoPagina, altoPagina, "", "FAST");
+      const formatoImagen = blob.type === "image/webp" ? "WEBP" : "PNG";
+      pdf.addImage(
+        base64,
+        formatoImagen,
+        0,
+        0,
+        anchoPagina,
+        altoPagina,
+        "",
+        "FAST",
+      );
       pdf.save("horario-trabajo.pdf");
     } catch {
       toast.error("No se pudo descargar el horario. Intenta de nuevo.");

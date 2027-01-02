@@ -7,6 +7,7 @@ import {
 } from "../../../services/asistenciaService";
 import { obtenerHorarioDeUsuario } from "../../../services/horarioService";
 import { EVENTO_JUSTIFICACIONES_ACTUALIZADAS } from "../../../services/justificacionesService";
+import { construirUrlArchivo } from "../../../shared/imagenUtils";
 
 export const formatearHora = (iso) =>
   iso
@@ -237,7 +238,7 @@ export function useControlAsistencia() {
       const data = await obtenerHorarioDeUsuario(usuarioId);
       setHorarioUsuario({
         nombre: nombreCompleto,
-        imagen_url: data.imagen_url,
+        imagen_url: construirUrlArchivo(data.imagen_url),
       });
     } catch (error) {
       toast.error(

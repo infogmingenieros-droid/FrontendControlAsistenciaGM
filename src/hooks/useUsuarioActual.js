@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { construirUrlArchivo } from "../shared/imagenUtils";
 
 const STORAGE_KEY = "usuario";
 const EVENTO_USUARIO_ACTUALIZADO = "usuario-actualizado";
@@ -137,21 +138,7 @@ export function actualizarUsuarioActual(nuevosDatos) {
 }
 
 export function construirUrlAvatar(avatarUrl, version) {
-    if (!avatarUrl || typeof avatarUrl !== "string") return null;
-
-    const ruta = avatarUrl.trim();
-    if (!ruta) return null;
-
-    const urlBase = /^https?:\/\//i.test(ruta)
-        ? ruta
-        : `${API_BASE_URL}${ruta.startsWith("/") ? ruta : `/${ruta}`}`;
-    if (version === undefined || version === null || version === "") return urlBase;
-
-    const indiceFragmento = urlBase.indexOf("#");
-    const fragmento = indiceFragmento >= 0 ? urlBase.slice(indiceFragmento) : "";
-    const urlSinFragmento = fragmento ? urlBase.slice(0, indiceFragmento) : urlBase;
-    const separador = urlSinFragmento.includes("?") ? "&" : "?";
-    return `${urlSinFragmento}${separador}v=${encodeURIComponent(version)}${fragmento}`;
+    return construirUrlArchivo(avatarUrl, version);
 }
 
 export function obtenerUrlAvatar(usuario) {

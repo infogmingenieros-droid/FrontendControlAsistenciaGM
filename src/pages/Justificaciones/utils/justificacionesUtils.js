@@ -1,3 +1,5 @@
+import { construirUrlArchivo } from "../../../shared/imagenUtils";
+
 const TIPOS = {
   TARDANZA: "Tardanza",
   Tardanza: "Tardanza",
@@ -34,7 +36,7 @@ export function urlEvidencia(justificacion) {
   if (typeof valor !== "string") return "";
   const url = valor.trim();
   if (!url || url === "null" || url === "undefined") return "";
-  return url;
+  return construirUrlArchivo(url) || "";
 }
 
 export function nombreUsuario(justificacion) {
