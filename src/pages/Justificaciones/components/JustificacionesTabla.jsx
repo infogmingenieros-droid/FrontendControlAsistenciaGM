@@ -36,6 +36,7 @@ export default function JustificacionesTabla({
     {
       key: "persona",
       header: "Persona",
+      width: "w-1/4",
       render: (justificacion) => {
         const dni = dniUsuario(justificacion);
         return (
@@ -55,11 +56,13 @@ export default function JustificacionesTabla({
     {
       key: "tipo",
       header: "Tipo",
+      width: "w-44",
       render: (justificacion) => <Badge>{textoTipo(justificacion)}</Badge>,
     },
     {
       key: "fecha",
       header: "Fecha",
+      width: "w-28",
       render: (justificacion) => (
         <span className="whitespace-nowrap text-neutral-500 dark:text-mist-500">
           {formatearFecha(justificacion.fecha)}
@@ -69,6 +72,7 @@ export default function JustificacionesTabla({
     {
       key: "asunto",
       header: "Asunto",
+      width: "w-auto",
       render: (justificacion) => (
         <span className="block truncate">
           {justificacion.asunto || "Sin asunto"}
@@ -78,6 +82,7 @@ export default function JustificacionesTabla({
     {
       key: "estado",
       header: "Estado",
+      width: "w-36",
       render: (justificacion) => (
         <EstadoJustificacion estado={normalizarEstado(justificacion)} />
       ),
@@ -85,6 +90,7 @@ export default function JustificacionesTabla({
     {
       key: "acciones",
       header: "Acciones",
+      width: "w-24",
       render: (justificacion) => (
         <BotonVer justificacion={justificacion} onVer={onVer} />
       ),

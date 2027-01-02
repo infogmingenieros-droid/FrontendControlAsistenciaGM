@@ -48,6 +48,7 @@ export default function ListaMisJustificaciones({
     {
       key: "fecha",
       header: "Fecha",
+      width: "w-28",
       render: (justificacion) => (
         <span className="whitespace-nowrap text-neutral-500 dark:text-mist-400">
           {formatearFecha(justificacion.fecha)}
@@ -57,11 +58,13 @@ export default function ListaMisJustificaciones({
     {
       key: "tipo",
       header: "Tipo",
+      width: "w-44",
       render: (justificacion) => <Badge>{textoTipo(justificacion)}</Badge>,
     },
     {
       key: "asunto",
       header: "Asunto",
+      width: "w-1/4",
       render: (justificacion) => {
         const asunto = justificacion.asunto || "Sin asunto";
         return (
@@ -77,6 +80,7 @@ export default function ListaMisJustificaciones({
     {
       key: "estado",
       header: "Estado",
+      width: "w-32",
       render: (justificacion) => (
         <EstadoBadge estado={justificacion.estado || "PENDIENTE"} />
       ),
@@ -84,6 +88,7 @@ export default function ListaMisJustificaciones({
     {
       key: "comentario",
       header: "Comentario",
+      width: "w-auto",
       render: (justificacion) => {
         const comentario = textoComentario(justificacion);
         return (
@@ -99,6 +104,7 @@ export default function ListaMisJustificaciones({
     {
       key: "acciones",
       header: "Acciones",
+      width: "w-24",
       render: (justificacion) =>
         puedeEditarJustificacion(justificacion, hoy) ? (
           <BotonEditar

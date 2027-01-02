@@ -69,7 +69,7 @@ export default function EtiquetasTabla({
     {
       key: "nombre",
       header: "Nombre",
-      headerClassName: "w-full",
+      width: "w-auto",
       render: (etiqueta) => (
         <span
           className={`font-medium ${
@@ -85,6 +85,7 @@ export default function EtiquetasTabla({
     {
       key: "estado",
       header: "Estado",
+      width: "w-32",
       render: (etiqueta) => (
         <Badge variant={etiqueta.estado === "Activo" ? "success" : "neutral"}>
           {etiqueta.estado}
@@ -94,6 +95,7 @@ export default function EtiquetasTabla({
     {
       key: "acciones",
       header: "Acciones",
+      width: "w-36",
       render: (etiqueta) => (
         <AccionesEtiqueta
           etiqueta={etiqueta}

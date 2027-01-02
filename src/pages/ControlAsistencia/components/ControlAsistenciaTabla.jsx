@@ -57,6 +57,7 @@ export default function ControlAsistenciaTabla({
     {
       key: "usuario",
       header: "Usuario",
+      width: "w-auto",
       render: (f) => (
         <div className="flex items-center gap-3">
           <AvatarUsuario fila={f} />
@@ -74,6 +75,7 @@ export default function ControlAsistenciaTabla({
     {
       key: "rastreo",
       header: "Rastreo",
+      width: "w-28",
       render: (f) => (
         <span className="text-neutral-500 dark:text-mist-400">
           {formatearFechaTabla(f.inicioRastreo)}
@@ -83,29 +85,34 @@ export default function ControlAsistenciaTabla({
     {
       key: "acumulado",
       header: "Acumulado",
+      width: "w-28",
       render: (f) => formatearTiempoAcumulado(f.horasAcumuladas),
     },
     {
       key: "entrada",
       header: "Entrada",
+      width: "w-28",
       className: "text-center",
       render: (f) => formatearHora(f.entrada),
     },
     {
       key: "breakInicio",
       header: "Inicio desc.",
+      width: "w-28",
       className: "text-center",
       render: (f) => formatearHora(f.breakInicio),
     },
     {
       key: "breakFin",
       header: "Fin desc.",
+      width: "w-28",
       className: "text-center",
       render: (f) => formatearHora(f.breakFin),
     },
     {
       key: "duracion",
       header: "Duración",
+      width: "w-28",
       className: "text-center",
       render: (f) => (
         <span className="text-neutral-500 dark:text-mist-400">
@@ -116,12 +123,14 @@ export default function ControlAsistenciaTabla({
     {
       key: "salida",
       header: "Salida",
+      width: "w-28",
       className: "text-center",
       render: (f) => formatearHora(f.salida),
     },
     {
       key: "estado",
       header: "Estado",
+      width: "w-32",
       render: (f) => <EstadoBadge estado={f.estado} />,
     },
   ];

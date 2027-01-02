@@ -47,6 +47,7 @@ export default function UsuariosTabla({
     {
       key: "nombre",
       header: "Nombre",
+      width: "w-1/3",
       render: (usuario) => (
         <>
           <span className="font-medium text-neutral-900 dark:text-mist-50">
@@ -61,6 +62,7 @@ export default function UsuariosTabla({
     {
       key: "correo",
       header: "Correo",
+      width: "w-auto",
       render: (usuario) => (
         <span className="text-neutral-500 dark:text-mist-400">
           {usuario.email}
@@ -70,11 +72,13 @@ export default function UsuariosTabla({
     {
       key: "rol",
       header: "Rol",
+      width: "w-40",
       render: (usuario) => <Badge>{ROLES[usuario.rol] || usuario.rol}</Badge>,
     },
     {
       key: "estado",
       header: "Estado",
+      width: "w-32",
       render: (usuario) => (
         <Badge variant={usuario.activo ? "success" : "neutral"}>
           {usuario.activo ? "Activo" : "Inactivo"}
@@ -84,6 +88,7 @@ export default function UsuariosTabla({
     {
       key: "acciones",
       header: "Acciones",
+      width: "w-28",
       render: (usuario) => (
         <AccionesUsuario
           usuario={usuario}

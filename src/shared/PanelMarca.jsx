@@ -9,7 +9,7 @@ export default function PanelMarca() {
       <img
         src={fondo}
         alt=""
-        className={`absolute inset-0 h-full w-full object-cover ${isDark ? "opacity-60 contrast-120" : "saturate-130"}`}
+        className={`absolute inset-0 h-full w-full object-cover ${isDark ? "opacity-80 contrast-120" : "saturate-130"}`}
       />
       {isDark && (
         <div className="pointer-events-none absolute inset-0 bg-mist-950/40 mix-blend-multiply" />
@@ -19,11 +19,11 @@ export default function PanelMarca() {
       <div className="absolute inset-x-0 bottom-0 p-8 lg:p-12">
         <Quote
           size={28}
-          className="mb-3 text-mist-100 dark:text-mist-300"
+          className="mb-3 text-white dark:text-mist-200"
           fill="currentColor"
           stroke="none"
         />
-        <p className="m-0 max-w-2xl text-2xl text-mist-100 dark:text-mist-300">
+        <p className="m-0 max-w-2xl text-2xl text-white dark:text-mist-200">
           De la jornada registrada al informe final: transforma tus horas por
           proyecto y tarea en métricas claras y confiables, y mantén la
           asistencia de tu equipo trazable y siempre al día.

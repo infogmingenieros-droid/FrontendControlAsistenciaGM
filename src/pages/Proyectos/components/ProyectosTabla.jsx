@@ -77,6 +77,7 @@ export default function ProyectosTabla({
     {
       key: "proyecto",
       header: "Proyecto",
+      width: "w-2/5",
       render: (proyecto) => (
         <div className="flex min-w-0 items-center gap-2.5">
           <span
@@ -98,6 +99,7 @@ export default function ProyectosTabla({
     {
       key: "cliente",
       header: "Cliente",
+      width: "w-auto",
       render: (proyecto) => (
         <span className="block truncate text-neutral-500 dark:text-mist-400">
           {proyecto.cliente}
@@ -107,11 +109,13 @@ export default function ProyectosTabla({
     {
       key: "horas",
       header: "Horas",
+      width: "w-28",
       render: (proyecto) => formatearHoras(proyecto.horas_registradas),
     },
     {
       key: "estado",
       header: "Estado",
+      width: "w-32",
       render: (proyecto) => {
         const estado = ESTADOS[proyecto.estado] || {
           label: proyecto.estado,
@@ -123,6 +127,7 @@ export default function ProyectosTabla({
     {
       key: "acciones",
       header: "Acciones",
+      width: "w-36",
       render: (proyecto) => (
         <Acciones
           proyecto={proyecto}

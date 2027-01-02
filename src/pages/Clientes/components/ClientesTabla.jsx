@@ -68,28 +68,33 @@ export default function ClientesTabla({
     {
       key: "nombre",
       header: "Nombre",
+      width: "w-1/4",
       render: (cliente) => (
-        <>
-          <p
-            className={`m-0 truncate font-medium ${
-              cliente.estado === "Archivado"
-                ? "text-neutral-400 dark:text-mist-400"
-                : "text-neutral-900 dark:text-mist-50"
-            }`}
-          >
-            {cliente.nombre}
-          </p>
-          {cliente.email && (
-            <p className="m-0 mt-0.5 truncate text-xs text-neutral-500 dark:text-mist-400">
-              {cliente.email}
-            </p>
-          )}
-        </>
+        <span
+          className={`block truncate font-medium ${
+            cliente.estado === "Archivado"
+              ? "text-neutral-400 dark:text-mist-400"
+              : "text-neutral-900 dark:text-mist-50"
+          }`}
+        >
+          {cliente.nombre}
+        </span>
+      ),
+    },
+    {
+      key: "correo",
+      header: "Correo",
+      width: "w-1/5",
+      render: (cliente) => (
+        <span className="block truncate text-neutral-500 dark:text-mist-400">
+          {cliente.email || "-"}
+        </span>
       ),
     },
     {
       key: "direccion",
       header: "Dirección",
+      width: "w-auto",
       render: (cliente) => (
         <span className="block truncate">{cliente.direccion || "-"}</span>
       ),
@@ -97,11 +102,13 @@ export default function ClientesTabla({
     {
       key: "moneda",
       header: "Moneda",
+      width: "w-24",
       render: (cliente) => <Badge>{cliente.moneda}</Badge>,
     },
     {
       key: "estado",
       header: "Estado",
+      width: "w-32",
       render: (cliente) => (
         <Badge variant={cliente.estado === "Activo" ? "success" : "neutral"}>
           {cliente.estado}
@@ -111,6 +118,7 @@ export default function ClientesTabla({
     {
       key: "acciones",
       header: "Acciones",
+      width: "w-36",
       render: (cliente) => (
         <Acciones
           cliente={cliente}

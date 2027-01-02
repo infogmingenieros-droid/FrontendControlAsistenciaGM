@@ -45,6 +45,7 @@ export default function EquipoTabla({
     {
       key: "nombre",
       header: "Nombre",
+      width: "w-2/5",
       render: (miembro) => (
         <span className="block truncate font-medium text-neutral-900 dark:text-mist-50">
           {miembro.nombre}
@@ -54,6 +55,7 @@ export default function EquipoTabla({
     {
       key: "correo",
       header: "Correo",
+      width: "w-auto",
       render: (miembro) => (
         <span className="block truncate text-neutral-500 dark:text-mist-400">
           {miembro.correo}
@@ -63,11 +65,13 @@ export default function EquipoTabla({
     {
       key: "rol",
       header: "Rol",
+      width: "w-40",
       render: (miembro) => <Badge>{miembro.rol}</Badge>,
     },
     {
       key: "estado",
       header: "Estado",
+      width: "w-32",
       render: (miembro) => (
         <Badge variant={ESTADO_VARIANTE[miembro.estado] || "neutral"}>
           {miembro.estado}
@@ -77,6 +81,7 @@ export default function EquipoTabla({
     {
       key: "acciones",
       header: "Acciones",
+      width: "w-28",
       render: (miembro) => (
         <Acciones
           miembro={miembro}

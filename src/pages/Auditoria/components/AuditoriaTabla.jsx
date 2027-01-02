@@ -27,6 +27,7 @@ export default function AuditoriaTabla({
     {
       key: "fecha",
       header: "Fecha",
+      width: "w-40",
       render: (r) => (
         <span className="whitespace-nowrap text-neutral-500 dark:text-mist-400">
           {formatearFechaHora(r.fecha)}
@@ -36,6 +37,7 @@ export default function AuditoriaTabla({
     {
       key: "usuario",
       header: "Usuario",
+      width: "w-1/4",
       render: (r) => (
         <>
           <span className="block truncate font-medium text-neutral-900 dark:text-mist-50">
@@ -52,6 +54,7 @@ export default function AuditoriaTabla({
     {
       key: "accion",
       header: "Acción",
+      width: "w-32",
       render: (r) => (
         <span className={`text-xs font-medium ${claseAccion(r.accion)}`}>
           {labelAccion(r.accion)}
@@ -61,6 +64,7 @@ export default function AuditoriaTabla({
     {
       key: "modulo",
       header: "Módulo",
+      width: "w-44",
       render: (r) => (
         <>
           <span className="block truncate text-neutral-700 dark:text-mist-200">
@@ -77,6 +81,7 @@ export default function AuditoriaTabla({
     {
       key: "descripcion",
       header: "Descripción",
+      width: "w-auto",
       render: (r) => (
         <span className="block text-neutral-600 dark:text-mist-300">
           {r.detalle || "—"}
@@ -86,6 +91,7 @@ export default function AuditoriaTabla({
     {
       key: "proyecto",
       header: "Proyecto",
+      width: "w-40",
       render: (r) => (
         <span className="block truncate text-neutral-500 dark:text-mist-400">
           {r.proyecto_nombre || "—"}
