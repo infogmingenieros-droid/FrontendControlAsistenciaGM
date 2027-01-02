@@ -42,6 +42,8 @@ export async function register(datosUsuario) {
 export function logout() {
   localStorage.removeItem("token");
   localStorage.removeItem("usuario");
+  localStorage.removeItem("asistencia_sesion_id");
+  window.dispatchEvent(new Event("asistencia-sesion-cambio"));
 }
 
 // 👇 FUNCIÓN NUEVA - Solo admin

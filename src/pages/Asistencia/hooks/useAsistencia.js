@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 import {
-  enviarHeartbeat,
   iniciarBloque,
   interpretarMarcaje,
   invalidarResumenHoras,
@@ -12,6 +11,11 @@ import {
   registrarEvento,
 } from "../../../services/asistenciaService";
 import { useJustificaciones } from "../../../hooks/useJustificaciones";
+import {
+  EVENTO_SESION_CERRADA,
+  detenerHeartbeatGlobal,
+  iniciarHeartbeatGlobal,
+} from "../../../hooks/useHeartbeatAsistencia";
 import {
   MENSAJES_ENTRADA,
   MENSAJES_SALIDA,
@@ -43,6 +47,7 @@ export function useAsistencia() {
   const accionEnProcesoRef = useRef(false);
   const inputFechaRef = useRef(null);
   const estadosJustificacionesRef = useRef(null);
+  const iniciarBloqueoRef = useRef(false);
 
   const { justificaciones, recargar: recargarJustificaciones } =
     useJustificaciones({
@@ -58,47 +63,6 @@ export function useAsistencia() {
       ? estadoRespuestaHoy === "FALTA_JUSTIFICADA"
       : estadoFechaVista === "FALTA_JUSTIFICADA" ||
         Boolean(justificacionFaltaFechaVista);
-
-  const sesionIdRef = useRef(
-    localStorage.getItem("asistencia_sesion_id") || "",
-  );
-  const heartbeatIntervalRef = useRef(null);
-  const heartbeatPausadoHastaRef = useRef(0);
-  const heartbeatFallosRef = useRef(0);
-  const heartbeatEnCursoRef = useRef(false);
-  const iniciarBloqueoRef = useRef(false);
-
-  const detenerHeartbeat = useCallback(() => {
-    if (heartbeatIntervalRef.current) {
-      window.clearInterval(heartbeatIntervalRef.current);
-      heartbeatIntervalRef.current = null;
-    }
-  }, []);
-
-  const pausarHeartbeatPorError = useCallback(
-    (ms) => {
-      heartbeatFallosRef.current += 1;
-      const backoff = Math.min(
-        180000,
-        15000 * 2 ** (heartbeatFallosRef.current - 1),
-      );
-      const duracion = ms ?? (heartbeatFallosRef.current >= 3 ? 180000 : backoff);
-      heartbeatPausadoHastaRef.current = Date.now() + duracion;
-      if (heartbeatFallosRef.current >= 3) {
-        detenerHeartbeat();
-      }
-    },
-    [detenerHeartbeat],
-  );
-
-  const guardarSesionId = useCallback((sesionId) => {
-    sesionIdRef.current = sesionId || "";
-    if (sesionId) {
-      localStorage.setItem("asistencia_sesion_id", sesionId);
-    } else {
-      localStorage.removeItem("asistencia_sesion_id");
-    }
-  }, []);
 
   const refrescarHoy = useCallback(async () => {
     const respuesta = normalizarRespuestaAsistencia(
@@ -117,57 +81,6 @@ export function useAsistencia() {
       .catch(() => {});
     return respuesta;
   }, [fechaVista]);
-
-  const iniciarHeartbeat = useCallback(
-    (sesionId) => {
-      if (!sesionId) return;
-      if (Date.now() < heartbeatPausadoHastaRef.current) return;
-      guardarSesionId(sesionId);
-      detenerHeartbeat();
-      const tick = async () => {
-        if (heartbeatEnCursoRef.current) return;
-        if (Date.now() < heartbeatPausadoHastaRef.current) {
-          detenerHeartbeat();
-          return;
-        }
-        heartbeatEnCursoRef.current = true;
-        try {
-          const r = await enviarHeartbeat(sesionIdRef.current);
-          heartbeatFallosRef.current = 0;
-          heartbeatPausadoHastaRef.current = 0;
-          if (r?.estado === "CERRADA") {
-            detenerHeartbeat();
-            guardarSesionId("");
-            await refrescarHoy();
-          }
-        } catch (error) {
-          const status = error?.response?.status;
-          // Sesión de bloque ya no válida: se detiene localmente.
-          if (status === 404 || status === 409) {
-            detenerHeartbeat();
-            guardarSesionId("");
-            refrescarHoy().catch(() => {});
-            return;
-          }
-          // Sin red/CORS, auth fallida o 5xx: backoff exponencial y pausa tras 3 fallos.
-          if (
-            !error?.response ||
-            status === 401 ||
-            status === 403 ||
-            status >= 500 ||
-            error?.esRed
-          ) {
-            pausarHeartbeatPorError();
-          }
-        } finally {
-          heartbeatEnCursoRef.current = false;
-        }
-      };
-      heartbeatIntervalRef.current = window.setInterval(tick, 60000);
-      void tick();
-    },
-    [detenerHeartbeat, guardarSesionId, pausarHeartbeatPorError, refrescarHoy],
-  );
 
   const leerRegistros = useCallback(async (fecha) => {
     if (fecha === obtenerFechaLocal()) return obtenerRegistrosHoy();
@@ -222,7 +135,7 @@ export function useAsistencia() {
           error,
           "No se pudieron cargar los registros de asistencia.",
         );
-toast.error(mensaje);
+        toast.error(mensaje);
       } finally {
         if (!cancelado) setCargando(false);
       }
@@ -233,9 +146,7 @@ toast.error(mensaje);
       .then((resumen) => {
         if (!cancelado) setResumenHoras(resumen);
       })
-      .catch(() => {
-        // Resumen no crítico: se omite error para no generar ruido en consola.
-      });
+      .catch(() => {});
 
     return () => {
       cancelado = true;
@@ -246,21 +157,18 @@ toast.error(mensaje);
     const activo =
       esHoy && (estadoHoy === "TRABAJANDO" || estadoHoy === "EN_BREAK");
     if (!activo) {
-      detenerHeartbeat();
       iniciarBloqueoRef.current = false;
       if (
         esHoy &&
         (estadoHoy === "FINALIZADO" || estadoHoy === "SIN_ENTRADA")
       ) {
-        guardarSesionId("");
+        detenerHeartbeatGlobal({ limpiarSesion: true });
       }
       return;
     }
-    if (heartbeatIntervalRef.current || heartbeatEnCursoRef.current) return;
-    if (Date.now() < heartbeatPausadoHastaRef.current) return;
-    const sesionId = sesionIdRef.current;
+    const sesionId = localStorage.getItem("asistencia_sesion_id") || "";
     if (sesionId) {
-      iniciarHeartbeat(sesionId);
+      iniciarHeartbeatGlobal(sesionId);
       return;
     }
     if (iniciarBloqueoRef.current) return;
@@ -268,86 +176,26 @@ toast.error(mensaje);
     iniciarBloqueoRef.current = true;
     iniciarBloque()
       .then((r) => {
-        heartbeatFallosRef.current = 0;
-        if (r?.sesion_id) iniciarHeartbeat(r.sesion_id);
+        if (r?.sesion_id) iniciarHeartbeatGlobal(r.sesion_id);
       })
-      .catch((error) => {
-        const status = error?.response?.status;
-        if (
-          !error?.response ||
-          status === 401 ||
-          status === 403 ||
-          status >= 500 ||
-          error?.esRed
-        ) {
-          pausarHeartbeatPorError();
-        }
-      })
+      .catch(() => {})
       .finally(() => {
         iniciarBloqueoRef.current = false;
       });
-  }, [esHoy, estadoHoy, detenerHeartbeat, guardarSesionId, iniciarHeartbeat, pausarHeartbeatPorError]);
+  }, [esHoy, estadoHoy]);
 
   useEffect(() => {
-    return () => detenerHeartbeat();
-  }, [detenerHeartbeat]);
-
-  useEffect(() => {
-    const onVisible = () => {
-      if (document.visibilityState !== "visible") return;
-      if (Date.now() < heartbeatPausadoHastaRef.current) return;
-      const activo =
-        esHoy && (estadoHoy === "TRABAJANDO" || estadoHoy === "EN_BREAK");
-      if (!activo || !sesionIdRef.current) return;
-      if (heartbeatEnCursoRef.current) return;
-
-      heartbeatEnCursoRef.current = true;
-      enviarHeartbeat(sesionIdRef.current)
-        .then((r) => {
-          heartbeatFallosRef.current = 0;
-          heartbeatPausadoHastaRef.current = 0;
-          if (r?.estado === "CERRADA") {
-            detenerHeartbeat();
-            guardarSesionId("");
-            refrescarHoy().catch(() => {});
-          }
-        })
-        .catch((error) => {
-          const status = error?.response?.status;
-          if (status === 404 || status === 409) {
-            detenerHeartbeat();
-            guardarSesionId("");
-            refrescarHoy().catch(() => {});
-            return;
-          }
-          if (
-            !error?.response ||
-            status === 401 ||
-            status === 403 ||
-            status >= 500 ||
-            error?.esRed
-          ) {
-            pausarHeartbeatPorError();
-          }
-        })
-        .finally(() => {
-          heartbeatEnCursoRef.current = false;
-        });
+    const onSesionCerrada = () => {
+      refrescarHoy().catch(() => {});
     };
-    document.addEventListener("visibilitychange", onVisible);
-    return () => document.removeEventListener("visibilitychange", onVisible);
-  }, [
-    esHoy,
-    estadoHoy,
-    detenerHeartbeat,
-    guardarSesionId,
-    pausarHeartbeatPorError,
-    refrescarHoy,
-  ]);
+    window.addEventListener(EVENTO_SESION_CERRADA, onSesionCerrada);
+    return () =>
+      window.removeEventListener(EVENTO_SESION_CERRADA, onSesionCerrada);
+  }, [refrescarHoy]);
 
   const registrar = async (tipo) => {
     if (accionEnProcesoRef.current || accionEnProceso) return;
-    if (!validarAccion(tipo, registrosHoy)) {
+    if (!validarAccion(tipo, registrosHoy, estadoHoy)) {
       toast.error("Acción no válida en el estado actual.");
       return;
     }
@@ -360,18 +208,17 @@ toast.error(mensaje);
       if (tipo === "ENTRADA") {
         const bloque = await iniciarBloque();
         respuestaMarcaje = bloque;
-        if (bloque?.sesion_id) iniciarHeartbeat(bloque.sesion_id);
+        if (bloque?.sesion_id) iniciarHeartbeatGlobal(bloque.sesion_id);
       } else {
         respuestaMarcaje = await registrarEvento(tipo);
         if (tipo === "SALIDA") {
-          detenerHeartbeat();
-          guardarSesionId("");
+          detenerHeartbeatGlobal({ limpiarSesion: true });
         }
       }
       const respuesta = normalizarRespuestaAsistencia(
         await leerRegistros(obtenerFechaLocal()),
       );
-setRegistrosHoy(respuesta.registros);
+      setRegistrosHoy(respuesta.registros);
       setEstadoRespuestaHoy(respuesta.estado);
       if (fechaVista === obtenerFechaLocal()) {
         setEstadoFechaVista(respuesta.estado);
@@ -381,9 +228,7 @@ setRegistrosHoy(respuesta.registros);
 
       obtenerResumenHoras()
         .then((resumenActualizado) => setResumenHoras(resumenActualizado))
-        .catch(() => {
-          // Resumen no crítico: se omite error para no generar ruido en consola.
-        });
+        .catch(() => {});
 
       if (tipo === "ENTRADA") {
         const marcaje = interpretarMarcaje(respuestaMarcaje);
@@ -435,7 +280,7 @@ setRegistrosHoy(respuesta.registros);
       setEstadoRespuestaHoy(respuesta.estado);
       setEstadoFechaVista(respuesta.estado);
       setJustificacionFaltaFechaVista(respuesta.justificacionFalta);
-invalidarResumenHoras();
+      invalidarResumenHoras();
       obtenerResumenHoras()
         .then(setResumenHoras)
         .catch(() => {});
@@ -444,7 +289,7 @@ invalidarResumenHoras();
         error,
         "No se pudieron cargar los registros de asistencia.",
       );
-toast.error(mensaje);
+      toast.error(mensaje);
     } finally {
       setCargando(false);
     }
@@ -472,7 +317,7 @@ toast.error(mensaje);
       }
       setEstadoFechaVista(respuesta.estado);
       setJustificacionFaltaFechaVista(respuesta.justificacionFalta);
-setFechaVista(nuevaFecha);
+      setFechaVista(nuevaFecha);
     } catch (error) {
       toast.error(
         obtenerMensajeError(
@@ -494,7 +339,7 @@ setFechaVista(nuevaFecha);
       setEstadoRespuestaHoy(respuesta.estado);
       setEstadoFechaVista(respuesta.estado);
       setJustificacionFaltaFechaVista(respuesta.justificacionFalta);
-setFechaVista(fechaActual);
+      setFechaVista(fechaActual);
     } catch (error) {
       toast.error(
         obtenerMensajeError(

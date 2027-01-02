@@ -1,14 +1,7 @@
-﻿import { Pencil, Trash2, Users } from "lucide-react";
+import { Pencil, Trash2, Users } from "lucide-react";
 import Badge from "../../../shared/Badge";
 import EmptyState from "../../../shared/EmptyState";
-import Table, {
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "../../../shared/table/Table";
-import { TableSkeletonRows } from "../../../shared/table/TableSkeleton";
+import Table from "../../../shared/table/Table";
 
 const ESTADO_VARIANTE = {
   ACTIVO: "success",
@@ -48,88 +41,92 @@ export default function EquipoTabla({
   const cargandoInicial = cargando && miembros.length === 0;
   const sinDatos = !cargandoInicial && miembros.length === 0;
 
+  const columnas = [
+    {
+      key: "nombre",
+      header: "Nombre",
+      render: (miembro) => (
+        <span className="block truncate font-medium text-neutral-900 dark:text-mist-50">
+          {miembro.nombre}
+        </span>
+      ),
+    },
+    {
+      key: "correo",
+      header: "Correo",
+      render: (miembro) => (
+        <span className="block truncate text-neutral-500 dark:text-mist-400">
+          {miembro.correo}
+        </span>
+      ),
+    },
+    {
+      key: "rol",
+      header: "Rol",
+      render: (miembro) => <Badge>{miembro.rol}</Badge>,
+    },
+    {
+      key: "estado",
+      header: "Estado",
+      render: (miembro) => (
+        <Badge variant={ESTADO_VARIANTE[miembro.estado] || "neutral"}>
+          {miembro.estado}
+        </Badge>
+      ),
+    },
+    {
+      key: "acciones",
+      header: "Acciones",
+      render: (miembro) => (
+        <Acciones
+          miembro={miembro}
+          onEditar={onEditar}
+          onEliminar={onEliminar}
+        />
+      ),
+    },
+  ];
+
   return (
     <>
       <div className="hidden md:block">
-        <Table>
-          <TableHead>
-            <TableRow>
-              <TableHeader>Nombre</TableHeader>
-              <TableHeader>Correo</TableHeader>
-              <TableHeader>Rol</TableHeader>
-              <TableHeader>Estado</TableHeader>
-              <TableHeader>Acciones</TableHeader>
-            </TableRow>
-          </TableHead>
-          {cargandoInicial ? (
-            <TableBody hover={false}>
-              <TableSkeletonRows columnas={5} filas={5} />
-            </TableBody>
-          ) : sinDatos ? (
-            <TableBody hover={false}>
-              <TableRow>
-                <TableCell colSpan={5} className="py-0">
-                  <EmptyState icono={<Users size={28} />} titulo="No se encontraron miembros." />
-                </TableCell>
-              </TableRow>
-            </TableBody>
-          ) : (
-            <TableBody>
-              {miembros.map((miembro) => (
-                <TableRow key={miembro.id}>
-                  <TableCell>
-                    <span className="block truncate font-medium text-neutral-900 dark:text-steel-50">
-                      {miembro.nombre}
-                    </span>
-                  </TableCell>
-                  <TableCell>
-                    <span className="block truncate text-neutral-500 dark:text-steel-400">
-                      {miembro.correo}
-                    </span>
-                  </TableCell>
-                  <TableCell>
-                    <Badge>{miembro.rol}</Badge>
-                  </TableCell>
-                  <TableCell>
-                    <Badge variant={ESTADO_VARIANTE[miembro.estado] || "neutral"}>
-                      {miembro.estado}
-                    </Badge>
-                  </TableCell>
-                  <TableCell>
-                    <Acciones
-                      miembro={miembro}
-                      onEditar={onEditar}
-                      onEliminar={onEliminar}
-                    />
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          )}
-        </Table>
+        <Table
+          columns={columnas}
+          data={miembros}
+          loading={cargandoInicial}
+          empty={
+            <EmptyState
+              icono={<Users size={28} />}
+              titulo="No se encontraron miembros."
+            />
+          }
+        />
       </div>
 
-      <div className="rounded-2xl border border-neutral-200 bg-white md:hidden dark:border-steel-800 dark:bg-steel-900">
-        <div className="flex flex-col divide-y divide-neutral-200 dark:divide-steel-800">
+      <div className="rounded-2xl border border-neutral-200 bg-white md:hidden dark:border-mist-800 dark:bg-mist-900">
+        <div className="flex flex-col divide-y divide-neutral-200 dark:divide-mist-800">
           {cargandoInicial ? (
             Array.from({ length: 4 }).map((_, indice) => (
               <div key={indice} className="flex flex-col gap-3 p-4">
-                <div className="h-4 w-40 rounded bg-neutral-200 dark:bg-steel-800" />
-                <div className="h-3 w-28 rounded bg-neutral-200 dark:bg-steel-800" />
-                <div className="h-3 w-20 rounded bg-neutral-200 dark:bg-steel-800" />
+                <div className="h-4 w-40 rounded bg-neutral-100 dark:bg-mist-850" />
+                <div className="h-3 w-28 rounded bg-neutral-100 dark:bg-mist-850" />
+                <div className="h-3 w-20 rounded bg-neutral-100 dark:bg-mist-850" />
               </div>
             ))
           ) : sinDatos ? (
-            <EmptyState icono={<Users size={28} />} titulo="No se encontraron miembros." />
+            <EmptyState
+              icono={<Users size={28} />}
+              titulo="No se encontraron miembros."
+            />
           ) : (
             miembros.map((miembro) => (
               <div key={miembro.id} className="flex flex-col gap-3 p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="m-0 truncate text-sm font-medium text-neutral-900 dark:text-steel-50">
+                    <p className="m-0 truncate text-sm font-medium text-neutral-900 dark:text-mist-50">
                       {miembro.nombre}
                     </p>
-                    <p className="m-0 mt-0.5 truncate text-xs text-neutral-500 dark:text-steel-400">
+                    <p className="m-0 mt-0.5 truncate text-xs text-neutral-500 dark:text-mist-400">
                       {miembro.correo}
                     </p>
                   </div>

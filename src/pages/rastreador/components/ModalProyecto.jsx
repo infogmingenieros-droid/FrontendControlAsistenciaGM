@@ -78,7 +78,9 @@ export default function ModalProyecto({ onCerrar, onGuardar }) {
           </Select>
 
           <label className="flex flex-col gap-1.5">
-            <span className="text-sm text-neutral-700 dark:text-steel-300">Color</span>
+            <span className="text-sm text-neutral-700 dark:text-mist-300">
+              Color
+            </span>
             <span className="flex items-center gap-3">
               <span className="block w-14">
                 <input
@@ -90,14 +92,14 @@ export default function ModalProyecto({ onCerrar, onGuardar }) {
                   className="campo h-9 cursor-pointer p-1"
                 />
               </span>
-              <span className="font-mono text-xs uppercase text-neutral-500 dark:text-steel-400">
+              <span className="font-mono text-xs uppercase text-neutral-500 dark:text-mist-400">
                 {formData.color}
               </span>
             </span>
           </label>
         </div>
 
-        <div className="flex flex-col-reverse gap-2 border-t border-neutral-200 px-5 py-4 dark:border-steel-800 sm:flex-row sm:justify-end">
+        <div className="flex flex-col-reverse gap-2 border-t border-neutral-200 px-5 py-4 dark:border-mist-800 sm:flex-row sm:justify-end">
           <Button
             variant="secondary"
             onClick={onCerrar}

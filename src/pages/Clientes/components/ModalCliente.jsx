@@ -62,7 +62,7 @@ export default function ModalCliente({
             <option value="EUR">EUR</option>
           </Select>
         </div>
-        <div className="flex flex-col-reverse gap-2 border-t border-neutral-200 px-5 py-4 sm:flex-row sm:justify-end dark:border-steel-800">
+        <div className="flex flex-col-reverse gap-2 border-t border-neutral-200 px-5 py-4 sm:flex-row sm:justify-end dark:border-mist-800">
           <Button
             variant="secondary"
             onClick={onCerrar}

@@ -28,7 +28,7 @@ export default function ModalEtiqueta({
           />
         </div>
 
-        <div className="flex flex-col-reverse gap-2 border-t border-neutral-200 dark:border-steel-800 px-5 py-4 sm:flex-row sm:justify-end">
+        <div className="flex flex-col-reverse gap-2 border-t border-neutral-200 dark:border-mist-800 px-5 py-4 sm:flex-row sm:justify-end">
           <Button
             variant="secondary"
             onClick={onCerrar}

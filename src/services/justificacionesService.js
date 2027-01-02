@@ -91,7 +91,8 @@ export async function crearJustificacion(datos) {
             formData.append("evidencia", evidencia);
             payload = formData;
         } else {
-            const { evidencia: _evidencia, ...datosJson } = payload;
+            const datosJson = { ...payload };
+            delete datosJson.evidencia;
             payload = Object.fromEntries(
                 Object.entries(datosJson).filter(([, valor]) =>
                     valor !== null && valor !== undefined && valor !== ""
@@ -188,7 +189,8 @@ export async function resolverJustificacion(id, datos) {
                 formData.append("evidencia", evidencia);
                 payload = formData;
             } else {
-                const { evidencia: _evidencia, ...datosJson } = payload;
+                const datosJson = { ...payload };
+            delete datosJson.evidencia;
                 payload = Object.fromEntries(
                     Object.entries(datosJson).filter(([, valor]) =>
                         valor !== null && valor !== undefined && valor !== ""

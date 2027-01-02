@@ -22,11 +22,11 @@ export default function Modal({
   return (
     <div className="bg-modal" onClick={onCerrar}>
       <div
-        className={`flex max-h-full w-full flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white dark:border-steel-850 dark:bg-steel-900 ${className}`}
+        className={`flex max-h-full w-full flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white dark:border-mist-800 dark:bg-mist-900 ${className}`}
         onClick={(evento) => evento.stopPropagation()}
       >
-        <div className="flex items-center justify-between gap-4 border-b border-neutral-200 px-5 py-4 dark:border-steel-850">
-          <h2 className="m-0 truncate text-base font-medium text-neutral-900 dark:text-steel-50">
+        <div className="flex items-center justify-between gap-4 border-b border-neutral-200 px-5 py-4 dark:border-mist-800">
+          <h2 className="m-0 truncate text-base font-medium text-neutral-900 dark:text-mist-50">
             {titulo}
           </h2>
           <button
@@ -38,7 +38,7 @@ export default function Modal({
             <X size={16} />
           </button>
         </div>
-        <div className="flex min-h-0 flex-1 flex-col overflow-auto bg-white dark:bg-steel-900">
+        <div className="flex min-h-0 flex-1 flex-col overflow-auto bg-white dark:bg-mist-900">
           {children}
         </div>
       </div>

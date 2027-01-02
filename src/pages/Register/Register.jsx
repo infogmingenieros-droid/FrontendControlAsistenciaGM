@@ -17,7 +17,7 @@ export default function Register() {
   } = useRegister();
 
   return (
-    <div className="flex min-h-screen w-full gap-6 bg-white p-4 dark:bg-steel-950">
+    <div className="flex min-h-screen w-full gap-6 bg-white p-4 dark:bg-mist-950">
       <PanelMarca />
 
       <FormularioRegistro

@@ -1,4 +1,4 @@
-﻿import {
+import {
   Archive,
   ArchiveRestore,
   Building2,
@@ -7,14 +7,7 @@
 } from "lucide-react";
 import Badge from "../../../shared/Badge";
 import EmptyState from "../../../shared/EmptyState";
-import Table, {
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "../../../shared/table/Table";
-import { TableSkeletonRows } from "../../../shared/table/TableSkeleton";
+import Table from "../../../shared/table/Table";
 
 function Acciones({ cliente, onEditar, onArchivar, onRestaurar, onEliminar }) {
   return (
@@ -71,93 +64,89 @@ export default function ClientesTabla({
   const cargandoInicial = cargando && clientes.length === 0;
   const sinDatos = !cargandoInicial && clientes.length === 0;
 
+  const columnas = [
+    {
+      key: "nombre",
+      header: "Nombre",
+      render: (cliente) => (
+        <>
+          <p
+            className={`m-0 truncate font-medium ${
+              cliente.estado === "Archivado"
+                ? "text-neutral-400 dark:text-mist-400"
+                : "text-neutral-900 dark:text-mist-50"
+            }`}
+          >
+            {cliente.nombre}
+          </p>
+          {cliente.email && (
+            <p className="m-0 mt-0.5 truncate text-xs text-neutral-500 dark:text-mist-400">
+              {cliente.email}
+            </p>
+          )}
+        </>
+      ),
+    },
+    {
+      key: "direccion",
+      header: "Dirección",
+      render: (cliente) => (
+        <span className="block truncate">{cliente.direccion || "-"}</span>
+      ),
+    },
+    {
+      key: "moneda",
+      header: "Moneda",
+      render: (cliente) => <Badge>{cliente.moneda}</Badge>,
+    },
+    {
+      key: "estado",
+      header: "Estado",
+      render: (cliente) => (
+        <Badge variant={cliente.estado === "Activo" ? "success" : "neutral"}>
+          {cliente.estado}
+        </Badge>
+      ),
+    },
+    {
+      key: "acciones",
+      header: "Acciones",
+      render: (cliente) => (
+        <Acciones
+          cliente={cliente}
+          onEditar={onEditar}
+          onArchivar={onArchivar}
+          onRestaurar={onRestaurar}
+          onEliminar={onEliminar}
+        />
+      ),
+    },
+  ];
+
   return (
     <>
       <div className="hidden md:block">
-        <Table>
-          <TableHead>
-            <TableRow>
-              <TableHeader>Nombre</TableHeader>
-              <TableHeader>Dirección</TableHeader>
-              <TableHeader>Moneda</TableHeader>
-              <TableHeader>Estado</TableHeader>
-              <TableHeader>Acciones</TableHeader>
-            </TableRow>
-          </TableHead>
-          {cargandoInicial ? (
-            <TableBody hover={false}>
-              <TableSkeletonRows columnas={5} filas={5} />
-            </TableBody>
-          ) : sinDatos ? (
-            <TableBody hover={false}>
-              <TableRow>
-                <TableCell colSpan={5} className="py-0">
-                  <EmptyState
-                    icono={<Building2 size={28} />}
-                    titulo="No se encontraron clientes."
-                  />
-                </TableCell>
-              </TableRow>
-            </TableBody>
-          ) : (
-            <TableBody>
-              {clientes.map((cliente) => (
-                <TableRow key={cliente.id}>
-                  <TableCell>
-                    <p
-                      className={`m-0 truncate font-medium ${
-                        cliente.estado === "Archivado"
-                          ? "text-neutral-400 dark:text-steel-400"
-                          : "text-neutral-900 dark:text-steel-50"
-                      }`}
-                    >
-                      {cliente.nombre}
-                    </p>
-                    {cliente.email && (
-                      <p className="m-0 mt-0.5 truncate text-xs text-neutral-500 dark:text-steel-400">
-                        {cliente.email}
-                      </p>
-                    )}
-                  </TableCell>
-                  <TableCell>
-                    <span className="block truncate">
-                      {cliente.direccion || "-"}
-                    </span>
-                  </TableCell>
-                  <TableCell>
-                    <Badge>{cliente.moneda}</Badge>
-                  </TableCell>
-                  <TableCell>
-                    <Badge
-                      variant={cliente.estado === "Activo" ? "success" : "neutral"}
-                    >
-                      {cliente.estado}
-                    </Badge>
-                  </TableCell>
-                  <TableCell>
-                    <Acciones
-                      cliente={cliente}
-                      onEditar={onEditar}
-                      onArchivar={onArchivar}
-                      onRestaurar={onRestaurar}
-                      onEliminar={onEliminar}
-                    />
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          )}
-        </Table>
+        <Table
+          columns={columnas}
+          data={clientes}
+          loading={cargandoInicial}
+          empty={
+            <EmptyState
+              icono={<Building2 size={28} />}
+              titulo="No se encontraron clientes."
+            />
+          }
+        />
       </div>
 
-      <div className="rounded-2xl border border-neutral-200 bg-white md:hidden dark:border-steel-800 dark:bg-steel-900">
-        <div className="flex flex-col divide-y divide-neutral-200 dark:divide-steel-800">
+      <div className="rounded-2xl border border-neutral-200 bg-white md:hidden dark:border-mist-800 dark:bg-mist-900">
+        <div className="flex flex-col divide-y divide-neutral-200 dark:divide-mist-800">
           {cargandoInicial ? (
             Array.from({ length: 4 }).map((_, indice) => (
               <div key={indice} className="flex flex-col gap-3 p-4">
-                <div className="h-4 w-40 rounded bg-neutral-200 dark:bg-steel-800" />
-                <div className="h-3 w-28 rounded bg-neutral-200 dark:bg-steel-800" />
-                <div className="h-3 w-20 rounded bg-neutral-200 dark:bg-steel-800" />
+                <div className="h-4 w-40 rounded bg-neutral-100 dark:bg-mist-850" />
+                <div className="h-3 w-28 rounded bg-neutral-100 dark:bg-mist-850" />
+                <div className="h-3 w-20 rounded bg-neutral-100 dark:bg-mist-850" />
               </div>
             ))
           ) : sinDatos ? (
@@ -173,18 +162,20 @@ export default function ClientesTabla({
                     <p
                       className={`m-0 truncate text-sm font-medium ${
                         cliente.estado === "Archivado"
-                          ? "text-neutral-400 dark:text-steel-400"
-                          : "text-neutral-900 dark:text-steel-50"
+                          ? "text-neutral-400 dark:text-mist-400"
+                          : "text-neutral-900 dark:text-mist-50"
                       }`}
                     >
                       {cliente.nombre}
                     </p>
-                    <p className="m-0 mt-0.5 truncate text-xs text-neutral-500 dark:text-steel-400">
+                    <p className="m-0 mt-0.5 truncate text-xs text-neutral-500 dark:text-mist-400">
                       {cliente.email || cliente.direccion || "-"}
                     </p>
                   </div>
                   <Badge
-                    variant={cliente.estado === "Activo" ? "success" : "neutral"}
+                    variant={
+                      cliente.estado === "Activo" ? "success" : "neutral"
+                    }
                   >
                     {cliente.estado}
                   </Badge>

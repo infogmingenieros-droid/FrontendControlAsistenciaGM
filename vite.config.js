@@ -2,7 +2,7 @@ import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import tailwindcss from "@tailwindcss/vite";
 
-const target = "http://localhost:8000";
+const target = "http://127.0.0.1:8000";
 const rutas = [
   "/auth",
   "/asistencia",

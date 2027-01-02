@@ -9,7 +9,7 @@ Frontend en React + Vite + Tailwind CSS v4. Aplicación interna de control de as
 - Minimalista, limpio y moderno, inspirado en SaaS como Vercel, Resend, Perplexity y Gemini.
 - Jerarquía por espacio, tipografía y bordes sutiles; evitar ruido visual, sombras fuertes y adornos innecesarios.
 - Peso de fuente máximo `font-medium`; prohibido `font-semibold`, `font-bold` y superiores.
-- Tema oscuro: superficies `bg-steel-900`/`bg-steel-950`, bordes `border-steel-800`, texto `text-steel-50`/`text-steel-100` y secundario `text-steel-400`.
+- Tema oscuro: superficies `bg-mist-900`/`bg-mist-950`, bordes `border-mist-800`, texto `text-mist-50`/`text-mist-100` y secundario `text-mist-400`.
 - Radios contenidos (`rounded-lg`, `rounded-xl`), controles compactos y estados hover/focus discretos.
 - Sin transiciones, sombras ni `duration`: estados hover directos y planos.
 - Responsive por defecto: tabla en desktop y tarjetas o filas apiladas en móvil.
@@ -17,7 +17,7 @@ Frontend en React + Vite + Tailwind CSS v4. Aplicación interna de control de as
 ## Tailwind y colores
 
 - Usar Tailwind en los componentes. Sin `.css` en componentes ni estilos inline; tokens personalizados (`bg-modal`, `accion`, `campo`) solo en `src/styles/components.css`.
-- El 90% de los colores debe salir de `src/theme.css` (paleta `steel`).
+- El 90% de los colores debe salir de `src/theme.css` (paleta `mist`).
 - Colores de acento solo para semántica: verde (éxito/activo), rojo (peligro/error), ámbar (advertencia) y sky (énfasis).
 - Prohibidos los valores arbitrarios con corchetes (`text-[13px]`, `bg-[#fff]`) y tokens complejos (`tracking-*`, `tabular-nums`).
 - Usar utilidades estándar de Tailwind y tokens del tema.

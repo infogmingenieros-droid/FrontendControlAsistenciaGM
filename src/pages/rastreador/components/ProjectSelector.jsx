@@ -47,7 +47,7 @@ export default function ProjectSelector({
         onClick={alternarPanel}
         disabled={bloqueado}
         title={tarea ? `${tituloBoton} · ${tarea.nombre}` : tituloBoton}
-        className="inline-flex h-9 max-w-56 cursor-pointer items-center gap-2 rounded-xl border border-neutral-200 bg-white px-3 text-sm text-neutral-700 hover:bg-neutral-100 disabled:cursor-not-allowed disabled:opacity-60 dark:border-steel-700 dark:bg-steel-850 dark:text-steel-200 dark:hover:bg-steel-750"
+        className="inline-flex h-9 max-w-56 cursor-pointer items-center gap-2 rounded-xl border border-neutral-200 bg-white px-3 text-sm text-neutral-700 hover:bg-neutral-100 disabled:cursor-not-allowed disabled:opacity-60 dark:border-mist-700 dark:bg-mist-850 dark:text-mist-200 dark:hover:bg-mist-800"
       >
         {proyecto ? (
           <>
@@ -56,20 +56,28 @@ export default function ProjectSelector({
             />
             <span className="truncate">{proyecto.nombre}</span>
             {tarea && (
-              <span className="truncate text-neutral-500 dark:text-steel-400">· {tarea.nombre}</span>
+              <span className="truncate text-neutral-500 dark:text-mist-400">
+                · {tarea.nombre}
+              </span>
             )}
           </>
         ) : (
           <>
-            <Plus size={16} className="shrink-0 text-neutral-500 dark:text-steel-400" />
+            <Plus
+              size={16}
+              className="shrink-0 text-neutral-500 dark:text-mist-400"
+            />
             <span>Proyecto</span>
           </>
         )}
-        <ChevronDown size={14} className="shrink-0 text-neutral-500 dark:text-steel-400" />
+        <ChevronDown
+          size={14}
+          className="shrink-0 text-neutral-500 dark:text-mist-400"
+        />
       </button>
 
       {abierto && (
-        <div className="fixed inset-x-4 top-24 z-40 flex max-h-96 flex-col gap-2 rounded-xl border border-neutral-200 bg-white p-3 dark:border-steel-800 dark:bg-steel-900 md:absolute md:inset-x-auto md:right-0 md:top-full md:mt-2 md:w-80">
+        <div className="fixed inset-x-4 top-24 z-40 flex max-h-96 flex-col gap-2 rounded-xl border border-neutral-200 bg-white p-3 dark:border-mist-800 dark:bg-mist-900 md:absolute md:inset-x-auto md:right-0 md:top-full md:mt-2 md:w-80">
           <Input
             icon={<Search size={16} />}
             placeholder="Buscar proyecto o cliente"
@@ -85,7 +93,7 @@ export default function ProjectSelector({
 
               return (
                 <div key={item.id} className="flex flex-col">
-                  <div className="flex items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-neutral-100 dark:hover:bg-steel-850">
+                  <div className="flex items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-neutral-100 dark:hover:bg-mist-850">
                     <button
                       type="button"
                       onClick={() => seleccionarProyecto(item)}
@@ -104,7 +112,7 @@ export default function ProjectSelector({
 
                     {item.tareas.length > 0 ? (
                       <div className="flex shrink-0 items-center gap-1">
-                        <span className="text-xs text-neutral-500 dark:text-steel-400">
+                        <span className="text-xs text-neutral-500 dark:text-mist-400">
                           {item.tareas.length} tareas
                         </span>
                         <button
@@ -125,7 +133,7 @@ export default function ProjectSelector({
                       <button
                         type="button"
                         onClick={() => abrirCrearTarea(item)}
-                        className="shrink-0 cursor-pointer rounded-lg px-2 py-1 text-xs text-sky-600 hover:bg-neutral-100 dark:text-sky-400 dark:hover:bg-steel-800"
+                        className="shrink-0 cursor-pointer rounded-lg px-2 py-1 text-xs text-sky-600 hover:bg-neutral-100 dark:text-sky-400 dark:hover:bg-mist-800"
                       >
                         Crear tarea
                       </button>
@@ -153,7 +161,7 @@ export default function ProjectSelector({
                   </div>
 
                   {expandido && item.tareas.length > 0 && (
-                    <div className="ml-4 flex flex-col border-l border-neutral-200 pl-2 dark:border-steel-800">
+                    <div className="ml-4 flex flex-col border-l border-neutral-200 pl-2 dark:border-mist-800">
                       {item.tareas.map((tareaItem) => {
                         const tareaFavorita = tareasFavoritas.includes(
                           tareaItem.id,
@@ -162,14 +170,12 @@ export default function ProjectSelector({
                         return (
                           <div
                             key={tareaItem.id}
-                            className="flex items-center gap-1 rounded-lg pr-1 hover:bg-neutral-100 dark:hover:bg-steel-850"
+                            className="flex items-center gap-1 rounded-lg pr-1 hover:bg-neutral-100 dark:hover:bg-mist-850"
                           >
                             <button
                               type="button"
-                              onClick={() =>
-                                seleccionarTarea(item, tareaItem)
-                              }
-                              className="min-w-0 flex-1 cursor-pointer px-2 py-1.5 text-left text-sm text-neutral-700 dark:text-steel-300"
+                              onClick={() => seleccionarTarea(item, tareaItem)}
+                              className="min-w-0 flex-1 cursor-pointer px-2 py-1.5 text-left text-sm text-neutral-700 dark:text-mist-300"
                             >
                               <span
                                 className="block truncate"
@@ -206,7 +212,7 @@ export default function ProjectSelector({
                       <button
                         type="button"
                         onClick={() => abrirCrearTarea(item)}
-                        className="flex cursor-pointer items-center gap-1.5 rounded-lg px-2 py-1.5 text-left text-xs text-sky-600 hover:bg-neutral-100 dark:text-sky-400 dark:hover:bg-steel-850"
+                        className="flex cursor-pointer items-center gap-1.5 rounded-lg px-2 py-1.5 text-left text-xs text-sky-600 hover:bg-neutral-100 dark:text-sky-400 dark:hover:bg-mist-850"
                       >
                         <Plus size={16} />
                         Crear nueva tarea
@@ -218,7 +224,7 @@ export default function ProjectSelector({
             })}
 
             {proyectos.length === 0 && (
-              <span className="px-2 py-6 text-center text-sm text-neutral-500 dark:text-steel-400">
+              <span className="px-2 py-6 text-center text-sm text-neutral-500 dark:text-mist-400">
                 Sin resultados
               </span>
             )}
@@ -227,7 +233,7 @@ export default function ProjectSelector({
           <button
             type="button"
             onClick={abrirModalProyecto}
-            className="flex shrink-0 cursor-pointer items-center gap-2 border-t border-neutral-200 px-2 pt-2 pb-1 text-left text-sm text-sky-600 hover:text-sky-500 dark:border-steel-800 dark:text-sky-400 dark:hover:text-sky-300"
+            className="flex shrink-0 cursor-pointer items-center gap-2 border-t border-neutral-200 px-2 pt-2 pb-1 text-left text-sm text-sky-600 hover:text-sky-500 dark:border-mist-800 dark:text-sky-400 dark:hover:text-sky-300"
           >
             <Plus size={16} />
             Crear nuevo proyecto

@@ -148,14 +148,14 @@ export default function ModalJustificacion({
                     : "Subir imagen (opcional)"}
               </Button>
               {vistaPrevia && (
-                <div className="flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-steel-700 bg-steel-850 p-1.5">
+                <div className="flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-mist-700 bg-mist-850 p-1.5">
                   <img
                     src={vistaPrevia}
                     alt=""
                     className="h-8 w-8 rounded-md object-cover"
                   />
                   <span
-                    className="min-w-0 flex-1 truncate text-xs text-steel-300"
+                    className="min-w-0 flex-1 truncate text-xs text-mist-300"
                     title={archivo?.name}
                   >
                     {archivo?.name}
@@ -176,7 +176,7 @@ export default function ModalJustificacion({
           </div>
         </div>
 
-        <div className="flex flex-col-reverse gap-2 border-t border-neutral-200 dark:border-steel-800 px-5 py-4 sm:flex-row sm:justify-end">
+        <div className="flex flex-col-reverse gap-2 border-t border-neutral-200 dark:border-mist-800 px-5 py-4 sm:flex-row sm:justify-end">
           <Button
             variant="secondary"
             onClick={cerrar}

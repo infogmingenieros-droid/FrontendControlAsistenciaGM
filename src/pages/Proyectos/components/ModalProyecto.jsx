@@ -63,7 +63,7 @@ export default function ModalProyecto({
             </Select>
 
             <div className="flex flex-col gap-1.5">
-              <span className="text-sm text-steel-300">Color</span>
+              <span className="text-sm text-mist-300">Color</span>
               <div className="flex h-9 items-center gap-2.5">
                 {COLORES.map((color) => {
                   const activo = formData.color === color;
@@ -75,8 +75,8 @@ export default function ModalProyecto({
                       title={color}
                       className={`h-6 w-6 cursor-pointer rounded-full border-0 ${
                         activo
-                          ? "ring-2 ring-steel-100 ring-offset-2 ring-offset-steel-900"
-                          : "ring-1 ring-steel-700 hover:ring-steel-500"
+                          ? "ring-2 ring-mist-100 ring-offset-2 ring-offset-mist-900"
+                          : "ring-1 ring-mist-700 hover:ring-mist-500"
                       }`}
                       style={{ backgroundColor: color }}
                     />
@@ -87,7 +87,7 @@ export default function ModalProyecto({
           </div>
         </div>
 
-        <div className="flex flex-col-reverse gap-2 border-t border-neutral-200 dark:border-steel-800 px-5 py-4 sm:flex-row sm:justify-end">
+        <div className="flex flex-col-reverse gap-2 border-t border-neutral-200 dark:border-mist-800 px-5 py-4 sm:flex-row sm:justify-end">
           <Button
             variant="secondary"
             type="button"

@@ -32,17 +32,35 @@ export default function ModalMiembro({
             />
           ) : (
             <>
-              <Input label="Nombre" type="text" value={miembroEditando.nombre} disabled />
-              <Input label="Correo" type="text" value={miembroEditando.correo} disabled />
+              <Input
+                label="Nombre"
+                type="text"
+                value={miembroEditando.nombre}
+                disabled
+              />
+              <Input
+                label="Correo"
+                type="text"
+                value={miembroEditando.correo}
+                disabled
+              />
             </>
           )}
 
-          <Select label="Rol" value={form.tipo_usuario} onChange={(e) => onCambiarCampo("tipo_usuario", e.target.value)}>
+          <Select
+            label="Rol"
+            value={form.tipo_usuario}
+            onChange={(e) => onCambiarCampo("tipo_usuario", e.target.value)}
+          >
             <option value="MIEMBRO">Miembro</option>
             <option value="ADMINISTRACION">Administración</option>
           </Select>
 
-          <Select label="Estado" value={form.estado} onChange={(e) => onCambiarCampo("estado", e.target.value)}>
+          <Select
+            label="Estado"
+            value={form.estado}
+            onChange={(e) => onCambiarCampo("estado", e.target.value)}
+          >
             <option value="ACTIVO">Activo</option>
             <option value="INACTIVO">Inactivo</option>
             <option value="INVITADO">Invitado</option>
@@ -57,15 +75,27 @@ export default function ModalMiembro({
           />
         </div>
 
-        <div className="flex flex-col-reverse gap-2 border-t border-neutral-200 dark:border-steel-800 px-5 py-4 sm:flex-row sm:justify-end">
-          <Button variant="secondary" onClick={onCerrar} className="w-full sm:w-auto">
+        <div className="flex flex-col-reverse gap-2 border-t border-neutral-200 dark:border-mist-800 px-5 py-4 sm:flex-row sm:justify-end">
+          <Button
+            variant="secondary"
+            onClick={onCerrar}
+            className="w-full sm:w-auto"
+          >
             Cancelar
           </Button>
-          <Button type="submit" disabled={guardando} className="w-full sm:w-auto">
-            {guardando ? "Guardando..." : miembroEditando ? "Guardar cambios" : "Agregar miembro"}
+          <Button
+            type="submit"
+            disabled={guardando}
+            className="w-full sm:w-auto"
+          >
+            {guardando
+              ? "Guardando..."
+              : miembroEditando
+                ? "Guardar cambios"
+                : "Agregar miembro"}
           </Button>
         </div>
       </form>
     </Form>
   );
-}
+}

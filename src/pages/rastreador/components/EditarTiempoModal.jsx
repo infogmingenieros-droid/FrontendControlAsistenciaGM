@@ -60,7 +60,7 @@ export default function EditarTiempoModal({ registro, onClose, onGuardado }) {
           />
         </div>
 
-        <div className="flex flex-col-reverse gap-2 border-t border-neutral-200 px-5 py-4 dark:border-steel-800 sm:flex-row sm:justify-end">
+        <div className="flex flex-col-reverse gap-2 border-t border-neutral-200 px-5 py-4 dark:border-mist-800 sm:flex-row sm:justify-end">
           <Button
             variant="secondary"
             onClick={onClose}

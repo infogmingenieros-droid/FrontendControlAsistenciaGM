@@ -1,14 +1,7 @@
-﻿import { FileText, Pencil } from "lucide-react";
+import { FileText, Pencil } from "lucide-react";
 import Badge from "../../../shared/Badge";
 import EmptyState from "../../../shared/EmptyState";
-import Table, {
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "../../../shared/table/Table";
-import { TableSkeletonRows } from "../../../shared/table/TableSkeleton";
+import Table from "../../../shared/table/Table";
 import {
   formatearFecha,
   puedeEditarJustificacion,
@@ -51,6 +44,71 @@ export default function ListaMisJustificaciones({
   const cargandoInicial = cargando && lista.length === 0;
   const sinDatos = !cargandoInicial && lista.length === 0;
 
+  const columnas = [
+    {
+      key: "fecha",
+      header: "Fecha",
+      render: (justificacion) => (
+        <span className="whitespace-nowrap text-neutral-500 dark:text-mist-400">
+          {formatearFecha(justificacion.fecha)}
+        </span>
+      ),
+    },
+    {
+      key: "tipo",
+      header: "Tipo",
+      render: (justificacion) => <Badge>{textoTipo(justificacion)}</Badge>,
+    },
+    {
+      key: "asunto",
+      header: "Asunto",
+      render: (justificacion) => {
+        const asunto = justificacion.asunto || "Sin asunto";
+        return (
+          <span
+            className="block truncate font-medium text-neutral-900 dark:text-mist-50"
+            title={asunto}
+          >
+            {asunto}
+          </span>
+        );
+      },
+    },
+    {
+      key: "estado",
+      header: "Estado",
+      render: (justificacion) => (
+        <EstadoBadge estado={justificacion.estado || "PENDIENTE"} />
+      ),
+    },
+    {
+      key: "comentario",
+      header: "Comentario",
+      render: (justificacion) => {
+        const comentario = textoComentario(justificacion);
+        return (
+          <span
+            className="block truncate text-neutral-500 dark:text-mist-400"
+            title={comentario}
+          >
+            {comentario}
+          </span>
+        );
+      },
+    },
+    {
+      key: "acciones",
+      header: "Acciones",
+      render: (justificacion) =>
+        puedeEditarJustificacion(justificacion, hoy) ? (
+          <BotonEditar
+            justificacion={justificacion}
+            onEditar={onEditarJustificacion}
+          />
+        ) : null,
+    },
+  ];
+
   return (
     <div className="w-full">
       {limiteIntentosAlcanzado && (
@@ -62,93 +120,27 @@ export default function ListaMisJustificaciones({
       )}
 
       <div className="hidden md:block">
-        <Table>
-          <TableHead>
-            <TableRow>
-              <TableHeader>Fecha</TableHeader>
-              <TableHeader>Tipo</TableHeader>
-              <TableHeader>Asunto</TableHeader>
-              <TableHeader>Estado</TableHeader>
-              <TableHeader>Comentario</TableHeader>
-              <TableHeader>Acciones</TableHeader>
-            </TableRow>
-          </TableHead>
-          {cargandoInicial ? (
-            <TableBody hover={false}>
-              <TableSkeletonRows columnas={6} filas={5} />
-            </TableBody>
-          ) : sinDatos ? (
-            <TableBody hover={false}>
-              <TableRow>
-                <TableCell colSpan={6} className="py-0">
-                  <EmptyState
-                    icono={<FileText size={28} />}
-                    titulo="No hay justificaciones registradas."
-                  />
-                </TableCell>
-              </TableRow>
-            </TableBody>
-          ) : (
-            <TableBody>
-              {lista.map((justificacion) => {
-                const estado = justificacion.estado || "PENDIENTE";
-                const comentario = textoComentario(justificacion);
-                const asunto = justificacion.asunto || "Sin asunto";
-                const editable = puedeEditarJustificacion(justificacion, hoy);
-
-                return (
-                  <TableRow key={justificacion.id}>
-                    <TableCell>
-                      <span className="whitespace-nowrap text-neutral-500 dark:text-steel-400">
-                        {formatearFecha(justificacion.fecha)}
-                      </span>
-                    </TableCell>
-                    <TableCell>
-                      <Badge>{textoTipo(justificacion)}</Badge>
-                    </TableCell>
-                    <TableCell>
-                      <span
-                        className="block truncate font-medium text-neutral-900 dark:text-steel-50"
-                        title={asunto}
-                      >
-                        {asunto}
-                      </span>
-                    </TableCell>
-                    <TableCell>
-                      <EstadoBadge estado={estado} />
-                    </TableCell>
-                    <TableCell>
-                      <span
-                        className="block truncate text-neutral-500 dark:text-steel-400"
-                        title={comentario}
-                      >
-                        {comentario}
-                      </span>
-                    </TableCell>
-                    <TableCell>
-                      {editable && (
-                        <BotonEditar
-                          justificacion={justificacion}
-                          onEditar={onEditarJustificacion}
-                        />
-                      )}
-                    </TableCell>
-                  </TableRow>
-                );
-              })}
-            </TableBody>
-          )}
-        </Table>
+        <Table
+          columns={columnas}
+          data={lista}
+          loading={cargandoInicial}
+          empty={
+            <EmptyState
+              icono={<FileText size={28} />}
+              titulo="No hay justificaciones registradas."
+            />
+          }
+        />
       </div>
 
-      <div className="rounded-2xl border border-neutral-200 bg-white md:hidden dark:border-steel-800 dark:bg-steel-900">
-        <div className="flex flex-col divide-y divide-neutral-200 dark:divide-steel-800">
+      <div className="rounded-2xl border border-neutral-200 bg-white md:hidden dark:border-mist-800 dark:bg-mist-900">
+        <div className="flex flex-col divide-y divide-neutral-200 dark:divide-mist-800">
           {cargandoInicial ? (
             Array.from({ length: 4 }).map((_, indice) => (
               <div key={indice} className="flex flex-col gap-3 p-4">
-                <div className="h-4 w-40 rounded bg-neutral-200 dark:bg-steel-800" />
-                <div className="h-3 w-28 rounded bg-neutral-200 dark:bg-steel-800" />
-                <div className="h-3 w-20 rounded bg-neutral-200 dark:bg-steel-800" />
+                <div className="h-4 w-40 rounded bg-neutral-100 dark:bg-mist-850" />
+                <div className="h-3 w-28 rounded bg-neutral-100 dark:bg-mist-850" />
+                <div className="h-3 w-20 rounded bg-neutral-100 dark:bg-mist-850" />
               </div>
             ))
           ) : sinDatos ? (
@@ -168,19 +160,20 @@ export default function ListaMisJustificaciones({
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <p
-                        className="m-0 truncate text-sm font-medium text-neutral-900 dark:text-steel-50"
+                        className="m-0 truncate text-sm font-medium text-neutral-900 dark:text-mist-50"
                         title={asunto}
                       >
                         {asunto}
                       </p>
-                      <p className="m-0 mt-1 truncate text-xs text-neutral-500 dark:text-steel-400">
-                        {formatearFecha(justificacion.fecha)} · {textoTipo(justificacion)}
+                      <p className="m-0 mt-1 truncate text-xs text-neutral-500 dark:text-mist-400">
+                        {formatearFecha(justificacion.fecha)} ·{" "}
+                        {textoTipo(justificacion)}
                       </p>
                     </div>
                     <EstadoBadge estado={estado} />
                   </div>
                   <div className="flex items-end justify-between gap-3">
-                    <p className="m-0 min-w-0 flex-1 text-xs text-neutral-500 dark:text-steel-400">
+                    <p className="m-0 min-w-0 flex-1 text-xs text-neutral-500 dark:text-mist-400">
                       {comentario}
                     </p>
                     {editable && (

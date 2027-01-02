@@ -1,13 +1,7 @@
 import { Archive, ArchiveRestore, Pencil, Tags, Trash2 } from "lucide-react";
 import Badge from "../../../shared/Badge";
 import EmptyState from "../../../shared/EmptyState";
-import Table, {
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "../../../shared/table/Table";
+import Table from "../../../shared/table/Table";
 
 function AccionesEtiqueta({
   etiqueta,
@@ -71,87 +65,70 @@ export default function EtiquetasTabla({
   const cargandoInicial = cargando && etiquetas.length === 0;
   const sinDatos = !cargandoInicial && etiquetas.length === 0;
 
+  const columnas = [
+    {
+      key: "nombre",
+      header: "Nombre",
+      headerClassName: "w-full",
+      render: (etiqueta) => (
+        <span
+          className={`font-medium ${
+            etiqueta.estado === "Archivado"
+              ? "text-neutral-400 dark:text-mist-400"
+              : "text-neutral-900 dark:text-mist-50"
+          }`}
+        >
+          {etiqueta.nombre}
+        </span>
+      ),
+    },
+    {
+      key: "estado",
+      header: "Estado",
+      render: (etiqueta) => (
+        <Badge variant={etiqueta.estado === "Activo" ? "success" : "neutral"}>
+          {etiqueta.estado}
+        </Badge>
+      ),
+    },
+    {
+      key: "acciones",
+      header: "Acciones",
+      render: (etiqueta) => (
+        <AccionesEtiqueta
+          etiqueta={etiqueta}
+          onEditar={onEditar}
+          onArchivar={onArchivar}
+          onRestaurar={onRestaurar}
+          onEliminar={onEliminar}
+        />
+      ),
+    },
+  ];
+
   return (
     <>
       <div className="hidden md:block">
-        <Table>
-          <TableHead>
-            <TableRow>
-              <TableHeader className="w-full">Nombre</TableHeader>
-              <TableHeader>Estado</TableHeader>
-              <TableHeader>Acciones</TableHeader>
-            </TableRow>
-          </TableHead>
-          {cargandoInicial ? (
-            <TableBody hover={false}>
-              {Array.from({ length: 5 }).map((_, fila) => (
-                <TableRow key={fila}>
-                  {Array.from({ length: 3 }).map((_, columna) => (
-                    <TableCell key={columna}>
-                      <div className="h-4 w-full rounded bg-neutral-100 dark:bg-steel-850" />
-                    </TableCell>
-                  ))}
-                </TableRow>
-              ))}
-            </TableBody>
-          ) : sinDatos ? (
-            <TableBody hover={false}>
-              <TableRow>
-                <TableCell colSpan={3} className="py-0">
-                  <EmptyState
-                    icono={<Tags size={28} />}
-                    titulo="No se encontraron etiquetas."
-                  />
-                </TableCell>
-              </TableRow>
-            </TableBody>
-          ) : (
-            <TableBody>
-              {etiquetas.map((etiqueta) => (
-                <TableRow key={etiqueta.id}>
-                  <TableCell>
-                    <span
-                      className={`font-medium ${
-                        etiqueta.estado === "Archivado"
-                          ? "text-neutral-400 dark:text-steel-400"
-                          : "text-neutral-900 dark:text-steel-50"
-                      }`}
-                    >
-                      {etiqueta.nombre}
-                    </span>
-                  </TableCell>
-                  <TableCell>
-                    <Badge
-                      variant={
-                        etiqueta.estado === "Activo" ? "success" : "neutral"
-                      }
-                    >
-                      {etiqueta.estado}
-                    </Badge>
-                  </TableCell>
-                  <TableCell>
-                    <AccionesEtiqueta
-                      etiqueta={etiqueta}
-                      onEditar={onEditar}
-                      onArchivar={onArchivar}
-                      onRestaurar={onRestaurar}
-                      onEliminar={onEliminar}
-                    />
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          )}
-        </Table>
+        <Table
+          columns={columnas}
+          data={etiquetas}
+          loading={cargandoInicial}
+          empty={
+            <EmptyState
+              icono={<Tags size={28} />}
+              titulo="No se encontraron etiquetas."
+            />
+          }
+        />
       </div>
 
-      <div className="rounded-2xl border border-neutral-200 bg-white md:hidden dark:border-steel-800 dark:bg-steel-900">
-        <div className="flex flex-col divide-y divide-neutral-200 dark:divide-steel-800">
+      <div className="rounded-2xl border border-neutral-200 bg-white md:hidden dark:border-mist-800 dark:bg-mist-900">
+        <div className="flex flex-col divide-y divide-neutral-200 dark:divide-mist-800">
           {cargandoInicial ? (
             Array.from({ length: 5 }).map((_, indice) => (
               <div key={indice} className="flex flex-col gap-2 p-4">
-                <div className="h-4 w-40 rounded bg-neutral-200 dark:bg-steel-800" />
-                <div className="h-3 w-20 rounded bg-neutral-200 dark:bg-steel-800" />
+                <div className="h-4 w-40 rounded bg-neutral-100 dark:bg-mist-850" />
+                <div className="h-3 w-20 rounded bg-neutral-100 dark:bg-mist-850" />
               </div>
             ))
           ) : sinDatos ? (
@@ -169,8 +146,8 @@ export default function EtiquetasTabla({
                   <p
                     className={`m-0 truncate text-sm font-medium ${
                       etiqueta.estado === "Archivado"
-                        ? "text-neutral-400 dark:text-steel-400"
-                        : "text-neutral-900 dark:text-steel-50"
+                        ? "text-neutral-400 dark:text-mist-400"
+                        : "text-neutral-900 dark:text-mist-50"
                     }`}
                   >
                     {etiqueta.nombre}

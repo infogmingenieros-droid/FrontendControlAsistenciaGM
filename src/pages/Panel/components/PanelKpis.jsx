@@ -26,16 +26,16 @@ export default function PanelKpis({
       {tarjetas.map((t) => (
         <div
           key={t.etiqueta}
-          className="rounded-xl border border-neutral-200 bg-white p-5 dark:border-steel-800 dark:bg-steel-900"
+          className="rounded-xl border border-neutral-200 bg-white p-5 dark:border-mist-800 dark:bg-mist-900"
         >
-          <p className="m-0 text-xs font-medium text-neutral-500 dark:text-steel-400">
+          <p className="m-0 text-xs font-medium text-neutral-500 dark:text-mist-400">
             {t.etiqueta}
           </p>
-          <p className="m-0 mt-2 truncate text-2xl font-medium text-neutral-900 dark:text-steel-50">
+          <p className="m-0 mt-2 truncate text-2xl font-medium text-neutral-900 dark:text-mist-50">
             {t.valor}
           </p>
           {t.detalle ? (
-            <p className="m-0 mt-1 text-xs text-neutral-400 dark:text-steel-500">
+            <p className="m-0 mt-1 text-xs text-neutral-400 dark:text-mist-500">
               {t.detalle}
             </p>
           ) : null}

@@ -21,15 +21,15 @@ export default function Sidebar({ usuario }) {
   } = useSidebar(usuario);
 
   return (
-    <aside className="flex h-screen w-62 shrink-0 flex-col border-r border-neutral-150 bg-white dark:border-steel-800 dark:bg-steel-900">
+    <aside className="flex h-screen w-62 shrink-0 flex-col border-r border-neutral-200 dark:border-mist-900">
       <div className="px-3 py-3">
         <div className="relative" ref={refPerfil}>
           <button
             type="button"
             onClick={alternarPerfil}
-            className="flex w-full cursor-pointer items-center gap-3 rounded-lg border-0 bg-transparent px-2 py-1.5 text-left hover:bg-neutral-100 dark:hover:bg-steel-800"
+            className="flex w-full cursor-pointer items-center gap-3 rounded-xl border-0 bg-transparent px-2 py-1.5 text-left hover:bg-neutral-100 dark:hover:bg-mist-900"
           >
-            <div className="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full bg-neutral-200 text-xs font-medium text-neutral-700 dark:bg-steel-700 dark:text-steel-100">
+            <div className="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full bg-neutral-200 text-xs font-medium text-neutral-700 dark:bg-mist-800 dark:text-mist-100">
               {urlAvatar ? (
                 <img
                   src={urlAvatar}
@@ -40,12 +40,12 @@ export default function Sidebar({ usuario }) {
                 iniciales
               )}
             </div>
-            <span className="min-w-0 flex-1 truncate text-sm font-medium text-neutral-900 dark:text-steel-100">
+            <span className="min-w-0 flex-1 truncate text-sm font-medium text-neutral-900 dark:text-mist-100">
               {nombre}
             </span>
             <ChevronDown
               size={16}
-              className="shrink-0 text-neutral-400 dark:text-steel-400"
+              className="shrink-0 text-neutral-400 dark:text-mist-400"
             />
           </button>
           {perfilAbierto && <ProfilePopup />}
@@ -58,7 +58,7 @@ export default function Sidebar({ usuario }) {
             return (
               <div
                 key={i}
-                className="px-3 pb-1 pt-4 text-xs text-neutral-500 dark:text-steel-400"
+                className="px-3 pb-1 pt-4 text-xs text-neutral-500 dark:text-mist-400"
               >
                 {item.section}
               </div>

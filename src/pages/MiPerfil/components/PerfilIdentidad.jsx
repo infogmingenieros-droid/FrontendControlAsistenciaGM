@@ -20,10 +20,10 @@ export default function PerfilIdentidad({
     .join(" ");
 
   return (
-    <section className="rounded-2xl border border-neutral-200 bg-white p-5 dark:border-steel-800 dark:bg-steel-900">
+    <section className="rounded-2xl border border-neutral-200 bg-white p-5 dark:border-mist-800 dark:bg-mist-900">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex items-center gap-4">
-          <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border border-neutral-200 bg-neutral-100 dark:border-steel-700 dark:bg-steel-800">
+          <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border border-neutral-200 bg-neutral-100 dark:border-mist-700 dark:bg-mist-800">
             {urlAvatar && avatarFallidoUrl !== urlAvatar ? (
               <img
                 src={urlAvatar}
@@ -32,7 +32,7 @@ export default function PerfilIdentidad({
                 className="h-full w-full object-cover"
               />
             ) : (
-              <span className="text-lg font-medium text-neutral-700 dark:text-steel-100">
+              <span className="text-lg font-medium text-neutral-700 dark:text-mist-100">
                 {iniciales}
               </span>
             )}
@@ -40,15 +40,15 @@ export default function PerfilIdentidad({
 
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="m-0 text-lg font-medium text-neutral-900 dark:text-steel-50">
+              <h2 className="m-0 text-lg font-medium text-neutral-900 dark:text-mist-50">
                 {nombreCompleto || "Mi perfil"}
               </h2>
               {datos.rol && <Badge variant="info">{datos.rol}</Badge>}
             </div>
-            <p className="m-0 mt-1 flex items-center gap-2 text-sm text-neutral-500 dark:text-steel-400">
+            <p className="m-0 mt-1 flex items-center gap-2 text-sm text-neutral-500 dark:text-mist-400">
               <Mail
                 size={15}
-                className="shrink-0 text-neutral-400 dark:text-steel-500"
+                className="shrink-0 text-neutral-400 dark:text-mist-500"
               />
               <span className="truncate">{datos.email || "Sin correo"}</span>
             </p>

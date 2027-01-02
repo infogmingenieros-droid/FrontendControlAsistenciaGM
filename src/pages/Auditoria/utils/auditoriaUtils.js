@@ -29,10 +29,10 @@ const ACCION_COLOR = {
   ELIMINAR: "text-red-600 dark:text-red-400",
   ASIGNAR: "text-sky-600 dark:text-sky-400",
   REMOVER: "text-sky-600 dark:text-sky-400",
-  ARCHIVAR: "text-neutral-500 dark:text-steel-400",
-  DESARCHIVAR: "text-neutral-500 dark:text-steel-400",
-  DESACTIVAR: "text-neutral-500 dark:text-steel-400",
-  ACTIVAR: "text-neutral-500 dark:text-steel-400",
+  ARCHIVAR: "text-neutral-500 dark:text-mist-400",
+  DESARCHIVAR: "text-neutral-500 dark:text-mist-400",
+  DESACTIVAR: "text-neutral-500 dark:text-mist-400",
+  ACTIVAR: "text-neutral-500 dark:text-mist-400",
 };
 
 export function labelEntidad(codigo) {
@@ -44,7 +44,7 @@ export function labelAccion(codigo) {
 }
 
 export function claseAccion(codigo) {
-  return ACCION_COLOR[codigo] || "text-neutral-500 dark:text-steel-400";
+  return ACCION_COLOR[codigo] || "text-neutral-500 dark:text-mist-400";
 }
 
 export function hoy() {

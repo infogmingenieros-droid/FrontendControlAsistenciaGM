@@ -27,7 +27,6 @@ export default function ModalUsuario({
         <div className="flex flex-col gap-4 px-5 py-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Input
-              variante="oscuro"
               label="Nombre"
               placeholder="Ej. Juan"
               required
@@ -37,7 +36,6 @@ export default function ModalUsuario({
               }
             />
             <Input
-              variante="oscuro"
               label="Apellido"
               placeholder="Ej. Pérez"
               required
@@ -97,7 +95,7 @@ export default function ModalUsuario({
           </Select>
 
           {usuarioEditando && (
-            <label className="flex cursor-pointer items-center gap-2 text-sm text-neutral-700 dark:text-steel-300">
+            <label className="flex cursor-pointer items-center gap-2 text-sm text-neutral-700 dark:text-mist-300">
               <input
                 type="checkbox"
                 checked={formData.activo}
@@ -111,7 +109,7 @@ export default function ModalUsuario({
           )}
         </div>
 
-        <div className="flex flex-col-reverse gap-2 border-t border-neutral-200 dark:border-steel-800 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col-reverse gap-2 border-t border-neutral-200 dark:border-mist-800 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
           {usuarioEditando ? (
             <Button
               variant="secondary"

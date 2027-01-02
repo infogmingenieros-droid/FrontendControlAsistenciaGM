@@ -62,7 +62,7 @@ export default function ControlAsistenciaFiltros({
         onClick={onRefrescar}
         disabled={actualizando}
         title="Actualizar"
-        className="accion inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-neutral-200 bg-white dark:border-steel-750 dark:bg-steel-850 disabled:opacity-50"
+        className="accion inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-neutral-200 bg-white dark:border-mist-800 dark:bg-mist-850 disabled:opacity-50"
       >
         <RefreshCw size={16} />
       </button>

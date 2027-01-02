@@ -1,7 +1,14 @@
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 import { useModoOscuro } from "../hooks/useModoOscuro";
 
-const COLORES = ["#6fa3be", "#7fb3a1", "#d2a86a", "#d08a8a", "#9a8ec0", "#8fa0ad"];
+const COLORES = [
+  "#6fa3be",
+  "#7fb3a1",
+  "#d2a86a",
+  "#d08a8a",
+  "#9a8ec0",
+  "#8fa0ad",
+];
 
 function formatoTiempo(seg = 0) {
   const h = Math.floor(seg / 3600);
@@ -14,9 +21,9 @@ function TooltipDonut({ active, payload }) {
   if (!active || !payload?.length) return null;
   const dato = payload[0];
   return (
-    <div className="rounded-lg border border-neutral-200 bg-white px-3 py-2 text-xs dark:border-steel-700 dark:bg-steel-900">
-      <p className="m-0 text-neutral-500 dark:text-steel-400">{dato.name}</p>
-      <p className="m-0 mt-1 font-medium text-neutral-900 dark:text-steel-100">
+    <div className="rounded-lg border border-neutral-200 bg-white px-3 py-2 text-xs dark:border-mist-700 dark:bg-mist-900">
+      <p className="m-0 text-neutral-500 dark:text-mist-400">{dato.name}</p>
+      <p className="m-0 mt-1 font-medium text-neutral-900 dark:text-mist-100">
         {formatoTiempo(dato.value)}
       </p>
     </div>
@@ -33,15 +40,15 @@ export default function PanelDonut({ datos = [], total = 0 }) {
   const colorBorde = oscuro ? "#1a2832" : "#ffffff";
 
   return (
-    <div className="flex flex-col rounded-xl border border-neutral-200 bg-white p-5 dark:border-steel-800 dark:bg-steel-900">
+    <div className="flex flex-col rounded-xl border border-neutral-200 bg-white p-5 dark:border-mist-800 dark:bg-mist-900">
       <div className="mb-4">
-        <h2 className="m-0 text-sm font-medium text-neutral-800 dark:text-steel-100">
+        <h2 className="m-0 text-sm font-medium text-neutral-800 dark:text-mist-100">
           Distribución por proyecto
         </h2>
       </div>
 
       {dataChart.length === 0 ? (
-        <div className="flex h-72 items-center justify-center text-sm text-neutral-500 dark:text-steel-400">
+        <div className="flex h-72 items-center justify-center text-sm text-neutral-500 dark:text-mist-400">
           Sin registros en este periodo.
         </div>
       ) : (
@@ -69,10 +76,10 @@ export default function PanelDonut({ datos = [], total = 0 }) {
               </PieChart>
             </ResponsiveContainer>
             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-              <span className="text-sm font-medium text-neutral-900 dark:text-steel-100">
+              <span className="text-sm font-medium text-neutral-900 dark:text-mist-100">
                 {formatoTiempo(total)}
               </span>
-              <span className="mt-0.5 text-xs text-neutral-400 dark:text-steel-500">
+              <span className="mt-0.5 text-xs text-neutral-400 dark:text-mist-500">
                 Total
               </span>
             </div>
@@ -80,7 +87,9 @@ export default function PanelDonut({ datos = [], total = 0 }) {
 
           <div className="flex w-full flex-col gap-2.5">
             {dataChart.map((d, i) => {
-              const porcentaje = total ? ((d.value / total) * 100).toFixed(1) : "0.0";
+              const porcentaje = total
+                ? ((d.value / total) * 100).toFixed(1)
+                : "0.0";
               return (
                 <div
                   key={i}
@@ -91,13 +100,13 @@ export default function PanelDonut({ datos = [], total = 0 }) {
                       className="h-2 w-2 shrink-0 rounded-full"
                       style={{ backgroundColor: d.color }}
                     />
-                    <span className="truncate text-neutral-600 dark:text-steel-300">
+                    <span className="truncate text-neutral-600 dark:text-mist-300">
                       {d.name}
                     </span>
                   </div>
-                  <div className="flex shrink-0 items-center gap-3 text-neutral-400 dark:text-steel-400">
+                  <div className="flex shrink-0 items-center gap-3 text-neutral-400 dark:text-mist-400">
                     <span>{formatoTiempo(d.value)}</span>
-                    <span className="w-11 text-right text-neutral-500 dark:text-steel-300">
+                    <span className="w-11 text-right text-neutral-500 dark:text-mist-300">
                       {porcentaje}%
                     </span>
                   </div>

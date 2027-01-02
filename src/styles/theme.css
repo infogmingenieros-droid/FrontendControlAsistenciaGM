@@ -15,23 +15,7 @@
 }
 
 @theme {
-  --color-neutral-150: oklch(94.6% 0 0);
-  --color-neutral-250: oklch(89.6% 0 0);
-  --color-neutral-350: oklch(78.9% 0 0);
-
-  --color-steel-50: oklch(98.6% 0.002 222.5);
-  --color-steel-100: oklch(96.5% 0.0025 230.8);
-  --color-steel-200: oklch(92.65% 0.0055 239.4);
-  --color-steel-300: oklch(87.2% 0.0085 239);
-  --color-steel-400: oklch(71.5% 0.018 237.9);
-  --color-steel-500: oklch(55.55% 0.024 238.9);
-  --color-steel-600: oklch(44.8% 0.0235 235);
-  --color-steel-700: oklch(37.55% 0.0245 237.9);
-  --color-steel-750: oklch(32.6% 0.023 237.4);
-  --color-steel-800: oklch(27.65% 0.022 236.9);
-  --color-steel-850: oklch(24.5% 0.0215 240.6);
-  --color-steel-900: oklch(21.4% 0.021 244.3);
-  --color-steel-950: oklch(13.9% 0.016 245.2);
-
   --font-sans: "Google Sans Flex", ui-sans-serif, system-ui, sans-serif;
+  --color-mist-850: oklch(23.5% 0.011 216.9);
+  --color-mist-950: oklch(18.8% 0.005 228.8);
 }

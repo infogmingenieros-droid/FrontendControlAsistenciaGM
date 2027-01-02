@@ -46,6 +46,12 @@ export function useSidebar(usuario) {
   const { theme, toggleTheme } = useTheme();
   const [perfilAbierto, setPerfilAbierto] = useState(false);
   const refPerfil = useRef(null);
+  const [rutaPerfil, setRutaPerfil] = useState(pathname);
+
+  if (rutaPerfil !== pathname) {
+    setRutaPerfil(pathname);
+    if (perfilAbierto) setPerfilAbierto(false);
+  }
 
   const rol = usuario?.rol;
   const esAdmin = rol === "ADMINISTRADOR" || rol === "ADMINISTRACION";
@@ -70,10 +76,6 @@ export function useSidebar(usuario) {
     document.addEventListener("mousedown", cerrar);
     return () => document.removeEventListener("mousedown", cerrar);
   }, []);
-
-  useEffect(() => {
-    setPerfilAbierto(false);
-  }, [pathname]);
 
   const alternarPerfil = () => setPerfilAbierto((v) => !v);
   const irA = (ruta) => navigate(ruta);

@@ -1,7 +1,7 @@
 // src/components/ModalInicioRastreo/ModalInicioRastreo.jsx
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { CalendarBlank, X } from "@phosphor-icons/react";
+import { CalendarDays, X } from "lucide-react";
 import toast from "react-hot-toast";
 import { actualizarInicioRastreo } from "../../services/perfilService";
 import Input from "../../shared/Input";
@@ -120,7 +120,7 @@ const ModalInicioRastreo = ({
                         disabled={guardando}
                         aria-label="Cerrar"
                     >
-                        <X size={18} weight="bold" aria-hidden="true" />
+                        <X size={18} aria-hidden="true" />
                     </button>
                 </header>
 
@@ -136,7 +136,7 @@ const ModalInicioRastreo = ({
                             max={hoy}
                             disabled={guardando}
                             autoFocus
-                            icon={<CalendarBlank size={16} weight="regular" />}
+                            icon={<CalendarDays size={16} />}
                             onChange={(evento) => {
                                 setFecha(evento.target.value);
                                 setError("");

@@ -68,7 +68,7 @@ export default function AuditoriaFiltros({
             title="Fecha desde"
           />
         </span>
-        <span className="text-xs text-neutral-400 dark:text-steel-500">a</span>
+        <span className="text-xs text-neutral-400 dark:text-mist-500">a</span>
         <span className="block min-w-0 flex-1 sm:w-36 sm:flex-none">
           <Input
             type="date"

@@ -1,31 +1,54 @@
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { Suspense, lazy } from "react";
+import { BrowserRouter, Navigate, Outlet, Route, Routes } from "react-router-dom";
 
-import LayoutPrincipal from "./components/LayoutPrincipal/LayoutPrincipal.jsx";
-import ErrorBoundary from "./components/ErrorBoundary/ErrorBoundary.jsx";
-import MiPerfil from "./pages/MiPerfil/MiPerfil";
+import Sidebar from "./components/Sidebar/Sidebar.jsx";
 import RutaProtegida from "./components/RutaProtegida/RutaProtegida.jsx";
-import Asistencia from "./pages/Asistencia/Asistencia.jsx";
-import ControlAsistencia from "./pages/ControlAsistencia/ControlAsistencia.jsx";
-import Auditoria from "./pages/Auditoria/Auditoria.jsx";
-import Clientes from "./pages/Clientes/Clientes.jsx";
-import Equipo from "./pages/Equipo/Equipo.jsx";
-import Etiquetas from "./pages/etiquetas/Etiquetas.jsx";
-import Usuarios from "./pages/usuarios/Usuarios.jsx";
-import InformesPage from "./pages/Informes/InformesPage.jsx";
-import Justificaciones from "./pages/Justificaciones/Justificaciones.jsx";
-import MisJustificaciones from "./pages/MisJustificaciones/MisJustificaciones.jsx";
-import Login from "./pages/Login/Login.jsx";
-import Panel from "./pages/Panel/Panel.jsx";
-import Proyectos from "./pages/Proyectos/Proyectos.jsx";
-import Rastreador from "./pages/rastreador/Rastreador.jsx";
-import Register from "./pages/Register/Register.jsx";
+import { useUsuarioActual } from "./hooks/useUsuarioActual";
 import Notificador from "./shared/Notificador.jsx";
+
+const MiPerfil = lazy(() => import("./pages/MiPerfil/MiPerfil"));
+const Asistencia = lazy(() => import("./pages/Asistencia/Asistencia.jsx"));
+const ControlAsistencia = lazy(
+  () => import("./pages/ControlAsistencia/ControlAsistencia.jsx"),
+);
+const Auditoria = lazy(() => import("./pages/Auditoria/Auditoria.jsx"));
+const Clientes = lazy(() => import("./pages/Clientes/Clientes.jsx"));
+const Equipo = lazy(() => import("./pages/Equipo/Equipo.jsx"));
+const Etiquetas = lazy(() => import("./pages/etiquetas/Etiquetas.jsx"));
+const Usuarios = lazy(() => import("./pages/usuarios/Usuarios.jsx"));
+const InformesPage = lazy(() => import("./pages/Informes/InformesPage.jsx"));
+const Justificaciones = lazy(
+  () => import("./pages/Justificaciones/Justificaciones.jsx"),
+);
+const MisJustificaciones = lazy(
+  () => import("./pages/MisJustificaciones/MisJustificaciones.jsx"),
+);
+const Login = lazy(() => import("./pages/Login/Login.jsx"));
+const Panel = lazy(() => import("./pages/Panel/Panel.jsx"));
+const Proyectos = lazy(() => import("./pages/Proyectos/Proyectos.jsx"));
+const Rastreador = lazy(() => import("./pages/rastreador/Rastreador.jsx"));
+const Register = lazy(() => import("./pages/Register/Register.jsx"));
+
+function LayoutPrincipal() {
+  const usuario = useUsuarioActual();
+
+  return (
+    <div className="flex h-screen w-full overflow-hidden bg-white text-neutral-900 dark:bg-mist-950 dark:text-mist-100">
+      <Sidebar usuario={usuario} />
+      <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+        <main className="min-h-0 flex-1 overflow-y-auto p-6 pt-8 scrollbar-none">
+          <Outlet />
+        </main>
+      </div>
+    </div>
+  );
+}
 
 function App() {
   return (
     <BrowserRouter>
       <Notificador />
-      <ErrorBoundary>
+      <Suspense fallback={null}>
         <Routes>
           <Route path="/" element={<Navigate to="/login" replace />} />
           <Route path="/login" element={<Login />} />
@@ -50,7 +73,9 @@ function App() {
 
               <Route
                 element={
-                  <RutaProtegida roles={["ADMINISTRADOR", "ADMINISTRACION"]} />
+                  <RutaProtegida
+                    roles={["ADMINISTRADOR", "ADMINISTRACION"]}
+                  />
                 }
               >
                 <Route
@@ -68,9 +93,12 @@ function App() {
             </Route>
           </Route>
 
-          <Route path="*" element={<Navigate to="/app/rastreador" replace />} />
+          <Route
+            path="*"
+            element={<Navigate to="/app/rastreador" replace />}
+          />
         </Routes>
-      </ErrorBoundary>
+      </Suspense>
     </BrowserRouter>
   );
 }

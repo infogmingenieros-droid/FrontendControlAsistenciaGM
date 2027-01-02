@@ -1,5 +1,5 @@
 // src/components/AlertaTardanza/AlertaTardanza.jsx
-import { Clock, WarningCircle, X } from "@phosphor-icons/react";
+import { CircleAlert, Clock, X } from "lucide-react";
 import "./AlertaTardanza.css";
 
 const formatearMinutos = (minutos) => {
@@ -55,7 +55,7 @@ const AlertaTardanza = ({
             aria-labelledby="alerta-tardanza-titulo"
         >
             <span className="alerta-tardanza-icono" aria-hidden="true">
-                <WarningCircle size={26} weight="fill" />
+                <CircleAlert size={26} />
             </span>
 
             <div className="alerta-tardanza-contenido">
@@ -92,7 +92,7 @@ const AlertaTardanza = ({
                         className="alerta-tardanza-boton"
                         onClick={onJustificar}
                     >
-                        <Clock size={17} weight="bold" aria-hidden="true" />
+                        <Clock size={17} aria-hidden="true" />
                         Justificar tardanza
                     </button>
                 </div>
@@ -104,7 +104,7 @@ const AlertaTardanza = ({
                 onClick={onCerrar}
                 aria-label="Cerrar aviso de tardanza"
             >
-                <X size={16} weight="bold" aria-hidden="true" />
+                <X size={16} aria-hidden="true" />
             </button>
         </section>
     );

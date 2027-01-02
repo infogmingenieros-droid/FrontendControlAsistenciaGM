@@ -20,7 +20,7 @@ export default function HelpPopup() {
                 key={op.id}
                 type="button"
                 onClick={() => elegir(op)}
-                className="flex w-full cursor-pointer items-center gap-3 rounded-lg border-0 bg-transparent px-3 py-2 text-left text-sm text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 dark:text-steel-300 dark:hover:bg-steel-800 dark:hover:text-steel-100"
+                className="badge"
               >
                 <Icono size={16} />
                 <span>{op.texto}</span>

@@ -17,7 +17,9 @@ export default function FormularioLogin({
   return (
     <main className="flex w-full flex-1 items-center justify-center px-2 py-6 lg:w-1/2 lg:px-10">
       <div className="w-full max-w-md">
-        <h2 className="mb-8 text-2xl text-neutral-900 dark:text-steel-50">Inicia sesión</h2>
+        <h2 className="mb-8 text-2xl text-neutral-900 dark:text-mist-50">
+          Inicia sesión
+        </h2>
 
         <form onSubmit={onEnviar} className="flex flex-col gap-4">
           <Input
@@ -60,12 +62,12 @@ export default function FormularioLogin({
             {guardando ? "Ingresando..." : "Ingresar"}
           </Button>
 
-          <p className="mt-4 text-center text-sm text-neutral-500 dark:text-steel-400">
+          <p className="mt-4 text-center text-sm text-neutral-500 dark:text-mist-400">
             ¿No tienes una cuenta?{" "}
             <button
               type="button"
               onClick={onIrARegistro}
-              className="cursor-pointer border-0 bg-transparent p-0 text-sm font-medium text-neutral-700 hover:text-neutral-900 dark:text-steel-300 dark:hover:text-steel-200"
+              className="cursor-pointer border-0 bg-transparent p-0 text-sm font-medium text-neutral-700 hover:text-neutral-900 dark:text-mist-300 dark:hover:text-mist-200"
             >
               Regístrate
             </button>

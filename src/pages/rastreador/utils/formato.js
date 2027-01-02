@@ -10,7 +10,7 @@ const COLORES_PROYECTO = {
   "#ef4444": { punto: "bg-red-400", texto: "text-red-400" },
   "#e53935": { punto: "bg-red-400", texto: "text-red-400" },
   "#10a5f5": { punto: "bg-sky-400", texto: "text-sky-400" },
-  "#344650": { punto: "bg-steel-500", texto: "text-steel-400" },
+  "#344650": { punto: "bg-mist-500", texto: "text-mist-400" },
 };
 
 const COLOR_PROYECTO_DEFECTO = {
@@ -19,7 +19,9 @@ const COLOR_PROYECTO_DEFECTO = {
 };
 
 export function colorProyecto(color) {
-  return COLORES_PROYECTO[(color || "").toLowerCase()] || COLOR_PROYECTO_DEFECTO;
+  return (
+    COLORES_PROYECTO[(color || "").toLowerCase()] || COLOR_PROYECTO_DEFECTO
+  );
 }
 
 export function formatoTiempo(segundos = 0) {

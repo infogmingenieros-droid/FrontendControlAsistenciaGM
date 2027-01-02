@@ -43,7 +43,7 @@ export default function ModalConfirm({
       onCerrar={cancelar}
       className="max-w-lg"
     >
-      <div className="px-5 py-4 text-sm leading-relaxed text-steel-300">
+      <div className="px-5 py-4 text-sm leading-relaxed text-mist-300">
         {typeof mensaje === "string" ? (
           <p className="m-0">{mensaje}</p>
         ) : (
@@ -61,14 +61,12 @@ export default function ModalConfirm({
               rows={4}
             />
             {errorComentario && (
-              <span className="text-xs text-red-400">
-                {errorComentario}
-              </span>
+              <span className="text-xs text-red-400">{errorComentario}</span>
             )}
           </div>
         )}
       </div>
-      <div className="flex justify-end gap-2 border-t border-neutral-200 dark:border-steel-800 px-5 py-4">
+      <div className="flex justify-end gap-2 border-t border-neutral-200 dark:border-mist-800 px-5 py-4">
         <Button variant="secondary" onClick={cancelar}>
           {textoCancelar}
         </Button>

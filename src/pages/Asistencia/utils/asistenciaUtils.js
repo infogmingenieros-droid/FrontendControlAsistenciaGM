@@ -1,11 +1,11 @@
-import { Alarm, Coffee, SignIn, SignOut } from "@phosphor-icons/react";
+import { AlarmClock, Coffee, LogIn, LogOut } from "lucide-react";
 
 export const ACCIONES = [
   {
     tipo: "ENTRADA",
     titulo: "Entrada",
     descripcion: "Fichar inicio de jornada",
-    icono: SignIn,
+    icono: LogIn,
     estilo:
       "bg-emerald-600 hover:bg-emerald-500 dark:bg-emerald-800 dark:hover:bg-emerald-700 text-white",
   },
@@ -21,7 +21,7 @@ export const ACCIONES = [
     tipo: "BREAK_FIN",
     titulo: "Fin descanso",
     descripcion: "Retomar jornada",
-    icono: Alarm,
+    icono: AlarmClock,
     estilo:
       "bg-amber-500 hover:bg-amber-500 dark:bg-amber-700 dark:hover:bg-amber-600 text-white",
   },
@@ -29,7 +29,7 @@ export const ACCIONES = [
     tipo: "SALIDA",
     titulo: "Salida",
     descripcion: "Fichar fin de jornada",
-    icono: SignOut,
+    icono: LogOut,
     estilo:
       "bg-red-600 hover:bg-red-500 dark:bg-red-800 dark:hover:bg-red-700 text-white",
   },
@@ -43,10 +43,10 @@ export const ESTADO_TEXTO = {
 };
 
 export const ESTADO_CLASE = {
-  SIN_ENTRADA: "bg-steel-850 text-steel-400",
+  SIN_ENTRADA: "bg-mist-850 text-mist-400",
   TRABAJANDO: "bg-green-950 text-green-300",
   EN_BREAK: "bg-amber-950 text-amber-300",
-  FINALIZADO: "bg-steel-800 text-steel-300",
+  FINALIZADO: "bg-mist-800 text-mist-300",
 };
 
 export const NOMBRE_ACCION = {
